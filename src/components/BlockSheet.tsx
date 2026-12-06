@@ -172,6 +172,8 @@ export function BlockSheet({
   const [confirm, confirmDialog] = useConfirm();
 
   const [reason, setReason] = useState(draft.reason ?? "");
+  // A new block someone has typed into stays open on a stray click outside.
+  const [draftEdited, setDraftEdited] = useState(false);
   const [allDay, setAllDay] = useState(
     draft.startMinute == null && draft.endMinute == null && draft.closureId !== undefined,
   );
@@ -266,6 +268,7 @@ export function BlockSheet({
       anchor={anchor}
       label={t(draft.closureId ? "closures.edit" : "closures.add")}
       onClose={onClose}
+      dismissible={!!draft.closureId || !draftEdited}
       // Nothing in the form changes its height any more (every repeat keeps
       // one row, the times keep theirs under All day, the message line is
       // reserved). Kept for the error and the count, in case a long German
@@ -310,6 +313,7 @@ export function BlockSheet({
 
       <form
         className={SHEET_ROWS}
+        onInput={draft.closureId ? undefined : () => setDraftEdited(true)}
         onSubmit={(e) => {
           e.preventDefault();
           if (ready && !saving) void save();

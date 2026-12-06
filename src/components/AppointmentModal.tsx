@@ -162,6 +162,9 @@ export function AppointmentModal({
   // sends the customer the cancellation notice, so one click on an icon must
   // not be the whole decision.
   const [confirmingCancel, setConfirmingCancel] = useState(false);
+  // A new booking someone has typed into: a stray click outside or Escape
+  // no longer throws it away (AnchoredSheet's dismissible).
+  const [draftEdited, setDraftEdited] = useState(false);
 
   const [startAt, setStartAt] = useState(draft.startAt);
   const [durationMinutes, setDurationMinutes] = useState(draft.durationMinutes);
@@ -577,6 +580,7 @@ export function AppointmentModal({
       anchor={anchor}
       label={editing ? t("appointments.edit") : t("appointments.new")}
       onClose={onClose}
+      dismissible={editing || !draftEdited}
       measureKey={measureKey}
       heightFloor={heightFloor}
       onNaturalHeight={onNaturalHeight}
@@ -610,6 +614,9 @@ export function AppointmentModal({
       <form
         ref={formRef}
         className={SHEET_ROWS}
+        // Bubble, not capture: the controlled field commits the keystroke
+        // before this re-renders (Nudge 7464830c).
+        onInput={editing ? undefined : () => setDraftEdited(true)}
         onSubmit={(e) => {
           e.preventDefault();
           void save(false);

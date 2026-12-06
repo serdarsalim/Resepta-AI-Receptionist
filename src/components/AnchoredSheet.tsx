@@ -31,11 +31,16 @@ export function AnchoredSheet({
   heightFloor,
   onNaturalHeight,
   footer,
+  dismissible = true,
   children,
 }: {
   anchor?: Rect;
   label: string;
   onClose: () => void;
+  // False while a new draft holds typed words (Nudge ff60b71d): Escape and a
+  // click outside leave it open, and only the sheet's own Cancel or × close
+  // it, so a stray click never throws away what was typed.
+  dismissible?: boolean;
   // Re-measured whenever anything that changes the panel's HEIGHT changes, so
   // it slides up rather than run off the bottom. A dependency, not a
   // ResizeObserver: an observer on this panel never delivered a single
@@ -57,12 +62,13 @@ export function AnchoredSheet({
   const spacerRef = useRef<HTMLDivElement>(null);
   // Callers pass inline closures; the key handler below must not re-bind on
   // every render, or a re-render mid-keypress drops it.
-  const onCloseRef = useRef(onClose);
+  const dismiss = dismissible ? onClose : undefined;
+  const dismissRef = useRef(dismiss);
   const onNaturalRef = useRef(onNaturalHeight);
   useEffect(() => {
-    onCloseRef.current = onClose;
+    dismissRef.current = dismiss;
     onNaturalRef.current = onNaturalHeight;
-  }, [onClose, onNaturalHeight]);
+  }, [dismiss, onNaturalHeight]);
 
   // Where to sit, measured after layout so the panel's real height decides
   // whether it has to slide up. Compared before storing: a fresh object each
@@ -115,7 +121,7 @@ export function AnchoredSheet({
         if (dialogs[dialogs.length - 1] !== panelRef.current) return;
         if (document.querySelector("[data-nested-menu]")) return;
         e.stopPropagation();
-        onCloseRef.current();
+        dismissRef.current?.();
         return;
       }
       if (e.key !== "Tab") return;
@@ -149,7 +155,7 @@ export function AnchoredSheet({
       // mousedown, not click: a drag that started inside the panel and ended
       // on the backdrop must not close it.
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) dismiss?.();
       }}
       role="presentation"
     >
