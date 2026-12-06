@@ -366,16 +366,6 @@ const dictionary = {
     en: "It appears in messages to your customers.",
     de: "Der Name steht in den Nachrichten an Ihre Kunden.",
   },
-  "onboarding.langTitle": {
-    tr: "Hangi dilde çalışalım?",
-    en: "Which language should we use?",
-    de: "In welcher Sprache arbeiten wir?",
-  },
-  "onboarding.langHint": {
-    tr: "Uygulamanın, mesajların ve telefon asistanınızın dili. Sonradan değiştirebilirsiniz.",
-    en: "The language of the app, your messages and your phone agent. You can change it later.",
-    de: "Die Sprache der App, Ihrer Nachrichten und Ihres Telefonassistenten. Sie können sie später ändern.",
-  },
   "onboarding.businessName": {
     tr: "İşletme adı",
     en: "Business name",

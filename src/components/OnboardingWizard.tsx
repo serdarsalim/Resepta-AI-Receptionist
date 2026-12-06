@@ -8,7 +8,7 @@ import type { Id } from "../../convex/_generated/dataModel";
 import { useLanguage } from "@/lib/LanguageProvider";
 import { useNumberDocumentUpload } from "./NumberRequestCard";
 import { BrandMark } from "./BrandMark";
-import { LANGUAGES, type Language } from "@/lib/i18n";
+
 import { signOutDestination } from "@/lib/hosts";
 import { presetLanguage } from "../../convex/lib/industryPresets";
 
@@ -31,15 +31,14 @@ import { presetLanguage } from "../../convex/lib/industryPresets";
 // agent auto-provisioning (orgs.update), so by then the language and the
 // catalog the agent reads at ring time are already in place.
 
-type Step = "language" | "name" | "industry" | "info" | "number" | "team";
+type Step = "name" | "industry" | "info" | "number" | "team";
 // The team step is CONDITIONAL and lives between setup and the closing
 // promise: it only exists for somebody who already runs a business with other
 // people in it, which is a minority of the accounts that see this wizard and
 // exactly the accounts that need it. A step that renders "nobody to bring
 // along" would be a screen whose only content is that it does not apply.
-const STEPS: Step[] = ["language", "name", "industry", "info", "number"];
+const STEPS: Step[] = ["name", "industry", "info", "number"];
 const STEPS_WITH_TEAM: Step[] = [
-  "language",
   "name",
   "industry",
   "info",
@@ -117,7 +116,7 @@ function OptionRow({
 }
 
 export function OnboardingWizard() {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language } = useLanguage();
   const { signOut } = useAuthActions();
   const convex = useConvex();
   const update = useMutation(api.orgs.update);
@@ -134,7 +133,7 @@ export function OnboardingWizard() {
     upload: uploadDocument,
   } = useNumberDocumentUpload();
 
-  const [step, setStep] = useState<Step>("language");
+  const [step, setStep] = useState<Step>("name");
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
   // A plain string, not IndustryKey: the catalogue is served by a query now
@@ -167,28 +166,18 @@ export function OnboardingWizard() {
   // holding an old bundle could still offer one that is gone.
   const catalogue = useQuery(api.industryPresets.catalogue, {});
 
-  // The language step STAYS a step (Serdar, 2026-08-21, after weighing
-  // drop-it-entirely and a-field-on-the-name-step): the agent and every
-  // customer message are born in this language, which earns it a screen of
-  // its own. What protects the first impression is not the step but two
-  // things around it: the step arrives PRESELECTED with the landing's
-  // language (a German visitor sees Deutsch already checked), and AppShell's
-  // language sync stands down while the org is unnamed — without that, the
-  // founding default "tr" flipped this screen to Turkish for everyone. The
-  // inherited language is stamped onto the org immediately (and re-stamped
-  // on every pick), so it is in place before the name save fires
-  // auto-provisioning. A header-pill version of this control shipped for an
-  // hour and died: three bare two-letter codes explained nothing.
+  // No language step (Serdar, 2026-12-06): the business takes the language
+  // the visitor arrived in (the sign-in page reads ?lang= or the browser),
+  // stamped onto the org at once so it is in place before the name save
+  // fires auto-provisioning. It can be changed later in the business
+  // settings. AppShell's language sync stands down while the org is unnamed,
+  // so the founding default "tr" never overrides it.
   const stampedLanguage = useRef<string | null>(null);
   useEffect(() => {
     if (stampedLanguage.current === language) return;
     stampedLanguage.current = language;
     void update({ language });
   }, [language, update]);
-
-  const pickLanguage = (lang: Language) => {
-    setLanguage(lang);
-  };
 
   // Everything the wizard collected, committed with the name save last (see
   // the header comment). Preset and knowledge writes are idempotent enough
@@ -303,7 +292,6 @@ export function OnboardingWizard() {
         <div className="flex max-h-full min-h-[340px] w-full max-w-lg flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
           <div className="px-5 pt-5">
             <h2 className="text-lg font-semibold">
-              {step === "language" && t("onboarding.langTitle")}
               {step === "name" && t("onboarding.nameTitle")}
               {step === "industry" && t("onboarding.industryTitle")}
               {step === "info" && t("onboarding.infoTitle")}
@@ -311,7 +299,6 @@ export function OnboardingWizard() {
               {step === "number" && t("onboarding.numberTitle")}
             </h2>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              {step === "language" && t("onboarding.langHint")}
               {step === "name" && t("onboarding.nameHint")}
               {step === "industry" && t("onboarding.industryHint")}
               {step === "info" && t("onboarding.infoHint")}
@@ -321,19 +308,6 @@ export function OnboardingWizard() {
           </div>
 
           <div className="thin-scroll stable-gutter mt-4 min-h-0 flex-1 overflow-y-auto px-5 pb-2">
-          {step === "language" && (
-            <div className="space-y-2">
-              {LANGUAGES.map((entry) => (
-                <OptionRow
-                  key={entry.code}
-                  selected={language === entry.code}
-                  title={entry.label}
-                  onClick={() => pickLanguage(entry.code)}
-                />
-              ))}
-            </div>
-          )}
-
           {step === "name" && (
             <form
               onSubmit={(event) => {
