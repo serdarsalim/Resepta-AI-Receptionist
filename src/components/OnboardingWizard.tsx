@@ -344,12 +344,14 @@ export function OnboardingWizard() {
                   <WhatsAppGlyph />
                   WhatsApp
                 </p>
-                {/* The real reminder's two quick replies, in its words. */}
-                <div className="max-w-[85%] space-y-0.5">
-                  <p
-                    className="rounded-lg rounded-tl-none bg-[var(--card)] px-3 py-2 text-[14.2px] leading-[19px]"
-                    style={{ boxShadow: "var(--bubble-shadow)" }}
-                  >
+                {/* The real reminder's two quick replies, in its words, drawn
+                    the way Nudge's WaBubbleButtons draws them: full-width
+                    rows inside the bubble behind hairlines. */}
+                <div
+                  className="max-w-[85%] rounded-lg rounded-tl-none bg-[var(--card)] px-3 pt-2 pb-2 text-[14.2px] leading-[19px]"
+                  style={{ boxShadow: "var(--bubble-shadow)" }}
+                >
+                  <p>
                     {t("onboarding.namePreviewBefore")}
                     {name.trim() ? (
                       <span className="font-semibold">{name.trim()}</span>
@@ -359,20 +361,19 @@ export function OnboardingWizard() {
                       </span>
                     )}
                     {t("onboarding.namePreviewAfter")}
-                    <span className="ml-2 inline-block translate-y-1 text-[11px] text-[var(--muted)]">
-                      14:02
-                    </span>
                   </p>
-                  <div className="grid grid-cols-2 gap-0.5">
-                    {buttonLabelsFor(language).map((label) => (
-                      <span
+                  <p className="mt-0.5 text-right text-[11px] text-[#667781] dark:text-[#8696a0]">
+                    14:02
+                  </p>
+                  <div className="-mx-3 -mb-2 mt-1.5 border-t border-black/10 dark:border-white/10">
+                    {buttonLabelsFor(language).map((label, i) => (
+                      <div
                         key={label}
-                        className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--card)] text-[14px] font-medium text-[#027eb5] dark:text-[#53bdeb]"
-                        style={{ boxShadow: "var(--bubble-shadow)" }}
+                        className={`flex items-center justify-center gap-1.5 py-2 text-[13px] font-medium text-[#0a7cff] dark:text-[#53bdeb] ${i > 0 ? "border-t border-black/10 dark:border-white/10" : ""}`}
                       >
                         <ReplyArrow />
                         {label}
-                      </span>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -646,9 +647,9 @@ function WhatsAppGlyph() {
 
 function ReplyArrow() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 14 4 9l5-5" />
-      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <polyline points="9 17 4 12 9 7" />
+      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
     </svg>
   );
 }
