@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Id } from "../../convex/_generated/dataModel";
 import { useLanguage } from "@/lib/LanguageProvider";
@@ -16,6 +16,7 @@ import { staffSwatch, staffSwatchInk } from "@/lib/staffTint";
 import { buttonClass } from "./Control";
 import { addMonths, startOfMonth } from "./MonthGrid";
 import { StaffColorPicker } from "./StaffColorPicker";
+import { foldSearch } from "../../convex/lib/customerSearch";
 
 // The calendar's side panel, Google Calendar's left column (Nudge's
 // CalendarPanel, 2026-10-12 there): a small month to jump with, and the
@@ -28,34 +29,38 @@ import { StaffColorPicker } from "./StaffColorPicker";
 // The lists drive the same per-viewer filters as the toolbar's pickers, which
 // stand in for the panel on a phone and while it is closed, so a filter is
 // never hidden (InboxView's rule: a sticky filter you cannot see is the
-// version of this that traps people). Empty means everything. The last
-// ticked row of a list cannot be unticked, because a calendar showing nothing
-// is never what anybody meant and "empty = all" could not say it.
+// version of this that traps people). Empty means everything. Every row can
+// be unticked, the last one too (Nudge 41e0cc9e, 2026-11-26): the box before
+// the search ticks everyone or no one, and the next tick from nothing shows
+// just that person.
 
 // The team list's row for bookings with nobody on them.
 export const UNASSIGNED = "unassigned";
 
+// The filter that shows nobody. Empty means all, so "none" needs a value of
+// its own.
+export const NO_STAFF = "none";
+
 const HOVER_ONLY =
   "opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100";
 
+// Folded or open, per browser (Nudge c86f1f1e: a long team pushes the rest
+// off the panel).
+const TEAM_OPEN_KEY = "resepta.calendar.teamOpen";
+
 // The ids a filter shows, where empty (or nothing still known) means all.
 export function shownIds(filter: readonly string[], all: readonly string[]): string[] {
+  if (filter.includes(NO_STAFF)) return [];
   const known = filter.filter((id) => all.includes(id));
   return known.length === 0 ? [...all] : known;
 }
 
 // One tick on an inclusion filter. Ticking back to everything stores empty
-// again, and the last ticked row of `listed` stays ticked.
-export function toggled(
-  filter: readonly string[],
-  all: readonly string[],
-  listed: readonly string[],
-  id: string,
-): string[] {
+// again; unticking the last one stores NO_STAFF.
+export function toggled(filter: readonly string[], all: readonly string[], id: string): string[] {
   const base = shownIds(filter, all);
-  const on = base.includes(id);
-  if (on && listed.filter((x) => base.includes(x)).length <= 1) return [...filter];
-  const next = on ? base.filter((x) => x !== id) : [...base, id];
+  const next = base.includes(id) ? base.filter((x) => x !== id) : [...base, id];
+  if (next.length === 0) return [NO_STAFF];
   return all.every((x) => next.includes(x)) ? [] : next;
 }
 
@@ -88,9 +93,33 @@ export function CalendarPanel({
   className?: string;
 }) {
   const { t } = useLanguage();
+  const [query, setQuery] = useState("");
+  // Open until someone folds it; read after mount so the server render and
+  // the first client render agree.
+  const [teamOpen, setTeamOpen] = useState(true);
+  useEffect(() => {
+    try {
+      setTeamOpen(window.localStorage.getItem(TEAM_OPEN_KEY) !== "0");
+    } catch {
+      // Storage refused: stays open.
+    }
+  }, []);
+  const toggleTeam = () =>
+    setTeamOpen((open) => {
+      try {
+        window.localStorage.setItem(TEAM_OPEN_KEY, open ? "0" : "1");
+      } catch {
+        // Storage refused: folds for this visit only.
+      }
+      return !open;
+    });
+  const teamListId = useId();
 
   const staffIds = [...staff.map((s) => s._id as string), ...(withUnassigned ? [UNASSIGNED] : [])];
   const shownStaff = shownIds(staffFilter, staffIds);
+  const needle = foldSearch(query.trim());
+  const matching = needle ? staff.filter((s) => foldSearch(s.name).includes(needle)) : staff;
+  const unassignedMatches = withUnassigned && (!needle || foldSearch(t("appointments.unassigned")).includes(needle));
 
   // Who holds which colour among the ACTIVE team, for the picker's greyed
   // swatches (the Team card's rule, lib/staffColors.ts).
@@ -111,24 +140,85 @@ export function CalendarPanel({
 
       {staffIds.length > 1 && (
         <section aria-label={t("staff.title")}>
-          <h3 className="mb-1 flex h-7 items-center pl-1 text-sm font-medium text-[var(--muted-strong)]">
-            {t("staff.title")}
+          {/* The heading folds the list, Nudge's people list (2026-12-02). */}
+          <h3 className="mb-1 flex h-7 items-center">
+            <button
+              type="button"
+              aria-expanded={teamOpen}
+              aria-controls={teamListId}
+              onClick={toggleTeam}
+              className={`${buttonClass("quiet", "xs")} w-full justify-start pl-1`}
+            >
+              <span className="flex w-6 shrink-0 items-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={teamOpen ? "rotate-90" : undefined} aria-hidden>
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </span>
+              <span className="text-xs">{t("staff.title")}</span>
+            </button>
           </h3>
-          <ul>
-            {staff.map((person) => {
-              const checked = shownStaff.includes(person._id);
-              return (
+          <div id={teamListId} hidden={!teamOpen}>
+            {/* Everyone or no one, then a quiet search line (Nudge af20e5c2,
+                15189842, 7d868d67). */}
+            <div className="mb-1 flex items-center gap-1">
+              <TickRow
+                iconOnly
+                label={t("calendar.allTeam")}
+                checked={shownStaff.length === staffIds.length}
+                mixed={shownStaff.length > 0 && shownStaff.length < staffIds.length}
+                color="var(--muted-strong)"
+                ink="var(--background)"
+                onToggle={() => onStaffFilter(shownStaff.length === staffIds.length ? [NO_STAFF] : [])}
+              />
+              <div className="mr-2 flex h-7 min-w-0 flex-1 items-center gap-1.5 border-b border-[var(--border)] px-1 transition-colors focus-within:border-[var(--muted-strong)]">
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("calendar.searchTeam")}
+                  aria-label={t("calendar.searchTeam")}
+                  className="min-w-0 flex-1 bg-transparent text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted)]"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setQuery("")}
+                    aria-label={t("common.close")}
+                    className="-mr-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[var(--muted)] hover:bg-[var(--control-hover)] hover:text-[var(--foreground)]"
+                  >
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                ) : (
+                  <span className="-mr-1 flex h-5 w-5 shrink-0 items-center justify-center text-[var(--muted)]" aria-hidden>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                  </span>
+                )}
+              </div>
+            </div>
+            {matching.length === 0 && !unassignedMatches && (
+              <p role="status" className="px-1 py-1.5 text-xs text-[var(--muted-strong)]">
+                {t("calendar.noTeamMatch")}
+              </p>
+            )}
+            <ul>
+              {matching.map((person) => (
                 <li
                   key={person._id}
                   className="group flex items-center gap-1 rounded-md hover:bg-[var(--row-hover-bg)]"
                 >
                   <TickRow
                     label={person.name}
-                    checked={checked}
-                    locked={checked && shownStaff.length === 1}
+                    checked={shownStaff.includes(person._id)}
                     color={staffSwatch(person.color)}
                     ink={staffSwatchInk(person.color)}
-                    onToggle={() => onStaffFilter(toggled(staffFilter, staffIds, staffIds, person._id))}
+                    onToggle={() => onStaffFilter(toggled(staffFilter, staffIds, person._id))}
                   />
                   {isOwner && person.active && (
                     <StaffColorPicker
@@ -140,21 +230,20 @@ export function CalendarPanel({
                     />
                   )}
                 </li>
-              );
-            })}
-            {withUnassigned && (
-              <li className="group flex items-center gap-1 rounded-md hover:bg-[var(--row-hover-bg)]">
-                <TickRow
-                  label={t("appointments.unassigned")}
-                  checked={shownStaff.includes(UNASSIGNED)}
-                  locked={shownStaff.includes(UNASSIGNED) && shownStaff.length === 1}
-                  color={staffSwatch(undefined)}
-                  ink={staffSwatchInk(undefined)}
-                  onToggle={() => onStaffFilter(toggled(staffFilter, staffIds, staffIds, UNASSIGNED))}
-                />
-              </li>
-            )}
-          </ul>
+              ))}
+              {unassignedMatches && (
+                <li className="group flex items-center gap-1 rounded-md hover:bg-[var(--row-hover-bg)]">
+                  <TickRow
+                    label={t("appointments.unassigned")}
+                    checked={shownStaff.includes(UNASSIGNED)}
+                    color={staffSwatch(undefined)}
+                    ink={staffSwatchInk(undefined)}
+                    onToggle={() => onStaffFilter(toggled(staffFilter, staffIds, UNASSIGNED))}
+                  />
+                </li>
+              )}
+            </ul>
+          </div>
         </section>
       )}
     </aside>
@@ -162,49 +251,54 @@ export function CalendarPanel({
 }
 
 // A row that IS the tick box: Google's coloured square, the whole row the
-// target. `locked`: the last ticked row, which cannot be unticked.
+// target. 14px box with a thinner edge, names wrap instead of being cut off
+// (Nudge 3671efe7, 9c15a9bd). `mixed`: some but not all, for the
+// everyone-box; `iconOnly`: the box alone, its label for screen readers.
 function TickRow({
   label,
   checked,
-  locked,
+  mixed = false,
+  iconOnly = false,
   color,
   ink,
   onToggle,
 }: {
   label: string;
   checked: boolean;
-  locked: boolean;
+  mixed?: boolean;
+  iconOnly?: boolean;
   color: string;
   ink: string;
   onToggle: () => void;
 }) {
-  const { t } = useLanguage();
   return (
     <button
       type="button"
       role="checkbox"
-      aria-checked={checked}
-      aria-disabled={locked || undefined}
-      title={locked ? t("calendar.lastShown") : undefined}
-      onClick={() => {
-        if (!locked) onToggle();
-      }}
-      className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-1 py-1.5 text-left text-sm ${
-        locked ? "cursor-default" : ""
+      aria-checked={mixed ? "mixed" : checked}
+      onClick={onToggle}
+      className={`flex min-h-8 min-w-0 items-center gap-2.5 rounded-md px-1 py-1.5 text-left text-xs ${
+        iconOnly ? "w-7 shrink-0 hover:bg-[var(--row-hover-bg)]" : "flex-1"
       }`}
     >
       <span
         aria-hidden
-        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border-2"
-        style={{ borderColor: color, backgroundColor: checked ? color : "transparent" }}
+        className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border-[1.5px]"
+        style={{ borderColor: color, backgroundColor: checked || mixed ? color : "transparent" }}
       >
-        {checked && (
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 6 9 17l-5-5" />
+        {mixed ? (
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round">
+            <path d="M6 12h12" />
           </svg>
+        ) : (
+          checked && (
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          )
         )}
       </span>
-      <span className="min-w-0 flex-1 truncate">{label}</span>
+      <span className={iconOnly ? "sr-only" : "min-w-0 flex-1 break-words leading-snug"}>{label}</span>
     </button>
   );
 }
@@ -328,7 +422,6 @@ export function FilterPicker({
   value: string[];
   onChange: (next: string[]) => void;
 }) {
-  const { t } = useLanguage();
   const { triggerRef, panelRef, pos, open, toggle } = useAnchoredPanel(256, 320);
   const all = options.map((o) => o.id);
   const shown = shownIds(value, all);
@@ -364,18 +457,13 @@ export function FilterPicker({
           >
             {options.map((o) => {
               const checked = shown.includes(o.id);
-              const locked = checked && shown.length === 1;
               return (
                 <button
                   key={o.id}
                   type="button"
                   role="menuitemcheckbox"
                   aria-checked={checked}
-                  aria-disabled={locked || undefined}
-                  title={locked ? t("calendar.lastShown") : undefined}
-                  onClick={() => {
-                    if (!locked) onChange(toggled(value, all, all, o.id));
-                  }}
+                  onClick={() => onChange(toggled(value, all, o.id))}
                   className="flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors hover:bg-[var(--row-hover-bg)]"
                 >
                   <span

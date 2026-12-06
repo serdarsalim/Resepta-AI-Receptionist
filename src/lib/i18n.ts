@@ -5905,11 +5905,8 @@ const dictionary = {
     de: "Seitenleiste ausblenden",
   },
   // The last ticked row of a list, which cannot be unticked.
-  "calendar.lastShown": {
-    tr: "En az biri takvimde kalmalı",
-    en: "At least one stays on the calendar",
-    de: "Mindestens einer bleibt im Kalender",
-  },
+  "calendar.searchTeam": { tr: "Kişi ara", en: "Search people", de: "Personen suchen" },
+  "calendar.noTeamMatch": { tr: "Eşleşen kimse yok", en: "Nobody matches", de: "Niemand passt" },
   "calendar.allTeam": { tr: "Tüm ekip", en: "Whole team", de: "Ganzes Team" },
   // The team picker's count. Not "people": Unassigned is on the same list.
   // Never under two (one shown is printed by name).
