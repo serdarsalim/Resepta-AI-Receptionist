@@ -121,7 +121,12 @@ import { loadClosures } from "./lib/closureRows";
 // in the action, recorded either way so the flight recorder shows refusals.
 export const loadTurnContext = internalQuery({
   args: {
-    customerId: v.id("customers"),
+    // Absent only for the simulator's NEW CUSTOMER (Serdar, 2026-12-06): a
+    // business with nobody on its list can still try the assistant. Then
+    // `orgId` names the business and the turn reads as a first message from
+    // a stranger: no thread, no bookings, no calls, nothing saved.
+    customerId: v.optional(v.id("customers")),
+    orgId: v.optional(v.id("orgs")),
     // The message this turn was scheduled for. Optional because the "Try it"
     // and any future manual invocation have no inbound; when present it is
     // what the debounce check compares against.
@@ -137,7 +142,12 @@ export const loadTurnContext = internalQuery({
   returns: v.any(),
   handler: async (ctx, args) => {
     const simulate = args.simulate === true;
-    const customer = await ctx.db.get(args.customerId);
+    const stranger = args.customerId === undefined;
+    if (stranger && (!simulate || !args.orgId)) return null;
+    const customer: Doc<"customers"> | null = args.customerId
+      ? await ctx.db.get(args.customerId)
+      : // Never written: the shape a first message from a new number has.
+        ({ _id: null, orgId: args.orgId, firstName: "", phone: "" } as unknown as Doc<"customers">);
     // A turn scheduled for a customer who has since been deleted stands down.
     if (!customer || isDeleting(customer)) return null;
     const org = await ctx.db.get(customer.orgId);
@@ -163,11 +173,13 @@ export const loadTurnContext = internalQuery({
     // human-answered check below and for the prompt's history after it. Two
     // `take(30)` calls on the same index for the same rows is a read the turn
     // pays for on every single message.
-    const rawMessages = await ctx.db
-      .query("messages")
-      .withIndex("by_customer", (q) => q.eq("customerId", args.customerId))
-      .order("desc")
-      .take(30);
+    const rawMessages = args.customerId
+      ? await ctx.db
+          .query("messages")
+          .withIndex("by_customer", (q) => q.eq("customerId", args.customerId!))
+          .order("desc")
+          .take(30)
+      : [];
 
     // The freshness check: every eligible inbound schedules its own turn (at
     // zero delay since 2026-08-31), and only the last one to do so may
@@ -249,7 +261,7 @@ export const loadTurnContext = internalQuery({
       const recent = await ctx.db
         .query("chatAgentTurns")
         .withIndex("by_customer_at", (q) =>
-          q.eq("customerId", args.customerId).gt("at", now - 3600_000),
+          q.eq("customerId", args.customerId!).gt("at", now - 3600_000),
         )
         .collect();
       const generated = recent.filter(
@@ -336,10 +348,12 @@ export const loadTurnContext = internalQuery({
         .collect(),
     ]);
 
-    const appointments = await ctx.db
-      .query("appointments")
-      .withIndex("by_customer", (q) => q.eq("customerId", args.customerId))
-      .collect();
+    const appointments = args.customerId
+      ? await ctx.db
+          .query("appointments")
+          .withIndex("by_customer", (q) => q.eq("customerId", args.customerId!))
+          .collect()
+      : [];
     const upcoming = appointments
       .filter(
         (a) =>
@@ -349,11 +363,13 @@ export const loadTurnContext = internalQuery({
       .sort((a, b) => a.startAt - b.startAt)
       .slice(0, 5);
 
-    const calls = await ctx.db
-      .query("calls")
-      .withIndex("by_customer", (q) => q.eq("customerId", args.customerId))
-      .order("desc")
-      .take(3);
+    const calls = args.customerId
+      ? await ctx.db
+          .query("calls")
+          .withIndex("by_customer", (q) => q.eq("customerId", args.customerId!))
+          .order("desc")
+          .take(3)
+      : [];
 
     // Whether an automation already speaks for the booking events. A live
     // rule on the booking or cancellation trigger sends its own WhatsApp
@@ -374,10 +390,12 @@ export const loadTurnContext = internalQuery({
     // generated and went out with it, so disclosing again would be the second
     // introduction to the same person.
     const disclosed = (
-      await ctx.db
-        .query("chatAgentTurns")
-        .withIndex("by_customer_at", (q) => q.eq("customerId", args.customerId))
-        .collect()
+      args.customerId
+        ? await ctx.db
+            .query("chatAgentTurns")
+            .withIndex("by_customer_at", (q) => q.eq("customerId", args.customerId!))
+            .collect()
+        : []
     ).some(
       (t) =>
         t.status === "sent" ||
@@ -1695,15 +1713,16 @@ async function runTurn(
 const SIMULATOR_MAX_TURNS = 40;
 
 export const simulatorAccess = internalQuery({
-  args: { customerId: v.id("customers") },
-  returns: v.null(),
+  args: { customerId: v.optional(v.id("customers")) },
+  returns: v.id("orgs"),
   handler: async (ctx, { customerId }) => {
     const { orgId } = await requireOwner(ctx);
+    if (customerId === undefined) return orgId;
     const customer = await ctx.db.get(customerId);
     if (!customer || customer.orgId !== orgId || isDeleting(customer)) {
       throw new Error("not-found");
     }
-    return null;
+    return orgId;
   },
 });
 
@@ -1725,7 +1744,9 @@ export const meterSimulatedTurn = internalMutation({
 
 export const simulateTurn = action({
   args: {
-    customerId: v.id("customers"),
+    // Absent: chat as a NEW customer, for a business with nobody on its
+    // list yet (Serdar, 2026-12-06). Nothing is read about or saved for them.
+    customerId: v.optional(v.id("customers")),
     // The test conversation so far, oldest first, ending on the owner's
     // newest line (as the customer).
     history: v.array(
@@ -1755,9 +1776,12 @@ export const simulateTurn = action({
     tools: string[];
     timezone: string;
   }> => {
-    await ctx.runQuery(internal.chatAgent.simulatorAccess, { customerId });
+    const orgId: Id<"orgs"> = await ctx.runQuery(internal.chatAgent.simulatorAccess, {
+      customerId,
+    });
     const context = await ctx.runQuery(internal.chatAgent.loadTurnContext, {
       customerId,
+      orgId,
       simulate: true,
     });
     if (!context) throw new Error("not-found");
@@ -2119,7 +2143,7 @@ async function executeTool(
     const verdict = JSON.parse(
       await ctx.runMutation(internal.chatAgent.simulateDraft, {
         orgId: context.orgId,
-        customerId: customer._id,
+        customerId: customer._id ?? undefined,
         intents: merged,
       }),
     ) as DraftOutcome;
@@ -2155,7 +2179,7 @@ async function executeTool(
     const near: number[] = await ctx.runQuery(internal.retell.nearestFreeTimes, {
       orgId: context.orgId,
       at: a.at,
-      customerId: customer._id,
+      customerId: customer._id ?? undefined,
       ...(a.moving
         ? {
             moving: a.moving.from,
@@ -2476,6 +2500,8 @@ async function executeTool(
     // back from my_appointments, exactly), what a move must clear at the
     // moment of the change, and the daily cap.
     if (name === "my_appointments") {
+      // The simulator's new customer has nothing booked.
+      if (!customer._id) return { found: false };
       const own = await ctx.runQuery(internal.agentAppointments.ownNext, {
         orgId: context.orgId,
         customerId: customer._id,
@@ -3310,7 +3336,9 @@ export const applyDraftChanges = internalMutation({
 export const simulateDraft = internalMutation({
   args: {
     orgId: v.id("orgs"),
-    customerId: v.id("customers"),
+    // Absent for the simulator's new customer: the inner mutation stands one
+    // up for the dry run, and the dry run's own rollback takes it away.
+    customerId: v.optional(v.id("customers")),
     intents: v.array(agentIntentValidator),
   },
   // A DraftOutcome as JSON: the shapes are internal to this file.
@@ -3330,12 +3358,17 @@ export const simulateDraft = internalMutation({
 export const simulateDraftInner = internalMutation({
   args: {
     orgId: v.id("orgs"),
-    customerId: v.id("customers"),
+    customerId: v.optional(v.id("customers")),
     intents: v.array(agentIntentValidator),
   },
   returns: v.null(),
   handler: async (ctx, args) => {
-    const results = await applyIntentsTx(ctx, args);
+    // Inserted inside the transaction that always throws below, so this row
+    // never exists outside the dry run.
+    const customerId =
+      args.customerId ??
+      (await ctx.db.insert("customers", { orgId: args.orgId, firstName: "", phone: "" }));
+    const results = await applyIntentsTx(ctx, { ...args, customerId });
     // Nothing a dry run does may stay: thrown so this subtransaction, and
     // every write and scheduled message in it, rolls back.
     throw new ConvexError(JSON.stringify({ ok: true, results }));

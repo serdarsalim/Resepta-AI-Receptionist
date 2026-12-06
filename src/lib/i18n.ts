@@ -5374,9 +5374,9 @@ const dictionary = {
     de: "WhatsApp-Assistenten testen",
   },
   "chatSim.hint": {
-    tr: "Bir müşteriniz gibi yazın, asistanın ne cevap vereceğini ve neyi değiştireceğini görün. Hiçbir mesaj gitmez, hiçbir şey değişmez. Kullanılan yapay zeka aylık bütçeye sayılır.",
-    en: "Write as one of your customers and see what the assistant would answer and change. No message is sent and nothing changes. The AI it uses counts toward the monthly budget.",
-    de: "Schreiben Sie wie einer Ihrer Kunden und sehen Sie, was der Assistent antworten und ändern würde. Es wird nichts gesendet und nichts geändert. Die genutzte KI zählt zum Monatsbudget.",
+    tr: "Yeni bir müşteri ya da müşterilerinizden biri gibi yazın, asistanın ne cevap vereceğini ve neyi değiştireceğini görün. Hiçbir mesaj gitmez, hiçbir şey değişmez. Kullanılan yapay zeka aylık bütçeye sayılır.",
+    en: "Write as a new customer or one of yours and see what the assistant would answer and change. No message is sent and nothing changes. The AI it uses counts toward the monthly budget.",
+    de: "Schreiben Sie als neuer Kunde oder als einer Ihrer Kunden und sehen Sie, was der Assistent antworten und ändern würde. Es wird nichts gesendet und nichts geändert. Die genutzte KI zählt zum Monatsbudget.",
   },
   "chatSim.chatAs": {
     tr: "Kim olarak",
@@ -5384,9 +5384,14 @@ const dictionary = {
     de: "Schreiben als",
   },
   "chatSim.pickFirst": {
-    tr: "Önce bir müşteri seçin.",
-    en: "Pick a customer first.",
-    de: "Wählen Sie zuerst einen Kunden.",
+    tr: "Yeni bir müşteri olarak yazıyorsunuz. Randevularıyla denemek için bir müşteri seçin.",
+    en: "You're writing as a new customer. Pick one of yours to test with their bookings.",
+    de: "Sie schreiben als neuer Kunde. Wählen Sie einen Ihrer Kunden, um mit seinen Terminen zu testen.",
+  },
+  "chatSim.newCustomer": {
+    tr: "Yeni müşteri · ara",
+    en: "New customer · search",
+    de: "Neuer Kunde · suchen",
   },
   "chatSim.placeholder": {
     tr: "Müşteri olarak yazın…",

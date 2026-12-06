@@ -17,9 +17,9 @@ import { CustomerPickField, type PickedCustomer } from "./CustomerPickField";
 // sent and nothing changes, and the conversation lives only here: closing the
 // sheet forgets it.
 //
-// A customer is required: the assistant reads that person's card, their
-// appointments and their language, which is most of what makes an answer
-// right or wrong.
+// Picking a customer is optional (Serdar, 2026-12-06): with nobody picked the
+// owner writes as a NEW customer, so a business with an empty list can still
+// try it. A picked customer brings their card, bookings and language.
 
 type Turn = FunctionReturnType<typeof api.chatAgent.simulateTurn>;
 type Line =
@@ -61,14 +61,14 @@ export function ChatSimulator({
 
   const send = () => {
     const said = text.trim();
-    if (!customer || !said || busy) return;
+    if (!said || busy) return;
     const next: Line[] = [...lines, { role: "user", text: said }];
     setLines(next);
     setText("");
     setError(null);
     setBusy(true);
     void simulate({
-      customerId: customer.id,
+      customerId: customer?.id,
       history: next.map((line) => ({ role: line.role, text: line.text })),
     })
       .then((turn) => {
@@ -126,7 +126,7 @@ export function ChatSimulator({
               setError(null);
             }}
             disabled={busy}
-            placeholder={t("agentTest.searchCustomer")}
+            placeholder={t("chatSim.newCustomer")}
             clearLabel={t("chatSim.reset")}
           />
         </div>
@@ -135,7 +135,7 @@ export function ChatSimulator({
       {/* A conversation, so bubbles: the owner's lines as the customer on the
           right, the assistant's on the left with what it would change. */}
       <div className="thin-scroll h-72 space-y-2 overflow-y-auto rounded-lg bg-[var(--muted-bg)] p-3">
-        {!customer && (
+        {!customer && lines.length === 0 && (
           <p className="text-xs text-[var(--muted)]">{t("chatSim.pickFirst")}</p>
         )}
         {lines.map((line, index) =>
@@ -170,7 +170,7 @@ export function ChatSimulator({
       <div className="flex items-center gap-2">
         <input
           value={text}
-          disabled={!customer || busy}
+          disabled={busy}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey) {
@@ -183,7 +183,7 @@ export function ChatSimulator({
         />
         <button
           type="button"
-          disabled={!customer || busy || !text.trim()}
+          disabled={busy || !text.trim()}
           onClick={send}
           className={buttonClass("primary", "sm")}
         >
