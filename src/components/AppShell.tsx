@@ -120,9 +120,9 @@ const BusinessIcon = makeIcon(
 // of the six messages behind this tab is a nudge — the others are what the
 // salon says when a booking lands, when one is cancelled, after a visit, and
 // when someone writes in while the doors are shut.
-const MessagesIcon = makeIcon(
-  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />,
-);
+// Automations wear a lightning bolt, the rules' own "when" glyph (Serdar,
+// 2026-12-06): a speech bubble read as another inbox.
+const MessagesIcon = makeIcon(<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />);
 
 // No tab wears a hue (Serdar, 2026-12-06): symbols are ink, and a neutral
 // wash plus the label's darker tier say "selected". The label's WEIGHT never
