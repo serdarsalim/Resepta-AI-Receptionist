@@ -232,12 +232,14 @@ export function VoiceView() {
       </div>
 
       {section === "agents" && (
-        <div className="fill-stack space-y-4">
+        // ONE card running to the pane's foot (Serdar, 2026-12-06): the
+        // toolbar and Add agent inside it, the agents, then the phone number.
+        <div className="fill-card rounded-lg bg-[var(--card)] p-3 shadow-[var(--card-shadow)] sm:p-4">
           <VoiceCard isOwner={isOwner} site={site} onOpenAgent={openAgent} />
           {/* The wizard's 24-hour number promise, followed through: where
               the registration document and the request stand. Owner-only —
               the query resolves null for staff and the card handles it. */}
-          {isOwner && <NumberRequestCard />}
+          {isOwner && <NumberRequestCard embedded />}
         </div>
       )}
       {section === "calls" && <CallHistory />}

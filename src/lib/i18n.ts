@@ -3473,6 +3473,11 @@ const dictionary = {
   },
   "nav.voiceShort": { tr: "Asistan", en: "Agent", de: "Assistent" },
   "voice.agents": { tr: "Asistanlar", en: "Agents", de: "Assistenten" },
+  "voice.noAgentsYet": {
+    tr: "Henüz asistan yok.",
+    en: "No agents yet.",
+    de: "Noch keine Assistenten.",
+  },
   // "Automations", not "Messages" (2026-08-25): the page draws each rule as
   // the flow it runs, and the label should sell what the page does — this
   // works while you sleep — rather than name the artefact it sends. The key

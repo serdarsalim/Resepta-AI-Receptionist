@@ -66,7 +66,9 @@ export function useNumberDocumentUpload() {
 // the follow-through on the wizard's 24-hour promise, and the door for a
 // skipped upload or a denied document's correction. Owners only: the query
 // resolves null for staff and the card simply never renders.
-export function NumberRequestCard() {
+// `embedded`: drawn as a section inside the Agents card (below the agents
+// list, Serdar 2026-12-06) instead of as a card of its own.
+export function NumberRequestCard({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, language } = useLanguage();
   const request = useQuery(api.numberRequests.mine, {});
   // The finish line. Without it the card promises "your number will appear
@@ -81,8 +83,9 @@ export function NumberRequestCard() {
   if (request === undefined) return null;
   const live = numbers ?? [];
 
+  const Frame = embedded ? EmbeddedFrame : Card;
   return (
-    <Card>
+    <Frame>
       {/* The promise rides the (i) (Serdar, 2026-08-26). Three lines of prose
           about registration documents and four countries was the loudest
           thing in a card whose actual job is one button. */}
@@ -221,6 +224,12 @@ export function NumberRequestCard() {
       {error && (
         <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
       )}
-    </Card>
+    </Frame>
+  );
+}
+
+function EmbeddedFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="border-t border-[var(--table-divider)] px-3 pt-4">{children}</div>
   );
 }

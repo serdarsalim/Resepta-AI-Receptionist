@@ -380,7 +380,7 @@ export function VoiceCard({
         // never scrolls with the table, so Add agent cannot slide out of reach
         // on a narrow window, the thing this frame's min-w-full note warns
         // about for the Enabled toggle.
-        <div className="mb-3 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+        <div className="mb-3 overflow-hidden">
           <div className="overflow-x-auto">
           {/* min-w-full, not w-full. w-full pins the table to the container and
               the cells overflow it anyway — the Enabled toggle and the
@@ -670,15 +670,15 @@ export function VoiceCard({
       )}
 
       {/* Reserved whether or not it says anything, so refreshing into an error
-          does not push the buttons out from under the pointer. */}
-      <p className="min-h-[1.25rem] text-sm text-[var(--muted)]">
-        {status}
-        {roster?.configured &&
-        connected.length === 0 &&
-        available.length === 0 &&
-        !canCreate
-          ? t("settings.voiceNoAgents")
-          : null}
+          does not push the buttons out from under the pointer. With no agent
+          yet it says so, so the card never opens on a blank. */}
+      <p className="min-h-[1.25rem] px-3 text-sm text-[var(--muted)]">
+        {status ??
+          (connected.length === 0
+            ? roster?.configured && available.length === 0 && !canCreate
+              ? t("settings.voiceNoAgents")
+              : t("voice.noAgentsYet")
+            : null)}
       </p>
 
 
