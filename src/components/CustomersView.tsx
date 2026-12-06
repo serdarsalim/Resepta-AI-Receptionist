@@ -662,41 +662,8 @@ export function CustomersView({
     ...(views ?? []).map((view) => ({ key: view._id as string, label: view.name })),
   ];
 
-  const list = (
-    <>
-      {/* Nudge's Contacts head (Serdar, 2026-11-01): the views as underlined
-          tabs with + after them, Add customer at the strip's right end; then
-          the count left and the table's view controls right, above the card.
-          The verbs take that second row while a selection stands, so "Add
-          customer" is never one slip from "Call 20 people". */}
-      <div className="flex items-end gap-5 border-b border-[var(--border)]">
-        <div className="flex min-w-0 flex-1 flex-wrap items-end gap-5">
-          {tabs.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => openTab(tab.key)}
-              aria-current={activeTab === tab.key ? "page" : undefined}
-              className={tabClass(activeTab === tab.key, "flex max-w-[14rem] min-w-0")}
-            >
-              <TabLabel text={tab.label} />
-            </button>
-          ))}
-          <HoverTip text={t("views.new")} className="mb-1.5 inline-flex shrink-0">
-            <button
-              type="button"
-              onClick={() => setNamingView(true)}
-              aria-label={t("views.new")}
-              className={iconButtonClass("quiet", "xs")}
-            >
-              <PlusGlyph />
-            </button>
-          </HoverTip>
-        </div>
-        <div className="mb-1.5 shrink-0">{addButton}</div>
-      </div>
-
-      <div className="flex min-h-8 flex-wrap items-center gap-2">
+  const toolbar = (
+    <div className="flex min-h-8 flex-wrap items-center gap-2">
         {picked.length > 0 ? (
           <div className="hidden w-full sm:contents">
             <BulkBar
@@ -762,10 +729,52 @@ export function CustomersView({
                 </button>
               )}
               <div className="hidden sm:contents">{columnPicker}</div>
+              <div className="hidden sm:contents">{addButton}</div>
             </div>
           </>
         )}
+    </div>
+  );
+
+  const list = (
+    <>
+      {/* Nudge's Contacts head (Serdar, 2026-11-01): the views as underlined
+          tabs with + after them, Add customer at the strip's right end; then
+          the count left and the table's view controls right, above the card.
+          The verbs take that second row while a selection stands, so "Add
+          customer" is never one slip from "Call 20 people". */}
+      <div className="flex items-end gap-5 border-b border-[var(--border)]">
+        <div className="flex min-w-0 flex-1 flex-wrap items-end gap-5">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => openTab(tab.key)}
+              aria-current={activeTab === tab.key ? "page" : undefined}
+              className={tabClass(activeTab === tab.key, "flex max-w-[14rem] min-w-0")}
+            >
+              <TabLabel text={tab.label} />
+            </button>
+          ))}
+          <HoverTip text={t("views.new")} className="mb-1.5 inline-flex shrink-0">
+            <button
+              type="button"
+              onClick={() => setNamingView(true)}
+              aria-label={t("views.new")}
+              className={iconButtonClass("quiet", "xs")}
+            >
+              <PlusGlyph />
+            </button>
+          </HoverTip>
+        </div>
+        <div className="mb-1.5 shrink-0 sm:hidden">{addButton}</div>
       </div>
+
+      {/* The count row. On a phone it sits above the list; from sm it is the
+          card's own header band, with Add customer at its right end (Serdar,
+          2026-12-06, after Nudge), rendered there as `toolbar`. */}
+      <div className="sm:hidden">{toolbar}</div>
+
 
       {confirmDialog}
       {namingView && (
@@ -838,6 +847,7 @@ export function CustomersView({
           growing as customers load (Serdar, 2026-12-06). */}
       {(
         <div className="fill-card hidden rounded-lg bg-[var(--card)] shadow-[var(--card-shadow)] sm:block">
+          <div className="px-4 pt-3">{toolbar}</div>
           {/* The table scrolls sideways inside its own card. The page body
               never does.
 
@@ -1042,8 +1052,9 @@ function BulkBar({
   onClear: () => void;
 }) {
   const t = useT();
-  const verb =
-    "h-9 rounded-lg border border-[var(--border)] px-3 text-sm font-medium transition-colors hover:bg-[var(--row-hover-bg)]";
+  // h-8 (sm), the height of the count row it replaces: at h-9 ticking a box
+  // pushed the whole table down 4px (Serdar, 2026-12-06).
+  const verb = buttonClass("outline", "sm");
   return (
     <>
       <span className="text-sm font-medium">
@@ -1061,7 +1072,7 @@ function BulkBar({
         </button>
         <button
           type="button"
-          className="h-9 px-2 text-sm text-[var(--muted-strong)] transition-colors hover:text-[var(--foreground)]"
+          className={buttonClass("quiet", "sm")}
           onClick={onClear}
         >
           {t("bulk.clear")}
