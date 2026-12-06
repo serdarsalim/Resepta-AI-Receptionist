@@ -10,6 +10,7 @@ import { useNumberDocumentUpload } from "./NumberRequestCard";
 import { BrandMark } from "./BrandMark";
 
 import { signOutDestination } from "@/lib/hosts";
+import { SearchableSelect } from "@/components/SearchableSelect";
 import { presetLanguage } from "../../convex/lib/industryPresets";
 
 // First sign-in onboarding: the one-question gate grown into a short wizard.
@@ -289,7 +290,7 @@ export function OnboardingWizard() {
       </header>
 
       <div className="flex min-h-0 flex-1 items-center justify-center p-4 pt-0 sm:p-6 sm:pt-0">
-        <div className="flex max-h-full min-h-[340px] w-full max-w-lg flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+        <div className="flex h-[30rem] max-h-full w-full max-w-lg flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
           <div className="px-5 pt-5">
             <h2 className="text-lg font-semibold">
               {step === "name" && t("onboarding.nameTitle")}
@@ -336,25 +337,25 @@ export function OnboardingWizard() {
 
           {step === "industry" && (
             <div className="space-y-2">
-              {/* One line rather than a skeleton: the card sizes to its step,
-                  so a placeholder the shape of eight options would be a bigger
-                  lie about what is coming than a word. */}
-              {catalogue === undefined ? (
-                <p className="py-2 text-sm text-[var(--muted)]">
-                  {t("common.loading")}
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {catalogue.map((preset) => (
-                    <OptionRow
-                      key={preset.key}
-                      selected={industry === preset.key}
-                      title={preset.name[presetLang]}
-                      onClick={() => setIndustry(preset.key)}
-                    />
-                  ))}
-                </div>
-              )}
+              {/* A searchable pick list, not a wall of tiles: typing
+                  "den" finds Dental faster than reading sixteen buttons. */}
+              <SearchableSelect
+                value={industry ?? ""}
+                options={(catalogue ?? []).map((preset) => ({
+                  value: preset.key,
+                  label: preset.name[presetLang],
+                }))}
+                onChange={(next) => setIndustry(next)}
+                placeholder={
+                  catalogue === undefined
+                    ? t("common.loading")
+                    : t("onboarding.industryPick")
+                }
+                disabled={catalogue === undefined}
+                size="md"
+                menuWidth="trigger"
+                className="w-full"
+              />
               {/* Always rendered so picking an industry does not grow the
                   card; moot for "other", which seeds nothing either way. */}
               <div className="space-y-2 pt-3">

@@ -390,6 +390,11 @@ const dictionary = {
     en: "We use this to prepare your services, customer fields and phone agent for you.",
     de: "Damit bereiten wir Ihre Leistungen, Kundenfelder und Ihren Telefonassistenten für Sie vor.",
   },
+  "onboarding.industryPick": {
+    tr: "Sektörünüzü seçin",
+    en: "Choose your industry",
+    de: "Branche wählen",
+  },
   "onboarding.prefillYes": {
     tr: "Hazır şablonla başla",
     en: "Start with a ready template",
