@@ -49,6 +49,7 @@ import type { Rect } from "@/lib/anchoredSheet";
 import { HoverTip } from "./HoverTip";
 import { gmtLabel } from "@/lib/gmtLabel";
 import { customerName } from "@/lib/customerName";
+import { useIsMdUp } from "@/lib/useIsMdUp";
 
 const STATUS_KEY: Record<string, TranslationKey> = {
   scheduled: "status.scheduled",
@@ -237,6 +238,13 @@ export function AppointmentsView({
       // Storage disabled: the panel stays open, it just is not remembered.
     }
   }, []);
+  // On a phone the same panel takes the grid's place while its button is on
+  // (Nudge decision 0029, 2026-11-29: a panel button, not a switch, which
+  // read as turning the calendar off). Never remembered: the calendar opens
+  // first.
+  const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
+  const mdUp = useIsMdUp();
+  const showingMobilePanel = !mdUp && mobilePanelOpen;
   const togglePanel = () =>
     setPanelOpen((open) => {
       const next = !open;
@@ -565,7 +573,7 @@ export function AppointmentsView({
 
           "Edit hours" used to sit here too; it read as misfiled next to the
           controls that act on this view. Hours live in Business → Hours. */}
-      <div className="flex shrink-0 flex-wrap items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-1 md:gap-2">
         {/* Google's menu button: shows and hides the side panel, remembered
             per viewer. While the panel is open the button sits over it, as
             wide as it is, so Today and the period start where the grid does
@@ -594,12 +602,33 @@ export function AppointmentsView({
           </button>
           </HoverTip>
         </span>
+        {/* The phone's panel button: the month and the team list take the
+            grid's place while it is on. */}
+        <HoverTip
+          text={showingMobilePanel ? t("calendar.panelHide") : t("calendar.panelShow")}
+          className="inline-flex shrink-0 md:hidden"
+        >
+          <button
+            type="button"
+            aria-label={showingMobilePanel ? t("calendar.panelHide") : t("calendar.panelShow")}
+            aria-expanded={showingMobilePanel}
+            aria-controls={showingMobilePanel ? "calendar-panel" : undefined}
+            onClick={() => setMobilePanelOpen((open) => !open)}
+            className={iconButtonClass(showingMobilePanel ? "outline" : "quiet", "sm")}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+              <rect x="1.75" y="3.25" width="14.5" height="11.5" rx="1.75" />
+              <path d="M6.75 3.25v11.5" />
+            </svg>
+          </button>
+        </HoverTip>
         {view !== "list" && (
           <>
             {/* h-8, the control scale's 32px declared rather than padded into
-                being, like the view menu across the row. */}
+                being, like the view menu across the row. On a phone Today
+                sits under the grid, by the view menu. */}
             <button
-              className={buttonClass("pill", "sm")}
+              className={`${buttonClass("pill", "sm")} max-md:hidden`}
               onClick={() => setAnchor(startOfDay(Date.now()))}
             >
               {t("appointments.today")}
@@ -622,10 +651,12 @@ export function AppointmentsView({
                 one line on the page that says WHEN you are looking at
                 (Nudge 80837ddd, Serdar 2026-10-12). It was 14px medium, the
                 same voice as a button label beside it. */}
-            <h3 className="ml-1 text-[22px] font-normal leading-7">{heading}</h3>
+            <h3 className="ml-1 min-w-0 text-base font-medium leading-6 max-md:order-first max-md:mr-auto max-md:truncate md:text-[22px] md:font-normal md:leading-7">
+              {heading}
+            </h3>
           </>
         )}
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2 max-md:hidden">
           {/* The panel's two lists as pickers, on a phone and while the panel
               is closed: a filter is never applied out of sight. */}
           <div className={`flex flex-wrap items-center gap-2 ${panelOpen ? "md:hidden" : ""}`}>
@@ -696,7 +727,29 @@ export function AppointmentsView({
           isOwner={isOwner}
         />
       </div>
-      <div className={view === "list" ? "min-w-0 flex-1 space-y-4" : "flex min-h-0 min-w-0 flex-1 flex-col gap-4"}>
+      {showingMobilePanel && (
+        <div className="thin-scroll min-h-0 min-w-0 flex-1 overflow-y-auto px-1 pb-3">
+          <CalendarPanel
+            className="flex"
+            anchor={anchor}
+            highlight={view === "week" || view === "day" ? visiblePeriod : null}
+            onPickDay={(day) => {
+              setAnchor(day);
+              if (view === "list" || view === "year") setView("week");
+              setMobilePanelOpen(false);
+            }}
+            staff={panelStaff}
+            withUnassigned={withUnassigned}
+            staffFilter={filters.staff}
+            onStaffFilter={(next) => changeFilters({ staff: next })}
+            isOwner={isOwner}
+          />
+        </div>
+      )}
+      <div
+        hidden={showingMobilePanel}
+        className={view === "list" ? "min-w-0 flex-1 space-y-4" : "flex min-h-0 min-w-0 flex-1 flex-col gap-4"}
+      >
 
       {appointments !== undefined && byDay.length === 0 && view === "list" && (
         <p className="text-sm text-[var(--muted)]">{t("appointments.none")}</p>
@@ -956,6 +1009,28 @@ export function AppointmentsView({
       </div>
       </div>
 
+      {/* The phone's foot: Today on the left, the view menu on the right,
+          opening upward (Nudge f7525fff). Pinned to the bottom of a
+          page-scrolling list. */}
+      {!mdUp && !showingMobilePanel && (
+        <div
+          className={`flex shrink-0 items-center justify-between gap-2 ${
+            view === "list" ? "sticky bottom-0 z-10 bg-[var(--pane)] py-2" : ""
+          }`}
+        >
+          <button
+            className={buttonClass("pill", "sm")}
+            onClick={() => {
+              setAnchor(startOfDay(Date.now()));
+              if (view === "list") document.querySelector("main")?.scrollTo({ top: 0 });
+            }}
+          >
+            {t("appointments.today")}
+          </button>
+          <ViewMenu view={view} onView={setView} placement="above" />
+        </div>
+      )}
+
       {confirmDialog}
       {/* A failed drag already snapped back; this says why, once, without a
           modal in the way of the calendar the owner is looking at. */}
@@ -1141,9 +1216,12 @@ const VIEW_MENU_W = 176;
 function ViewMenu({
   view,
   onView,
+  placement,
 }: {
   view: ViewMode;
   onView: (next: ViewMode) => void;
+  // The phone's foot sits at the bottom of the screen: open upward.
+  placement?: "above";
 }) {
   const { t } = useLanguage();
   // Portal + fixed through the shared hook, which follows the button when the
@@ -1153,6 +1231,8 @@ function ViewMenu({
   const { triggerRef, panelRef, pos, open, toggle, close } = useAnchoredPanel(
     VIEW_MENU_W,
     VIEW_MODES.length * 32 + 8,
+    placement === "above" ? "right" : "left",
+    { prefer: placement === "above" ? "above" : "below" },
   );
 
   const current = VIEW_MODES.find((mode) => mode.id === view);

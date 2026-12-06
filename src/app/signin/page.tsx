@@ -7,33 +7,21 @@ import { useAuthActions } from "@convex-dev/auth/react";
 import { useConvexAuth, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { useLanguage } from "@/lib/LanguageProvider";
+import { LANGUAGES, isLanguage, type Language, type TranslationKey } from "@/lib/i18n";
 import { LEGAL_UI } from "@/lib/legal";
 import { MARKETING_ORIGIN } from "@/lib/hosts";
 import { BrandMark } from "@/components/BrandMark";
-import type { TranslationKey } from "@/lib/i18n";
 
 // The sign-in page is also the landing page: autotakt.dev's "Start now"
 // sends strangers here, and a bare Google button read as some other
-// company's tool, so people left. It borrows Nudge's demo landing
-// (DemoAboutView): white page, gradient headline, glass feature cards over
-// soft colour, the illustrated journey, then the one thing we do for them
-// (the phone line and WhatsApp). The headline is the first text; the mark
-// sits in the page's top bar, not above it.
-
-const FEATURES = ["phone", "booking", "reminders", "calendar"] as const;
-type Feature = (typeof FEATURES)[number];
-
-const FEATURE_TILE: Record<Feature, string> = {
-  phone: "from-emerald-400 to-green-600",
-  booking: "from-orange-400 to-red-500",
-  reminders: "from-violet-400 to-indigo-600",
-  calendar: "from-sky-400 to-blue-600",
-};
+// company's tool, so people left. In Nudge's landing style (DemoAboutView),
+// and it fits one desktop screen: headline, the Google button, three steps,
+// one line on what we do for them, a footer. Nothing below the fold.
 
 // Nudge's journey sheet: four columns (enquiry, message, call, booked) by
 // three people. The bottom row's person carries no industry prop on the
 // three crops used here, which keeps the page vertical-agnostic.
-const JOURNEY = [
+const STEPS = [
   { key: "call", column: "66.667%" },
   { key: "booked", column: "100%" },
   { key: "remind", column: "33.333%" },
@@ -42,8 +30,27 @@ const JOURNEY = [
 const PILL =
   "inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-base font-semibold transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2";
 
+// The visitor's language from where they came: an explicit `?lang=xx` on
+// the Start now link wins, then the language path of the autotakt.dev page
+// they clicked from (autotakt.dev/en/…). Neither: the stored or browser
+// language LanguageProvider already chose.
+function arrivalLanguage(): Language | null {
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (isLanguage(param)) return param;
+  try {
+    const from = new URL(document.referrer);
+    if (from.hostname === "autotakt.dev" || from.hostname.endsWith(".autotakt.dev")) {
+      const segment = from.pathname.split("/")[1];
+      if (isLanguage(segment)) return segment;
+    }
+  } catch {
+    // No referrer, or not a URL: keep the language already chosen.
+  }
+  return null;
+}
+
 export default function SignInPage() {
-  const { t, language } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const { isAuthenticated } = useConvexAuth();
   const { signIn } = useAuthActions();
   const router = useRouter();
@@ -52,6 +59,11 @@ export default function SignInPage() {
   const contactHref = contactEmail ? `mailto:${contactEmail}` : MARKETING_ORIGIN;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const arrived = arrivalLanguage();
+    if (arrived) setLanguage(arrived);
+  }, [setLanguage]);
 
   // Somebody already signed in does not get shown a sign-in page: the
   // anonymous demo sign-in sets a session in place, and the server check on
@@ -72,8 +84,8 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[var(--card)] text-[var(--foreground)]">
-      <header className="mx-auto flex h-16 max-w-[1180px] items-center px-5 sm:px-8">
+    <div className="flex min-h-dvh flex-col bg-[var(--card)] text-[var(--foreground)]">
+      <header className="mx-auto flex h-14 w-full max-w-[1080px] shrink-0 items-center px-5 sm:px-8">
         <a href={MARKETING_ORIGIN} className="flex items-center gap-2.5 rounded-md">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white dark:ring-1 dark:ring-white/10">
             <BrandMark small />
@@ -82,16 +94,16 @@ export default function SignInPage() {
         </a>
       </header>
 
-      <main className="mx-auto max-w-[1180px] px-5 pb-16 sm:px-8">
-        <section className="pt-8 text-center sm:pt-14">
-          <h1 className="mx-auto max-w-[16ch] text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+      <main className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col justify-center px-5 py-6 sm:px-8">
+        <section className="text-center">
+          <h1 className="mx-auto max-w-[18ch] text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             <span className="hero-accent">{t("signin.title")}</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[52ch] text-balance text-lg font-medium leading-relaxed text-[var(--muted-strong)] sm:mt-6 sm:text-[1.3rem] sm:leading-[1.45]">
+          <p className="mx-auto mt-4 max-w-[52ch] text-balance text-lg font-medium leading-relaxed text-[var(--muted-strong)] sm:mt-5 sm:text-xl">
             {t("signin.subtitle")}
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row">
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button
               type="button"
               disabled={busy}
@@ -122,137 +134,73 @@ export default function SignInPage() {
           </p>
         </section>
 
-        <section aria-label={t("signin.featuresLabel")} className="relative isolate mt-14 sm:mt-20">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 -inset-y-20 -z-10 overflow-hidden">
-            <span className="absolute left-[12%] top-[38%] h-40 w-[32%] rounded-full bg-emerald-400/25 blur-3xl dark:bg-emerald-400/15" />
-            <span className="absolute left-[38%] top-[48%] h-40 w-[28%] rounded-full bg-violet-400/25 blur-3xl dark:bg-violet-400/15" />
-            <span className="absolute right-[12%] top-[38%] h-40 w-[30%] rounded-full bg-sky-400/25 blur-3xl dark:bg-sky-400/15" />
+        <section className="relative isolate mt-10 sm:mt-12">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 -inset-y-16 -z-10 overflow-hidden">
+            <span className="absolute left-[8%] top-[30%] h-36 w-[32%] rounded-full bg-emerald-400/20 blur-3xl dark:bg-emerald-400/10" />
+            <span className="absolute left-[36%] top-[42%] h-36 w-[28%] rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-400/10" />
+            <span className="absolute right-[8%] top-[30%] h-36 w-[30%] rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-400/10" />
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {FEATURES.map((feature) => (
-              <li
-                key={feature}
-                className="min-w-0 rounded-3xl bg-white/60 p-6 ring-1 ring-inset ring-black/[0.06] backdrop-blur-xl dark:bg-white/[0.04] dark:ring-white/10"
-              >
-                <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-[14px] bg-linear-to-b text-white ring-1 ring-inset ring-white/25 ${FEATURE_TILE[feature]}`}
-                >
-                  <FeatureIcon feature={feature} />
-                </span>
-                <h3 className="mt-5 text-lg font-semibold tracking-tight">
-                  {t(`signin.${feature}Title` as TranslationKey)}
-                </h3>
-                <p className="mt-1 text-pretty text-base leading-6">
-                  {t(`signin.${feature}Body` as TranslationKey)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="signin-journey" className="mt-20 sm:mt-24">
-          <h2 id="signin-journey" className="text-center text-2xl font-semibold tracking-tight sm:text-3xl">
-            {t("signin.journeyTitle")}
-          </h2>
-          <ol className="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-3 sm:gap-8">
-            {JOURNEY.map(({ key, column }) => (
+          <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {STEPS.map(({ key, column }) => (
               <li
                 key={key}
-                className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-4 text-left sm:flex sm:flex-col sm:items-center sm:text-center"
+                className="flex min-w-0 items-center gap-4 rounded-3xl bg-white/60 p-4 ring-1 ring-inset ring-black/[0.06] backdrop-blur-xl sm:flex-col sm:p-5 sm:text-center dark:bg-white/[0.04] dark:ring-white/10"
               >
                 <div
                   aria-hidden
-                  className="h-[88px] w-[88px] shrink-0 sm:h-[168px] sm:w-[168px]"
-                  style={{
-                    background: `url('/images/journey.webp') ${column} 100% / 400% 300% no-repeat`,
-                  }}
+                  className="h-20 w-20 shrink-0 sm:h-28 sm:w-28"
+                  style={{ background: `url('/images/journey.webp') ${column} 100% / 400% 300% no-repeat` }}
                 />
-                <div>
-                  <h3 className="text-base font-semibold">{t(`signin.${key}Title` as TranslationKey)}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed">{t(`signin.${key}Body` as TranslationKey)}</p>
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold tracking-tight">{t(`signin.${key}Title` as TranslationKey)}</h2>
+                  <p className="mt-1 text-pretty text-sm leading-relaxed">{t(`signin.${key}Body` as TranslationKey)}</p>
                 </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="mx-auto mt-20 flex max-w-4xl flex-col gap-5 rounded-3xl bg-[var(--pane)] p-6 sm:mt-24 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div className="flex gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--card)] text-[var(--foreground)] ring-1 ring-inset ring-black/[0.06] dark:ring-white/10">
-              <PhoneIcon />
-            </span>
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">{t("signin.lineTitle")}</h2>
-              <p className="mt-1 max-w-[60ch] text-pretty text-[15px] leading-relaxed text-[var(--muted-strong)]">
-                {t("signin.lineBody")}
-              </p>
-            </div>
-          </div>
-          <a
-            href={contactHref}
-            className={`${PILL} h-11 shrink-0 bg-[var(--card)] px-6 text-[15px] ring-1 ring-inset ring-[var(--border)] hover:bg-[var(--muted-bg)]`}
-          >
+        <p className="mx-auto mt-8 max-w-[64ch] text-balance text-center text-[15px] leading-relaxed text-[var(--muted-strong)]">
+          {t("signin.lineNote")}{" "}
+          <a href={contactHref} className="font-semibold text-[var(--foreground)] underline-offset-4 hover:underline">
             {t("signin.contact")}
           </a>
-        </section>
-
-        <footer className="mx-auto mt-16 flex max-w-4xl flex-wrap items-center justify-between gap-4 text-sm">
-          <FooterLink href={MARKETING_ORIGIN}>{t("app.name")}</FooterLink>
-          <nav className="flex gap-5 text-[var(--muted)]">
-            <FooterLink href="/privacy">{LEGAL_UI[language].privacy}</FooterLink>
-            <FooterLink href="/terms">{LEGAL_UI[language].terms}</FooterLink>
-          </nav>
-        </footer>
+        </p>
       </main>
+
+      <footer className="mx-auto flex w-full max-w-[1080px] shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-5 text-sm sm:px-8">
+        <nav aria-label={t("signin.language")} className="flex gap-4">
+          {LANGUAGES.map(({ code, label }) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-pressed={language === code}
+              onClick={() => setLanguage(code)}
+              className={
+                language === code
+                  ? "font-semibold text-[var(--foreground)]"
+                  : "text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+              }
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        <nav className="flex gap-5 text-[var(--muted)]">
+          <FooterLink href="/privacy">{LEGAL_UI[language].privacy}</FooterLink>
+          <FooterLink href="/terms">{LEGAL_UI[language].terms}</FooterLink>
+        </nav>
+      </footer>
     </div>
   );
 }
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
-  const className = "transition-colors hover:text-[var(--foreground)] hover:underline";
-  return href.startsWith("/") ? (
-    <Link href={href} className={className}>
+  return (
+    <Link href={href} className="transition-colors hover:text-[var(--foreground)] hover:underline">
       {children}
     </Link>
-  ) : (
-    <a href={href} className={`font-semibold ${className}`}>
-      {children}
-    </a>
-  );
-}
-
-function FeatureIcon({ feature }: { feature: Feature }) {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      {feature === "phone" ? (
-        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" />
-      ) : feature === "booking" ? (
-        <>
-          <path d="M8 2v4M16 2v4" />
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <path d="M3 10h18M9 16l2 2 4-4" />
-        </>
-      ) : feature === "reminders" ? (
-        <>
-          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-          <path d="M8 12h.01M12 12h.01M16 12h.01" />
-        </>
-      ) : (
-        <>
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" />
-    </svg>
   );
 }
 

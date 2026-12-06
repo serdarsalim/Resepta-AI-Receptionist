@@ -121,7 +121,13 @@ export const proxy = convexAuthNextjsMiddleware(async (request, { convexAuth }) 
     return nextjsMiddlewareRedirect(request, "/");
   }
   if (!isSignInPage(request) && !isAuthed) {
-    return nextjsMiddlewareRedirect(request, "/signin");
+    // Keep `?lang=` so autotakt.dev's Start now link opens the sign-in
+    // page in the visitor's language (src/app/signin/page.tsx).
+    const lang = request.nextUrl.searchParams.get("lang");
+    return nextjsMiddlewareRedirect(
+      request,
+      lang ? `/signin?lang=${encodeURIComponent(lang)}` : "/signin",
+    );
   }
 }, {
   // Stay signed in across a browser restart (P18, Nudge ee5537f0). Without a

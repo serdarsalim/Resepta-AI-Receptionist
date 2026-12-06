@@ -257,56 +257,6 @@ const dictionary = {
     en: "Autotakt answers your calls, books appointments into your calendar and reminds customers on WhatsApp. Sign up with Google and set it up yourself.",
     de: "Autotakt nimmt Ihre Anrufe an, trägt Termine in Ihren Kalender ein und erinnert Kunden per WhatsApp. Registrieren Sie sich mit Google und richten Sie alles selbst ein.",
   },
-  "signin.featuresLabel": {
-    tr: "Neler var",
-    en: "What it covers",
-    de: "Was dazugehört",
-  },
-  "signin.phoneTitle": {
-    tr: "Telefon asistanı",
-    en: "Phone agent",
-    de: "Telefonassistent",
-  },
-  "signin.phoneBody": {
-    tr: "Müşterinizin dilinde aramaları yanıtlar, siz çalışırken randevu alır.",
-    en: "Answers calls in your customers' language and books while you work.",
-    de: "Nimmt Anrufe in der Sprache Ihrer Kunden an und bucht, während Sie arbeiten.",
-  },
-  "signin.bookingTitle": {
-    tr: "Randevu sayfası",
-    en: "Booking page",
-    de: "Buchungsseite",
-  },
-  "signin.bookingBody": {
-    tr: "Müşterileriniz boş saati gece gündüz kendileri seçer.",
-    en: "Customers pick a free time on their own, day or night.",
-    de: "Kunden wählen selbst einen freien Termin, rund um die Uhr.",
-  },
-  "signin.remindersTitle": {
-    tr: "WhatsApp hatırlatmaları",
-    en: "WhatsApp reminders",
-    de: "WhatsApp-Erinnerungen",
-  },
-  "signin.remindersBody": {
-    tr: "Onaylar ve hatırlatmalar kendiliğinden gider, müşteriler randevusuna gelir.",
-    en: "Confirmations and reminders go out by themselves, so people show up.",
-    de: "Bestätigungen und Erinnerungen gehen von selbst raus, damit Kunden erscheinen.",
-  },
-  "signin.calendarTitle": {
-    tr: "Tek takvim",
-    en: "One calendar",
-    de: "Ein Kalender",
-  },
-  "signin.calendarBody": {
-    tr: "Tüm randevular, müşteriler ve aramalar ekibiniz için tek yerde.",
-    en: "Every booking, customer and call in one place for your team.",
-    de: "Alle Termine, Kunden und Anrufe an einem Ort für Ihr Team.",
-  },
-  "signin.journeyTitle": {
-    tr: "Bir aramadan onaylı randevuya",
-    en: "From a phone call to a booked appointment",
-    de: "Vom Anruf zum gebuchten Termin",
-  },
   "signin.callTitle": {
     tr: "Müşteri arar",
     en: "A customer calls",
@@ -337,16 +287,12 @@ const dictionary = {
     en: "On WhatsApp the day before, in their own language.",
     de: "Per WhatsApp am Vortag, in der Sprache des Kunden.",
   },
-  "signin.lineTitle": {
-    tr: "Kurulumu siz yapın, hattı biz bağlayalım",
-    en: "You set it up, we connect the line",
-    de: "Sie richten ein, wir schalten die Leitung frei",
+  "signin.lineNote": {
+    tr: "Kurulumu burada siz yaparsınız. Canlıya geçmeye hazır olduğunuzda telefon numaranızı ve WhatsApp'ı biz bağlarız.",
+    en: "You set everything up here. When you're ready to go live, we connect your phone number and WhatsApp.",
+    de: "Sie richten alles hier selbst ein. Sobald Sie live gehen m\u00f6chten, verbinden wir Ihre Telefonnummer und WhatsApp.",
   },
-  "signin.lineBody": {
-    tr: "Hizmetlerinizi ekleyin, telefon asistanınızı oluşturun ve mesajlarınızı burada yazın. Canlıya geçmeye hazır olduğunuzda telefon numaranızı ve WhatsApp'ı biz bağlarız.",
-    en: "Add your services, build your phone agent and write your messages here. When you're ready to go live, we connect your phone number and WhatsApp.",
-    de: "Legen Sie Leistungen an, bauen Sie Ihren Telefonassistenten und schreiben Sie Ihre Nachrichten hier. Sobald Sie live gehen möchten, verbinden wir Ihre Telefonnummer und WhatsApp.",
-  },
+  "signin.language": { tr: "Dil", en: "Language", de: "Sprache" },
   "signin.contact": {
     tr: "Bize ulaşın",
     en: "Contact us",

@@ -637,7 +637,13 @@ function ShellHeader({
             })}
           </nav>
         ) : null}
-        <h1 className="page-title truncate text-sm font-semibold md:text-base">
+        {/* The calendar names its month in its own toolbar on a phone, so the
+            bar's title stays for screen readers only there (Nudge bc0f605e). */}
+        <h1
+          className={`page-title truncate text-sm font-semibold md:text-base ${
+            titleKey === "nav.appointments" && overrideTitle === undefined && !crumbs?.length ? "max-md:sr-only" : ""
+          }`}
+        >
           {overrideTitle ?? t(titleKey)}
         </h1>
         {overrideContactId && <PinDot customerId={overrideContactId} />}
