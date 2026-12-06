@@ -59,12 +59,27 @@ export function formatDay(ms: number, language: Language, timezone?: string): st
   }).format(new Date(ms));
 }
 
+// One formatter per shape, language and zone, built on first use: building
+// an Intl.DateTimeFormat costs far more than using one, and the calendar
+// prints every block's times on every drag step (Nudge d4d40109).
+const formatters = new Map<string, Intl.DateTimeFormat>();
+function cachedFormatter(
+  shape: "time" | "dayHeading",
+  language: Language,
+  timezone: string | undefined,
+  options: Intl.DateTimeFormatOptions,
+): Intl.DateTimeFormat {
+  const key = `${shape}|${language}|${timezone ?? ""}`;
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Intl.DateTimeFormat(LOCALE[language], { timeZone: timezone, ...options });
+    formatters.set(key, f);
+  }
+  return f;
+}
+
 export function formatTime(ms: number, language: Language, timezone?: string): string {
-  return new Intl.DateTimeFormat(LOCALE[language], {
-    timeZone: timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(ms));
+  return cachedFormatter("time", language, timezone, { hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
 }
 
 // A feed row's stamp where the Calls and Email tabs dropped their day chips
@@ -122,8 +137,7 @@ export function formatAgo(ms: number, language: Language, now: number = Date.now
 }
 
 export function formatDayHeading(ms: number, language: Language, timezone?: string): string {
-  return new Intl.DateTimeFormat(LOCALE[language], {
-    timeZone: timezone,
+  return cachedFormatter("dayHeading", language, timezone, {
     weekday: "long",
     day: "numeric",
     month: "long",
