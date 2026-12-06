@@ -35,6 +35,13 @@ const FOOTER_LANGUAGES = (["en", "de", "tr"] as const).map((code) => ({
   label: LANGUAGES.find((l) => l.code === code)!.label,
 }));
 
+// The company site's contact page, in the page's language.
+const CONTACT_PAGE: Record<Language, string> = {
+  en: `${MARKETING_ORIGIN}/en/contact`,
+  de: `${MARKETING_ORIGIN}/de/kontakt`,
+  tr: `${MARKETING_ORIGIN}/tr/iletisim`,
+};
+
 const PILL =
   "inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-base font-semibold transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2";
 
@@ -63,8 +70,7 @@ export default function SignInPage() {
   const { signIn } = useAuthActions();
   const router = useRouter();
   const walkIn = useQuery(api.demo.walkInEnabled, {});
-  const contactEmail = useQuery(api.platformConfig.legalContact, {});
-  const contactHref = contactEmail ? `mailto:${contactEmail}` : MARKETING_ORIGIN;
+  const contactHref = CONTACT_PAGE[language];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
 
