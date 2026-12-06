@@ -3,7 +3,7 @@
 
 # Nudge → Resepta sync: status
 
-**Needs you:** Sealing the stored WhatsApp and calendar keys (P17) waits for you to create a dedicated secret in the Convex environment. Whether a cancelled booking should come back by Undo or from a Cancelled list (P38) is your call.
+**Needs you:** Sealing the stored WhatsApp and calendar keys (P17) waits for you to create a dedicated secret in the Convex environment.
 
 **New since last time (2026-12-06):**
 - Calendar side panel: the Team list folds, a box before a search line ticks everyone or no one, any person can be unticked, smaller boxes and names that wrap.
