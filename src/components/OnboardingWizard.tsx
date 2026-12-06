@@ -308,7 +308,7 @@ export function OnboardingWizard() {
             </p>
           </div>
 
-          <div className="thin-scroll stable-gutter mt-4 min-h-0 flex-1 overflow-y-auto px-5 pb-2">
+          <div className="thin-scroll stable-gutter mt-3.5 min-h-0 flex-1 overflow-y-auto px-5 pb-2 pt-0.5">
           {step === "name" && (
             <form
               onSubmit={(event) => {
@@ -323,6 +323,7 @@ export function OnboardingWizard() {
                   setNameError(null);
                 }}
                 aria-label={t("onboarding.businessName")}
+                placeholder={t("onboarding.namePlaceholder")}
                 required
                 autoFocus
                 className="w-full"
@@ -332,6 +333,30 @@ export function OnboardingWizard() {
               <p className="mt-2 min-h-5 text-sm text-red-600 dark:text-red-400">
                 {nameError}
               </p>
+              {/* The hint says the name appears in customer messages; this
+                  shows it, filling in as they type, in the thread's own look. */}
+              <div
+                aria-hidden
+                className="chat-font mt-3 rounded-xl bg-[var(--conversation-paper)] px-4 py-5"
+              >
+                <p
+                  className="max-w-[85%] rounded-lg rounded-tl-none bg-[var(--card)] px-3 py-2 text-[14.2px] leading-[19px]"
+                  style={{ boxShadow: "var(--bubble-shadow)" }}
+                >
+                  {t("onboarding.namePreviewBefore")}
+                  {name.trim() ? (
+                    <span className="font-semibold">{name.trim()}</span>
+                  ) : (
+                    <span className="text-[var(--muted)]">
+                      {t("onboarding.namePreviewFallback")}
+                    </span>
+                  )}
+                  {t("onboarding.namePreviewAfter")}
+                  <span className="ml-2 inline-block translate-y-1 text-[11px] text-[var(--muted)]">
+                    14:02
+                  </span>
+                </p>
+              </div>
             </form>
           )}
 

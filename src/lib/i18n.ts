@@ -361,6 +361,26 @@ const dictionary = {
     en: "What's your business called?",
     de: "Wie heißt Ihr Betrieb?",
   },
+  "onboarding.namePlaceholder": {
+    tr: "Örn. Yıldız Kuaför",
+    en: "e.g. Northside Studio",
+    de: "z. B. Studio Nord",
+  },
+  "onboarding.namePreviewBefore": {
+    tr: "Merhaba Ayşe, Perşembe 14:00'teki randevunuz için ",
+    en: "Hi Sarah, your appointment at ",
+    de: "Hallo Anna, Ihr Termin bei ",
+  },
+  "onboarding.namePreviewAfter": {
+    tr: " sizi bekliyor. Görüşmek üzere!",
+    en: " is on Thursday at 2:00 PM. See you then!",
+    de: " ist am Donnerstag um 14:00 Uhr. Bis dann!",
+  },
+  "onboarding.namePreviewFallback": {
+    tr: "işletmeniz",
+    en: "your business",
+    de: "Ihrem Betrieb",
+  },
   "onboarding.nameHint": {
     tr: "Müşterilerinize giden mesajlarda görünecek.",
     en: "It appears in messages to your customers.",
