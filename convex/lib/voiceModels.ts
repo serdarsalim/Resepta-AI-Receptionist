@@ -60,7 +60,6 @@ export type VoiceModelChoice = {
 
 export const VOICE_MODEL_CHOICES: VoiceModelChoice[] = [
   { id: "claude-4.5-haiku", label: "Claude 4.5 Haiku", usdPerMinute: 0.025 },
-  { id: "claude-4.5-sonnet", label: "Claude 4.5 Sonnet", usdPerMinute: 0.08 },
   { id: "claude-4.6-sonnet", label: "Claude 4.6 Sonnet", usdPerMinute: 0.08 },
   { id: "claude-5-sonnet", label: "Claude 5 Sonnet", usdPerMinute: 0.08 },
   // The 5.6 pair, added 2026-08-24. Two variants and no plain "gpt-5.6" —
@@ -79,7 +78,6 @@ export const VOICE_MODEL_CHOICES: VoiceModelChoice[] = [
   { id: "gpt-5-nano", label: "GPT 5 Nano", usdPerMinute: 0.003 },
   { id: "gpt-4.1", label: "GPT 4.1", usdPerMinute: 0.045, fastUsdPerMinute: 0.09 },
   { id: "gpt-4.1-mini", label: "GPT 4.1 Mini", usdPerMinute: 0.016, fastUsdPerMinute: 0.032 },
-  { id: "gpt-4.1-nano", label: "GPT 4.1 Nano", usdPerMinute: 0.004, fastUsdPerMinute: 0.008 },
   { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", usdPerMinute: 0.069 },
   { id: "gemini-3.5-flash", label: "Gemini 3.5 Flash", usdPerMinute: 0.081 },
   { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash Lite", usdPerMinute: 0.023 },

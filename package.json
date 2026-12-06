@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "check:retell": "node scripts/check-retell-api.mjs",
     "lint": "eslint"
   },
   "dependencies": {

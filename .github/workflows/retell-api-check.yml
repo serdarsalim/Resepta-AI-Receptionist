@@ -1,0 +1,34 @@
+# Weekly: does every Retell endpoint and field Autotakt uses still exist, and is
+# any of it deprecated? Checked against Retell's published API spec
+# (docs.retellai.com/openapi.yaml) by scripts/check-retell-api.mjs.
+#
+# WHY: Retell's deprecation emails cannot be told apart from noise; most are
+# about something we do not use. A red run here is the one that needs action,
+# and GitHub emails the repo owner when it goes red. A green week means any
+# Retell deprecation email can be filed unread.
+#
+# Runs on GitHub's infrastructure, like the mirror backup, so it fires whether
+# or not any of our machines are awake. No `npm ci`: the script has no
+# dependencies. `workflow_dispatch` runs it by hand and re-arms the schedule
+# after 60 quiet days.
+
+name: Retell API check
+
+on:
+  schedule:
+    - cron: "41 6 * * 1" # Mondays 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-retell-api.mjs
