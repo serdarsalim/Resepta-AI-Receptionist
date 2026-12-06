@@ -591,13 +591,12 @@ pills, feed filters) are NOT tabs.
 `semantics` says radio, tabs or menuitemradio; a radio group has one tab stop
 and arrow keys.
 
-## Every scrolling page ends with room below the last card
+## A stacked page's last card runs to the pane's foot (2026-12-06)
 
-Canonical in Mana. `.page-stack` (`globals.css`, 6rem bottom padding) goes on
-the ROOT of every stacked-card view that scrolls. **Never on AppShell's
-`main`**: master-detail views (Inbox, Calendar, ContactView) are `h-full` and
-scroll inside their own cards. A scrolling PANE needs it too: `CallDetail`'s
-`flow` mode carries `pb-24`.
+`.page-stack` (`globals.css`) on the ROOT of every stacked-card view: its
+last `<section>` (a `Card`) or `.fill-card` grows (`.fill-stack` through a
+wrapper); a list card draws before its rows. **Never on AppShell's `main`**
+(Inbox, Calendar, ContactView scroll in their own cards).
 
 ## Scrollbars: two weights, width-only hover
 
@@ -669,11 +668,9 @@ colour utility on a variant.
   are ONE flat frame (`.app-pane`); `main` wears `--content-bg` (`bg-fixed`;
   the calendar uses plain `--pane`), `md:rounded-tl-lg` (a card's 8px) and `.workspace-boundary`. No inset sheet unless the
   cards go first. `data-app-shell` hands back the scrollbar track.
-- **Sidebar glyphs are 16px at stroke 2** (`makeIcon`), 18px in the tab bar;
-  normalise borrowed glyphs at the call site. **Row weight never changes
-  between states** (font-medium; wash, tier and glyph say selected). Each tab
-  keeps its hue; the active row is a 12% tint of it, hover `#f3f1ed`
-  (2026-11-02, after Nudge). The frame is `--navigation-bg` `#faf9f7`, always
+- **Sidebar rows are h-10, 15px, glyphs 18px at stroke 2, in INK, never a
+  hue** (Serdar, 2026-12-06). **Row weight never changes between states**
+  (font-medium); active is a neutral 8% ink wash, hover `#f3f1ed`. The frame is `--navigation-bg` `#faf9f7`, always
   lighter than the `--pane` `#f3f0ed` plane; cards wear a 1px ring.
 - **No product mark inside the app** (Serdar, 2026-10-21). The rail's first
   row is `h-11`, level with the top bar, holding only the fold toggle; the

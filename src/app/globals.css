@@ -538,8 +538,32 @@ thead {
   display: none;
 }
 
+/* A stacked page runs to the foot of the pane and its LAST card fills what is
+   left (Serdar, 2026-12-06, after Nudge), so a short tab ends in a card, not
+   in a strip of background, and a list's card is full height before its rows
+   arrive. Opt-in by shape: a Card (a <section>) that is the last child grows,
+   and so does anything wearing .fill-card; .fill-stack passes the same down
+   through a wrapper. Never stretch a row of controls: a flex row grown taller
+   stretches its buttons. */
 .page-stack {
-  padding-bottom: 6rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: 1rem;
+}
+main:has(> [data-demo-banner]) > .page-stack {
+  min-height: calc(100% - 2.875rem);
+}
+.page-stack > section:last-child,
+.page-stack > .fill-card,
+.fill-stack > section:last-child,
+.fill-stack > .fill-card {
+  flex-grow: 1;
+}
+.page-stack > .fill-stack {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 /* Thin themed scrollbar for internal overflow containers. */

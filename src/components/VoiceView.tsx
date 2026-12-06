@@ -232,7 +232,7 @@ export function VoiceView() {
       </div>
 
       {section === "agents" && (
-        <div className="space-y-4">
+        <div className="fill-stack space-y-4">
           <VoiceCard isOwner={isOwner} site={site} onOpenAgent={openAgent} />
           {/* The wizard's 24-hour number promise, followed through: where
               the registration document and the request stand. Owner-only —

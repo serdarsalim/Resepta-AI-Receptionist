@@ -310,7 +310,7 @@ export function BusinessView() {
           week. */}
       {section === "hours" && <HoursCard isOwner={isOwner} org={settings.org} />}
       {section === "team" && (
-        <div className="space-y-4">
+        <div className="fill-stack space-y-4">
           <PeopleCard isOwner={isOwner} />
           {/* Renders only for an owner who has a second business. */}
           <OtherBusinessesCard isOwner={isOwner} ref={businessesRef} />

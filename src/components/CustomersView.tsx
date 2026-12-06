@@ -782,7 +782,7 @@ export function CustomersView({
       {adding && <NewCustomerSheet onClose={() => setAdding(false)} />}
 
       {customers === undefined && (
-        <p className="text-sm text-[var(--muted)]">{t("common.loading")}</p>
+        <p className="text-sm text-[var(--muted)] sm:hidden">{t("common.loading")}</p>
       )}
       {/* Desktop reads this inside the card, under the toolbar's Add
           customer, so the button is on screen for a salon with no customers
@@ -833,11 +833,11 @@ export function CustomersView({
         </ul>
       )}
 
-      {/* Gated on LOADED, not on having rows, so a salon with no customers
-          yet sees the card's "no customers" line under the toolbar's Add
-          customer rather than nothing at all. */}
-      {customers !== undefined && (
-        <div className="hidden rounded-lg bg-[var(--card)] shadow-[var(--card-shadow)] sm:block">
+      {/* Drawn before the rows arrive and filling the pane (fill-card), so
+          the card stands at full height from the first frame instead of
+          growing as customers load (Serdar, 2026-12-06). */}
+      {(
+        <div className="fill-card hidden rounded-lg bg-[var(--card)] shadow-[var(--card-shadow)] sm:block">
           {/* The table scrolls sideways inside its own card. The page body
               never does.
 
@@ -994,7 +994,7 @@ export function CustomersView({
               </tbody>
             </table>
           </div>
-          ) : (
+          ) : customers === undefined ? null : (
             <p className="p-4 text-sm text-[var(--muted)]">
               {t("customers.none")}
             </p>

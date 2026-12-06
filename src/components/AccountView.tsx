@@ -274,7 +274,7 @@ export function AccountView() {
           somebody else's. Filed under Business it read as salon configuration
           that an owner administers, which is the opposite of how it works.
           This page is the one that means "me, in this workspace". */}
-      <div ref={(node) => void (cardRefs.current.ai = node)}>
+      <div className="fill-stack" ref={(node) => void (cardRefs.current.ai = node)}>
         <McpCard site={resolveSiteUrl()} />
       </div>
     </div>

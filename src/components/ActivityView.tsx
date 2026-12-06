@@ -163,14 +163,14 @@ function AllFeed({
   }
   if (rows.length === 0) {
     return (
-      <div className="rounded-lg bg-[var(--card)] p-4 shadow-[var(--card-shadow)]">
+      <div className="fill-card rounded-lg bg-[var(--card)] p-4 shadow-[var(--card-shadow)]">
         <p className="text-sm text-[var(--muted)]">{t("activity.empty")}</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-lg bg-[var(--card)] shadow-[var(--card-shadow)]">
+    <div className="fill-card overflow-hidden rounded-lg bg-[var(--card)] shadow-[var(--card-shadow)]">
       <ul className="divide-y divide-[var(--table-divider)]">
         {rows.map((row) =>
           row.type === "run" ? (
