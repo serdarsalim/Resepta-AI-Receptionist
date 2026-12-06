@@ -50,7 +50,13 @@ const WORDS: Record<TextLanguage, Set<string>> = {
 export function detectTextLanguage(text: string | null | undefined): TextLanguage | null {
   const t = (text ?? "").replace(/https?:\/\/\S+/g, " ").trim();
   if (!t) return null;
-  if (OTHER_SCRIPT.test(t)) return null;
+  // Another script settles it only when it is most of the letters (Nudge
+  // 8d344920): a call's speech-to-text writes a stray word of a Turkish
+  // caller in Arabic letters, and one such word used to stop the language
+  // being learned at all.
+  const other = (t.match(new RegExp(OTHER_SCRIPT.source, "g")) ?? []).length;
+  const latin = (t.match(/\p{Script=Latin}/gu) ?? []).length;
+  if (other > 0 && other >= latin) return null;
   const words = t.replace(/İ/g, "i").toLowerCase().match(/[\p{L}\p{M}']+/gu) ?? [];
   if (words.length < 2) return null;
   if (TURKISH_ONLY.test(t)) return "tr";
