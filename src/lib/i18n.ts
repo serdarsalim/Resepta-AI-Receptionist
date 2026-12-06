@@ -245,6 +245,53 @@ const dictionary = {
     en: "Sign-in failed. Try again.",
     de: "Anmeldung fehlgeschlagen. Bitte erneut versuchen.",
   },
+  // The sign-in page's pitch: a stranger from autotakt.dev's "Start now"
+  // lands here and must learn what this is before Google asks for consent.
+  "signin.title": {
+    tr: "Yapay zekâ resepsiyonunuzu kendiniz kurun",
+    en: "Set up your AI front desk yourself",
+    de: "Richten Sie Ihren KI-Empfang selbst ein",
+  },
+  "signin.subtitle": {
+    tr: "Autotakt aramalarınızı yanıtlar, randevuları takviminize işler ve müşterilerinize WhatsApp'tan hatırlatma gönderir. Google ile giriş yapın, kendi hızınızda kurun.",
+    en: "Autotakt answers your calls, books appointments into your calendar and reminds customers on WhatsApp. Sign in with Google and set it up at your own pace.",
+    de: "Autotakt nimmt Ihre Anrufe an, trägt Termine in Ihren Kalender ein und erinnert Kunden per WhatsApp. Melden Sie sich mit Google an und richten Sie alles in Ihrem Tempo ein.",
+  },
+  "signin.step1": {
+    tr: "Hizmetlerinizi, fiyatlarınızı, ekibinizi ve çalışma saatlerinizi ekleyin",
+    en: "Add your services, prices, team and opening hours",
+    de: "Leistungen, Preise, Team und Öffnungszeiten anlegen",
+  },
+  "signin.step2": {
+    tr: "Aramaları yanıtlayıp randevu alan bir telefon asistanı oluşturun ve tarayıcınızda konuşarak deneyin",
+    en: "Build a phone agent that answers and books, and talk to it in your browser",
+    de: "Einen Telefonassistenten bauen, der Anrufe annimmt und bucht, und ihn im Browser testen",
+  },
+  "signin.step3": {
+    tr: "Müşterilerinize gidecek onay ve hatırlatma mesajlarını yazın",
+    en: "Write the confirmations and reminders your customers get",
+    de: "Die Bestätigungen und Erinnerungen für Ihre Kunden schreiben",
+  },
+  "signin.step4": {
+    tr: "Müşterilerinizin kendi kullanabileceği randevu sayfanızı paylaşın",
+    en: "Share a booking page customers can use on their own",
+    de: "Eine Buchungsseite teilen, die Ihre Kunden selbst nutzen",
+  },
+  "signin.lineTitle": {
+    tr: "Telefon hattı ve WhatsApp",
+    en: "Phone line and WhatsApp",
+    de: "Telefonleitung und WhatsApp",
+  },
+  "signin.lineBody": {
+    tr: "Canlıya geçmeye hazır olduğunuzda bunları sizin için bağlıyoruz. Bize yazın, halledelim.",
+    en: "We connect these for you when you're ready to go live. Message us and we'll get it done.",
+    de: "Wir schalten beides für Sie frei, sobald Sie live gehen möchten. Schreiben Sie uns, wir kümmern uns darum.",
+  },
+  "signin.contact": {
+    tr: "Bize ulaşın",
+    en: "Contact us",
+    de: "Kontakt aufnehmen",
+  },
 
   "join.title": {
     tr: "Ekibe katılın",
