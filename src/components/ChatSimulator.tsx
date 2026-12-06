@@ -7,7 +7,8 @@ import { api } from "../../convex/_generated/api";
 import { useLanguage } from "@/lib/LanguageProvider";
 import type { TranslationKey } from "@/lib/i18n";
 import { formatDateTimeWithWeekday } from "@/lib/datetime";
-import { buttonClass, fieldClass } from "./Control";
+import { buttonClass } from "./Control";
+import { InfoTip } from "./InfoTip";
 import { CustomerPickField, type PickedCustomer } from "./CustomerPickField";
 
 // The owner's test chat with the WhatsApp assistant (P9b of the Nudge port,
@@ -115,12 +116,19 @@ export function ChatSimulator({
     }
   };
 
+  // Drawn as WhatsApp draws a chat (Serdar, 2026-12-06, Nudge's
+  // ChatAgentTesting): the thread on the chat wallpaper, the assistant's
+  // replies right and green as the business's own, the customer left and
+  // white, and the Inbox's composer pill with its round green send.
   return (
-    <div className={fill ? "flex flex-1 flex-col gap-3" : "space-y-3"}>
-      <p className="text-xs text-[var(--muted)]">{t("chatSim.hint")}</p>
-      <div className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4">
-        <span className="text-xs font-medium">{t("chatSim.chatAs")}</span>
-        <div className="min-w-0">
+    <div
+      className={`chat-font flex min-h-0 flex-col overflow-hidden ${
+        fill ? "flex-1" : "h-[32rem] rounded-lg"
+      }`}
+    >
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[var(--table-divider)] px-3 py-2 sm:px-4">
+        <span className="text-xs font-medium text-[var(--muted-strong)]">{t("chatSim.chatAs")}</span>
+        <div className="w-64 min-w-0 max-w-full">
           <CustomerPickField
             value={customer}
             onChange={(next) => {
@@ -134,67 +142,8 @@ export function ChatSimulator({
             clearLabel={t("chatSim.reset")}
           />
         </div>
-      </div>
-
-      {/* A conversation, so bubbles: the owner's lines as the customer on the
-          right, the assistant's on the left with what it would change. */}
-      <div className={`thin-scroll ${fill ? "min-h-72 flex-1" : "h-72"} space-y-2 overflow-y-auto rounded-lg bg-[var(--muted-bg)] p-3`}>
-        {!customer && lines.length === 0 && (
-          <p className="text-xs text-[var(--muted)]">{t("chatSim.pickFirst")}</p>
-        )}
-        {lines.map((line, index) =>
-          line.role === "user" ? (
-            <div key={index} className="flex justify-end">
-              <p className="max-w-[80%] whitespace-pre-wrap rounded-lg bg-[var(--accent)] px-3 py-1.5 text-sm text-[var(--accent-fg)]">
-                {line.text}
-              </p>
-            </div>
-          ) : (
-            <div key={index} className="flex flex-col items-start gap-1">
-              <p className="max-w-[80%] whitespace-pre-wrap rounded-lg bg-[var(--card)] px-3 py-1.5 text-sm">
-                {line.text}
-              </p>
-              {line.changes.map((change, changeIndex) => (
-                <p
-                  key={changeIndex}
-                  className="max-w-[80%] text-xs text-emerald-700 dark:text-emerald-400"
-                >
-                  {changeText(change, line.timezone)}
-                </p>
-              ))}
-            </div>
-          ),
-        )}
-        {busy && <p className="text-xs text-[var(--muted)]">{t("chatSim.thinking")}</p>}
-        <div ref={endRef} />
-      </div>
-
-      {error && <p className="text-xs text-amber-700 dark:text-amber-400">{error}</p>}
-
-      <div className="flex items-center gap-2">
-        <input
-          value={text}
-          disabled={busy}
-          onChange={(event) => setText(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && !event.shiftKey) {
-              event.preventDefault();
-              send();
-            }
-          }}
-          placeholder={t("chatSim.placeholder")}
-          className={`${fieldClass("sm")} min-w-0 flex-1`}
-        />
-        <button
-          type="button"
-          disabled={busy || !text.trim()}
-          onClick={send}
-          className={buttonClass("primary", "sm")}
-        >
-          {t("chatSim.send")}
-        </button>
-      </div>
-      <div className="flex justify-end gap-2">
+        <InfoTip text={t("chatSim.hint")} />
+        <span className="min-w-0 flex-1" />
         {lines.length > 0 && (
           <button
             type="button"
@@ -213,6 +162,98 @@ export function ChatSimulator({
             {t("common.close")}
           </button>
         )}
+      </div>
+
+      <div className="chat-wallpaper flex min-h-0 flex-1 flex-col">
+        <div className="thin-scroll min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-3 sm:px-6">
+          {lines.length === 0 && (
+            <p className="mx-auto mt-10 max-w-xs rounded-lg bg-[var(--chat-field)] px-3 py-2 text-center text-xs text-[var(--chat-stamp)] shadow-sm">
+              {customer ? t("chatSim.hint") : t("chatSim.pickFirst")}
+            </p>
+          )}
+          {lines.map((line, index) => {
+            const ours = line.role === "assistant";
+            // A new speaker opens a run: more air above it, and its first
+            // bubble loses the corner the tail would sit on.
+            const runStart = index === 0 || lines[index - 1].role !== line.role;
+            return (
+              <div
+                key={index}
+                className={`flex flex-col ${ours ? "items-end" : "items-start"} ${
+                  runStart && index > 0 ? "pt-2" : ""
+                }`}
+              >
+                <p
+                  className={`max-w-[65%] whitespace-pre-wrap break-words rounded-lg px-2.5 py-1.5 text-sm text-[var(--chat-ink)] shadow-sm ${
+                    ours
+                      ? `bg-[var(--chat-out)] ${runStart ? "rounded-tr-none" : ""}`
+                      : `bg-[var(--chat-in)] ${runStart ? "rounded-tl-none" : ""}`
+                  }`}
+                >
+                  {line.text}
+                </p>
+                {/* What the reply would have done, beside its words. */}
+                {line.role === "assistant" &&
+                  line.changes.map((change, changeIndex) => (
+                    <p
+                      key={changeIndex}
+                      className="mt-1 inline-flex max-w-[65%] items-center rounded-full bg-[var(--chat-field)] px-2.5 py-1 text-xs text-[var(--chat-stamp)] shadow-sm"
+                    >
+                      {changeText(change, line.timezone)}
+                    </p>
+                  ))}
+              </div>
+            );
+          })}
+          {busy && (
+            <div className="flex justify-end pt-2">
+              <p className="rounded-lg rounded-tr-none bg-[var(--chat-out)] px-2.5 py-1.5 text-sm text-[var(--chat-stamp)] shadow-sm">
+                {t("chatSim.thinking")}
+              </p>
+            </div>
+          )}
+          {error && (
+            <p
+              role="alert"
+              className="mx-auto mt-2 w-fit max-w-[85%] rounded-lg bg-[var(--chat-field)] px-3 py-1.5 text-xs text-red-600 dark:text-red-400 shadow-sm"
+            >
+              {error}
+            </p>
+          )}
+          <div ref={endRef} />
+        </div>
+
+        {/* The Inbox's composer: one pill on the paper, the round green send
+            beside the text. */}
+        <div className="shrink-0 px-4 pb-3 pt-1 sm:px-6">
+          <div className="flex items-end gap-1 rounded-3xl bg-[var(--chat-field)] py-1.5 pl-3 pr-1.5 shadow-sm">
+            <textarea
+              aria-label={t("chatSim.placeholder")}
+              placeholder={t("chatSim.placeholder")}
+              value={text}
+              rows={1}
+              onChange={(event) => setText(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  send();
+                }
+              }}
+              className="max-h-32 min-h-[2.25rem] flex-1 resize-none self-center overflow-y-auto bg-transparent px-2 py-2 text-sm text-[var(--chat-ink)] placeholder:text-[var(--chat-stamp)] focus:outline-none"
+            />
+            <button
+              type="button"
+              disabled={busy || !text.trim()}
+              onClick={send}
+              aria-label={t("chatSim.send")}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600 disabled:opacity-40"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

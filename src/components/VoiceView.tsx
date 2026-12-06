@@ -248,7 +248,7 @@ export function VoiceView() {
       {/* Trying the WhatsApp assistant is its own page after Calls, not a
           pop-up off the agents row (Serdar, 2026-12-06). Owner-only. */}
       {section === "whatsapp" && isOwner && (
-        <div className="fill-card flex flex-col rounded-lg bg-[var(--card)] p-3 shadow-[var(--card-shadow)] sm:p-4">
+        <div className="fill-card flex flex-col overflow-hidden rounded-lg bg-[var(--card)] shadow-[var(--card-shadow)]">
           <ChatSimulator fill />
         </div>
       )}
