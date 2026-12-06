@@ -999,7 +999,24 @@ thead {
   max-width: 100%;
   height: auto;
 }
-.email-paper table {
+.email-paper /* A flat list's hairline between rows (Nudge's divide-rule, 2026-12-04, the
+   calendar's List view): `divide-rule` on the container instead of
+   `divide-y`. A row's own border would bend round its rounded hover corners,
+   so the line is the list's, stopping --list-rule-inset from each edge. */
+.divide-rule > * + * {
+  position: relative;
+}
+.divide-rule > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--list-rule-inset, 1rem);
+  right: var(--list-rule-inset, 1rem);
+  border-top: 0.5px solid var(--table-divider);
+  pointer-events: none;
+}
+
+table {
   max-width: 100%;
 }
 /* The WYSIWYG editor's placeholder, which renders inside the paper and would
@@ -1172,4 +1189,30 @@ thead {
 [data-record-roomy] [data-contact-property] .text-xs {
   font-size: 14px;
   line-height: 20px;
+}
+
+/* The landing headline on /signin, Nudge's demo-hero-accent: one gradient
+   drifting slowly through the brand-neutral greens, violets and blues. */
+.hero-accent {
+  background-image: linear-gradient(90deg, var(--color-emerald-600), var(--color-violet-600), var(--color-sky-600), var(--color-emerald-600));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hero-accent-drift 9s linear infinite;
+}
+.dark .hero-accent {
+  background-image: linear-gradient(90deg, var(--color-emerald-400), var(--color-violet-400), var(--color-sky-400), var(--color-emerald-400));
+}
+@keyframes hero-accent-drift {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-accent {
+    animation: none;
+  }
 }

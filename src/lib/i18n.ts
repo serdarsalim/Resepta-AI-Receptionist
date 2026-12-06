@@ -245,47 +245,107 @@ const dictionary = {
     en: "Sign-in failed. Try again.",
     de: "Anmeldung fehlgeschlagen. Bitte erneut versuchen.",
   },
-  // The sign-in page's pitch: a stranger from autotakt.dev's "Start now"
-  // lands here and must learn what this is before Google asks for consent.
+  // The sign-in page is the landing for autotakt.dev's "Start now": a
+  // stranger must learn what this is before Google asks for consent.
   "signin.title": {
-    tr: "Yapay zekâ resepsiyonunuzu kendiniz kurun",
-    en: "Set up your AI front desk yourself",
-    de: "Richten Sie Ihren KI-Empfang selbst ein",
+    tr: "Yapay zekâ resepsiyonunuz",
+    en: "Your AI front desk",
+    de: "Ihr KI-Empfang",
   },
   "signin.subtitle": {
-    tr: "Autotakt aramalarınızı yanıtlar, randevuları takviminize işler ve müşterilerinize WhatsApp'tan hatırlatma gönderir. Google ile giriş yapın, kendi hızınızda kurun.",
-    en: "Autotakt answers your calls, books appointments into your calendar and reminds customers on WhatsApp. Sign in with Google and set it up at your own pace.",
-    de: "Autotakt nimmt Ihre Anrufe an, trägt Termine in Ihren Kalender ein und erinnert Kunden per WhatsApp. Melden Sie sich mit Google an und richten Sie alles in Ihrem Tempo ein.",
+    tr: "Autotakt aramalarınızı yanıtlar, randevuları takviminize işler ve müşterilerinize WhatsApp'tan hatırlatma gönderir. Google ile kaydolun, kendiniz kurun.",
+    en: "Autotakt answers your calls, books appointments into your calendar and reminds customers on WhatsApp. Sign up with Google and set it up yourself.",
+    de: "Autotakt nimmt Ihre Anrufe an, trägt Termine in Ihren Kalender ein und erinnert Kunden per WhatsApp. Registrieren Sie sich mit Google und richten Sie alles selbst ein.",
   },
-  "signin.step1": {
-    tr: "Hizmetlerinizi, fiyatlarınızı, ekibinizi ve çalışma saatlerinizi ekleyin",
-    en: "Add your services, prices, team and opening hours",
-    de: "Leistungen, Preise, Team und Öffnungszeiten anlegen",
+  "signin.featuresLabel": {
+    tr: "Neler var",
+    en: "What it covers",
+    de: "Was dazugehört",
   },
-  "signin.step2": {
-    tr: "Aramaları yanıtlayıp randevu alan bir telefon asistanı oluşturun ve tarayıcınızda konuşarak deneyin",
-    en: "Build a phone agent that answers and books, and talk to it in your browser",
-    de: "Einen Telefonassistenten bauen, der Anrufe annimmt und bucht, und ihn im Browser testen",
+  "signin.phoneTitle": {
+    tr: "Telefon asistanı",
+    en: "Phone agent",
+    de: "Telefonassistent",
   },
-  "signin.step3": {
-    tr: "Müşterilerinize gidecek onay ve hatırlatma mesajlarını yazın",
-    en: "Write the confirmations and reminders your customers get",
-    de: "Die Bestätigungen und Erinnerungen für Ihre Kunden schreiben",
+  "signin.phoneBody": {
+    tr: "Müşterinizin dilinde aramaları yanıtlar, siz çalışırken randevu alır.",
+    en: "Answers calls in your customers' language and books while you work.",
+    de: "Nimmt Anrufe in der Sprache Ihrer Kunden an und bucht, während Sie arbeiten.",
   },
-  "signin.step4": {
-    tr: "Müşterilerinizin kendi kullanabileceği randevu sayfanızı paylaşın",
-    en: "Share a booking page customers can use on their own",
-    de: "Eine Buchungsseite teilen, die Ihre Kunden selbst nutzen",
+  "signin.bookingTitle": {
+    tr: "Randevu sayfası",
+    en: "Booking page",
+    de: "Buchungsseite",
+  },
+  "signin.bookingBody": {
+    tr: "Müşterileriniz boş saati gece gündüz kendileri seçer.",
+    en: "Customers pick a free time on their own, day or night.",
+    de: "Kunden wählen selbst einen freien Termin, rund um die Uhr.",
+  },
+  "signin.remindersTitle": {
+    tr: "WhatsApp hatırlatmaları",
+    en: "WhatsApp reminders",
+    de: "WhatsApp-Erinnerungen",
+  },
+  "signin.remindersBody": {
+    tr: "Onaylar ve hatırlatmalar kendiliğinden gider, müşteriler randevusuna gelir.",
+    en: "Confirmations and reminders go out by themselves, so people show up.",
+    de: "Bestätigungen und Erinnerungen gehen von selbst raus, damit Kunden erscheinen.",
+  },
+  "signin.calendarTitle": {
+    tr: "Tek takvim",
+    en: "One calendar",
+    de: "Ein Kalender",
+  },
+  "signin.calendarBody": {
+    tr: "Tüm randevular, müşteriler ve aramalar ekibiniz için tek yerde.",
+    en: "Every booking, customer and call in one place for your team.",
+    de: "Alle Termine, Kunden und Anrufe an einem Ort für Ihr Team.",
+  },
+  "signin.journeyTitle": {
+    tr: "Bir aramadan onaylı randevuya",
+    en: "From a phone call to a booked appointment",
+    de: "Vom Anruf zum gebuchten Termin",
+  },
+  "signin.callTitle": {
+    tr: "Müşteri arar",
+    en: "A customer calls",
+    de: "Ein Kunde ruft an",
+  },
+  "signin.callBody": {
+    tr: "Telefon asistanınız mesai dışında bile açar.",
+    en: "Your phone agent picks up, even after hours.",
+    de: "Ihr Telefonassistent geht ran, auch nach Feierabend.",
+  },
+  "signin.bookedTitle": {
+    tr: "Saat ayarlanır",
+    en: "The time is booked",
+    de: "Der Termin steht",
+  },
+  "signin.bookedBody": {
+    tr: "Çalışma saatlerinize ve ekibinize bakar, randevuyu takviminize işler.",
+    en: "It checks your hours and team, then puts it on your calendar.",
+    de: "Er prüft Öffnungszeiten und Team und trägt den Termin in Ihren Kalender ein.",
+  },
+  "signin.remindTitle": {
+    tr: "Hatırlatma gider",
+    en: "The reminder goes out",
+    de: "Die Erinnerung geht raus",
+  },
+  "signin.remindBody": {
+    tr: "Bir gün önce WhatsApp'tan, müşterinin kendi dilinde.",
+    en: "On WhatsApp the day before, in their own language.",
+    de: "Per WhatsApp am Vortag, in der Sprache des Kunden.",
   },
   "signin.lineTitle": {
-    tr: "Telefon hattı ve WhatsApp",
-    en: "Phone line and WhatsApp",
-    de: "Telefonleitung und WhatsApp",
+    tr: "Kurulumu siz yapın, hattı biz bağlayalım",
+    en: "You set it up, we connect the line",
+    de: "Sie richten ein, wir schalten die Leitung frei",
   },
   "signin.lineBody": {
-    tr: "Canlıya geçmeye hazır olduğunuzda bunları sizin için bağlıyoruz. Bize yazın, halledelim.",
-    en: "We connect these for you when you're ready to go live. Message us and we'll get it done.",
-    de: "Wir schalten beides für Sie frei, sobald Sie live gehen möchten. Schreiben Sie uns, wir kümmern uns darum.",
+    tr: "Hizmetlerinizi ekleyin, telefon asistanınızı oluşturun ve mesajlarınızı burada yazın. Canlıya geçmeye hazır olduğunuzda telefon numaranızı ve WhatsApp'ı biz bağlarız.",
+    en: "Add your services, build your phone agent and write your messages here. When you're ready to go live, we connect your phone number and WhatsApp.",
+    de: "Legen Sie Leistungen an, bauen Sie Ihren Telefonassistenten und schreiben Sie Ihre Nachrichten hier. Sobald Sie live gehen möchten, verbinden wir Ihre Telefonnummer und WhatsApp.",
   },
   "signin.contact": {
     tr: "Bize ulaşın",

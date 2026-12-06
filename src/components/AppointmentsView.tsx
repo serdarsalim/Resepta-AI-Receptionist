@@ -895,8 +895,10 @@ export function AppointmentsView({
           <h3 className="text-sm font-medium text-[var(--muted)]">
             {formatDayHeading(new Date(day).getTime(), language)}
           </h3>
-          {/* Flat rows on hairlines. No card per day, no border per row. */}
-          <ul className="divide-y divide-[var(--border)]">
+          {/* Flat rows on the shared list hairline: no card per day, no
+              border per row, the line inset to the rows' padding (Nudge
+              36eb0a85). */}
+          <ul className="divide-rule" style={{ ["--list-rule-inset" as string]: "0.5rem" }}>
             {rows.map((appointment) => (
               <li
                 key={appointment._id}
