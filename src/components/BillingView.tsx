@@ -95,25 +95,26 @@ export function BillingView() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 page-stack">
-      {justPaid && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200">
-          {t("wallet.paid")}
-        </div>
-      )}
-      {/* The same in-band honesty as the alert mails: the page says what is
-          stopped, never lets a customer be the messenger. */}
-      {empty && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200">
-          {t("wallet.paused")}
-        </div>
-      )}
-      {low && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">
-          {t("wallet.low")}
-        </div>
-      )}
-
+      {/* TWO cards (Serdar, 2026-12-06): the balance, with its notice inside
+          it, and one history card holding usage and top-ups. */}
       <Card>
+        {justPaid && (
+          <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+            {t("wallet.paid")}
+          </div>
+        )}
+        {/* The same in-band honesty as the alert mails: the page says what is
+            stopped, never lets a customer be the messenger. */}
+        {empty && (
+          <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-900 dark:bg-red-950/40 dark:text-red-200">
+            {t("wallet.paused")}
+          </div>
+        )}
+        {low && (
+          <div className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            {t("wallet.low")}
+          </div>
+        )}
         {/* The rate line and the Stripe paragraph both moved into this (i).
             They were explanation sitting permanently on the one card an owner
             opens to read a number, and explanation belongs one hover away. */}
@@ -174,7 +175,7 @@ export function BillingView() {
           receipts for money they already paid are a trail they consult when
           something looks wrong, not a thing they read. Directly under the
           balance, so "left" and "spent" are one glance apart. */}
-      <Card>
+      <Card fill>
         <p className="text-sm font-medium">{t("voiceBilling.title")}</p>
         {data.months.length === 0 ? (
           <p className="mt-2 text-sm text-[var(--muted)]">
@@ -215,11 +216,10 @@ export function BillingView() {
             </table>
           </div>
         )}
-      </Card>
-      <MessagingUsage />
+      <MessagingUsage embedded />
       {/* The receipt trail. Demoted, not dropped: when a payment does not
           land this is the only place an owner can see whether it ever did. */}
-      <Card>
+      <div className="mt-6 border-t border-[var(--table-divider)] pt-4">
         <p className="text-sm font-medium">{t("wallet.topups")}</p>
         {data.topups.length === 0 ? (
           <p className="mt-2 text-sm text-[var(--muted)]">{t("wallet.noTopups")}</p>
@@ -258,8 +258,8 @@ export function BillingView() {
             </table>
           </div>
         )}
+      </div>
       </Card>
-
     </div>
   );
 }
@@ -325,7 +325,7 @@ function InvoiceBilling({
         </div>
       </Card>
 
-      <Card>
+      <Card fill>
         <p className="text-sm font-medium">{t("voiceBilling.title")}</p>
         {meter.months.length === 0 ? (
           <p className="mt-2 text-sm text-[var(--muted)]">
@@ -366,9 +366,8 @@ function InvoiceBilling({
             </table>
           </div>
         )}
+        <MessagingUsage embedded />
       </Card>
-
-      <MessagingUsage />
     </div>
   );
 }
@@ -378,7 +377,7 @@ function InvoiceBilling({
 // a month with billed activity: a salon whose agent is not priced and whose
 // sends are all free session replies has nothing to read here, and an empty
 // card would only ask a question the voice table already answered.
-function MessagingUsage() {
+function MessagingUsage({ embedded = false }: { embedded?: boolean }) {
   const { t, language } = useLanguage();
   const data = useQuery(api.billing.messagingOverview, {});
   if (!data) return null;
@@ -389,8 +388,11 @@ function MessagingUsage() {
   // Per-reply rates live below a cent ($0.05, $0.025); two forced decimals
   // would round the price the org is actually paying.
   const usdRate = (m: number) => `$${Number((m / 1_000_000).toFixed(4))}`;
+  // Inside the usage card, as a section under a rule, rather than a card of
+  // its own (Serdar, 2026-12-06: too many cards).
+  const Frame = embedded ? EmbeddedSection : Card;
   return (
-    <Card>
+    <Frame>
       <div className="flex items-center gap-2">
         <p className="text-sm font-medium">{t("aiBilling.title")}</p>
         <InfoTip text={t("aiBilling.hint")} />
@@ -444,6 +446,10 @@ function MessagingUsage() {
           </table>
         </div>
       )}
-    </Card>
+    </Frame>
   );
+}
+
+function EmbeddedSection({ children }: { children: React.ReactNode }) {
+  return <div className="mt-6 border-t border-[var(--table-divider)] pt-4">{children}</div>;
 }
