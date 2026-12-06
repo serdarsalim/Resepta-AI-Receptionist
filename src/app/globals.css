@@ -4,7 +4,7 @@
 
 /* Token structure ported from Nudge (src/app/globals.css there): .dark class
    flips the palette (driven by src/lib/theme.ts — sun-based auto), every
-   surface derives from the same small set. Only --brand differs: Resepta's
+   surface derives from the same small set. Only --brand differs: Autotakt's
    mark is its own green, not the Nudge mint. */
 :root {
   --background: #ffffff;
@@ -65,7 +65,7 @@
   --switch-on: #30a67f;
   /* Identity only: the logo tile and the favicon. Separate from --brand on
      purpose. --brand drives row hover, selection wash and table headers, and
-     red there would read as danger on every hover. This is what tells Resepta
+     red there would read as danger on every hover. This is what tells Autotakt
      apart from Nudge at a glance; --brand is what makes the app legible. */
   --logo: #e11d48;
   /* Table surface, taken from the WhatsApp Manager table Serdar picked as the
@@ -114,7 +114,7 @@
   --card-shadow: 0 0 0 1px rgb(0 0 0 / 0.07);
   /* A control sitting ON the sidebar pane: the workspace switcher at the top
      of the rail and, since 2026-10-13, the account row at its foot. Nudge
-     gave its account row a 4% ink tint for the same job; this is Resepta's
+     gave its account row a 4% ink tint for the same job; this is Autotakt's
      material for it, because it is NOT a --foreground wash: the nav rows
      hover at 4.5% black and go active at 8% foreground, so a wash in that
      range on the same pane reads as a row somebody is already touching,

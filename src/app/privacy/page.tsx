@@ -3,8 +3,8 @@ import { LegalDocument } from "@/components/LegalDocument";
 import { legalContactEmail } from "@/lib/legalContact";
 
 export const metadata: Metadata = {
-  title: "Gizlilik politikası | Resepta",
-  description: "Resepta'nın hangi verileri tuttuğunu ve kimlerle paylaştığını anlatır.",
+  title: "Gizlilik politikası | Autotakt",
+  description: "Autotakt'ın hangi verileri tuttuğunu ve kimlerle paylaştığını anlatır.",
   alternates: { canonical: "/privacy" },
 };
 

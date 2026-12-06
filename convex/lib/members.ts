@@ -158,7 +158,7 @@ export async function upsertMembership(
   if (person?.email) {
     await ctx.scheduler.runAfter(0, internal.email.sendInvite, {
       to: person.email,
-      orgName: org.name || "Resepta",
+      orgName: org.name || "Autotakt",
       invitedByName: args.invitedByName,
       language: org.language ?? "tr",
     });
@@ -275,7 +275,7 @@ export async function addMemberByEmail(
   // Fire and forget by design, see email.sendInvite.
   await ctx.scheduler.runAfter(0, internal.email.sendInvite, {
     to: email,
-    orgName: org.name || "Resepta",
+    orgName: org.name || "Autotakt",
     invitedByName: args.invitedByName,
     language: org.language ?? "tr",
     token,

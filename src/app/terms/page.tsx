@@ -3,8 +3,8 @@ import { LegalDocument } from "@/components/LegalDocument";
 import { legalContactEmail } from "@/lib/legalContact";
 
 export const metadata: Metadata = {
-  title: "Kullanım koşulları | Resepta",
-  description: "Resepta'yı kullanırken geçerli olan koşullar.",
+  title: "Kullanım koşulları | Autotakt",
+  description: "Autotakt'ı kullanırken geçerli olan koşullar.",
   alternates: { canonical: "/terms" },
 };
 

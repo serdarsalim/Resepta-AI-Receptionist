@@ -68,8 +68,8 @@ export const metadata: Metadata = {
   // lib/brand.ts. This is what everyone else reads.
   title: DEFAULT_TITLE,
   description:
-    "Resepta connects calls, customer records, appointments, confirmations and reminders in one front desk for appointment businesses.",
-  applicationName: "Resepta",
+    "Autotakt connects calls, customer records, appointments, confirmations and reminders in one front desk for appointment businesses.",
+  applicationName: "Autotakt",
   category: "business",
   metadataBase: new URL(APEX_ORIGIN),
   // Relative, so metadataBase stays the single place the origin is written.
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Resepta",
+    siteName: "Autotakt",
     title: DEFAULT_TITLE,
     description:
       "The call becomes a booking. The follow-up stays connected in one front desk for appointment businesses.",

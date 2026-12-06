@@ -7,7 +7,7 @@
 // importing it from a client component to reach one constant would drag all of
 // that across the boundary. A plain module is the whole fix.
 
-export const PRODUCT_NAME = "Resepta";
+export const PRODUCT_NAME = "Autotakt";
 
 // The public tab title: what a visitor who has never signed in should read.
 export const DEFAULT_TITLE = `${PRODUCT_NAME} | AI front desk for appointment businesses`;

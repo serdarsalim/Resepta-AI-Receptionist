@@ -181,7 +181,7 @@ function Brand() {
   return (
     <span className="flex items-center gap-2">
       <BrandMark small />
-      <span className="text-[15px] font-bold tracking-tight">resepta admin</span>
+      <span className="text-[15px] font-bold tracking-tight">autotakt admin</span>
     </span>
   );
 }

@@ -1144,7 +1144,7 @@ export function UserMenu({
                 and one door to the console is enough. */}
             <div className="border-t border-[var(--border)]">
               <a
-                href="https://docs.resepta.xyz"
+                href="https://get.autotakt.dev/help"
                 target="_blank"
                 rel="noreferrer"
                 role="menuitem"
@@ -1672,7 +1672,7 @@ export function AppShell({
             right end as Nudge has it, and the business switcher sits on a
             row of its own under it (Serdar, 2026-10-21: beside the arrow the
             switcher "looks off"). No product mark: the top-left belongs to
-            the business, and the Resepta brand stays on sign-in and on the
+            the business, and the Autotakt brand stays on sign-in and on the
             pages customers see. Folded, the arrow is all there is, and
             switching business waits for the rail to open. */}
           <div

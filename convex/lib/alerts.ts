@@ -542,7 +542,7 @@ export const icsContext = internalQuery({
         30,
       summary: itemNames ? `${customerName} — ${itemNames}` : customerName,
       staffName: staff?.name,
-      orgName: org?.name ?? "Resepta",
+      orgName: org?.name ?? "Autotakt",
       address: org?.address,
       sequence: appointment.icsSequence,
     };

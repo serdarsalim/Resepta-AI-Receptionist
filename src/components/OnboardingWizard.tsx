@@ -279,7 +279,7 @@ export function OnboardingWizard() {
       <header className="flex shrink-0 items-center justify-between px-5 py-4 sm:px-6">
         <div className="flex items-center gap-2.5">
           <BrandMark small />
-          <span className="font-semibold tracking-tight">Resepta</span>
+          <span className="font-semibold tracking-tight">Autotakt</span>
         </div>
         <button
           type="button"

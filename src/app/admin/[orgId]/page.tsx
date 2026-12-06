@@ -481,12 +481,12 @@ export default function TenantPage() {
         )}
       <Section
         title="Agents"
-        description="Every agent answering for this business — created by Resepta or connected from the Retell workspace — with whether Resepta's private runtime is published to it and whether call results are arriving. A failed provisioning job keeps its provider ids, so a retry repairs rather than duplicating."
+        description="Every agent answering for this business — created by Autotakt or connected from the Retell workspace — with whether Autotakt's private runtime is published to it and whether call results are arriving. A failed provisioning job keeps its provider ids, so a retry repairs rather than duplicating."
       >
         {detail.agents.length === 0 &&
         !detail.voiceProvisioning.some((job) => job.status !== "complete") ? (
           <p className="py-2.5 text-xs text-[var(--muted)]">
-            No agent yet. Resepta provisions one at onboarding, or the business
+            No agent yet. Autotakt provisions one at onboarding, or the business
             connects an existing Retell agent from its Phone page once the key
             is in.
           </p>
@@ -531,7 +531,7 @@ export default function TenantPage() {
                     column asks that and the date rides the title. */}
                 <th
                   className="pb-2 pr-3 pt-1 font-semibold"
-                  title="Whether Resepta's booking tools are published to this agent. Without them it can talk but cannot check a calendar, book, or save anything."
+                  title="Whether Autotakt's booking tools are published to this agent. Without them it can talk but cannot check a calendar, book, or save anything."
                 >
                   Tools
                 </th>

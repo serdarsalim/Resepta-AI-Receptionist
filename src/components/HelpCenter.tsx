@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BrandMark } from "./BrandMark";
 
 type Article = {
   id: string;
@@ -22,16 +23,16 @@ const CATEGORIES: Category[] = [
   {
     id: "start",
     title: "Start here",
-    description: "Set up the business basics and understand what Resepta connects.",
+    description: "Set up the business basics and understand what Autotakt connects.",
     articles: [
       {
         id: "create-workspace",
-        title: "Create your Resepta workspace",
+        title: "Create your Autotakt workspace",
         summary: "Sign in with Google and give the workspace your business name.",
         steps: [
-          "Open app.resepta.xyz and choose Continue with Google.",
+          "Open get.autotakt.dev and choose Continue with Google.",
           "Use the Google account that should own the business workspace.",
-          "Enter the business name when Resepta asks for it. You can update the business details later under Business.",
+          "Enter the business name when Autotakt asks for it. You can update the business details later under Business.",
         ],
         keywords: ["sign in", "google", "account", "workspace", "business name"],
       },
@@ -43,7 +44,7 @@ const CATEGORIES: Category[] = [
           "Add the services customers can book and the team members who deliver them.",
           "Set your opening hours and mark the team members who take appointments as Available.",
           "Add any customer information fields the voice agent should collect.",
-          "Ask your Resepta operator to connect the phone line, WhatsApp number or email your setup needs.",
+          "Ask your Autotakt operator to connect the phone line, WhatsApp number or email your setup needs.",
           "Create the voice agent, assign an available line, and make a test call.",
           "Review the default confirmation and reminder rules before going live.",
         ],
@@ -55,7 +56,7 @@ const CATEGORIES: Category[] = [
   {
     id: "business",
     title: "Business setup",
-    description: "Tell Resepta what you offer, who can be booked, and what you need to know about customers.",
+    description: "Tell Autotakt what you offer, who can be booked, and what you need to know about customers.",
     articles: [
       {
         id: "services-team",
@@ -82,7 +83,7 @@ const CATEGORIES: Category[] = [
       },
       {
         id: "customer-fields",
-        title: "Choose the customer details Resepta keeps",
+        title: "Choose the customer details Autotakt keeps",
         summary: "Add fields such as preferences, notes, or identifiers and decide how they can be filled.",
         steps: [
           "Open Business from the sidebar and choose Contact fields.",
@@ -99,14 +100,14 @@ const CATEGORIES: Category[] = [
       {
         id: "double-booking",
         title: "How double bookings are prevented",
-        summary: "What Resepta checks before a booking is made, and where you still need to look yourself.",
+        summary: "What Autotakt checks before a booking is made, and where you still need to look yourself.",
         steps: [
           "Set your opening hours in Business, on the Hours tab, under Days you're open. Without them your booking page asks customers to call or message you instead, and the assistants can book any time of day.",
           "Add lunch breaks, holidays and other closed times in Calendar: select the time, then choose Blocked time.",
-          "Mark each team member who takes appointments as Available in Business, on the Team tab. Resepta counts them: with two people available, two appointments can overlap, and a third at the same time is refused.",
+          "Mark each team member who takes appointments as Available in Business, on the Team tab. Autotakt counts them: with two people available, two appointments can overlap, and a third at the same time is refused.",
           "Every booking made on your booking page, by the phone agent or by the WhatsApp assistant is checked against your opening hours, your blocked times, how many team members are available, and the customer's other appointments. Moves made by the assistants, or by the customer from their appointment link, are checked the same way.",
           "When a time is taken, the phone agent and the WhatsApp assistant offer the nearest free times instead.",
-          "Appointments your team adds or moves in the calendar are checked the same way, and against the team member picked. The booking sheet says whether the time is free as you pick it. If it is not, Resepta asks before booking it anyway, and dragging a booking onto a taken time asks too.",
+          "Appointments your team adds or moves in the calendar are checked the same way, and against the team member picked. The booking sheet says whether the time is free as you pick it. If it is not, Autotakt asks before booking it anyway, and dragging a booking onto a taken time asks too.",
         ],
         note: "Bookings from your booking page and the assistants are not given to a named team member. Decide who takes each one when you plan the day.",
         keywords: [
@@ -131,14 +132,14 @@ const CATEGORIES: Category[] = [
       {
         id: "create-agent",
         title: "Create or connect a voice agent",
-        summary: "Start with a new Resepta receptionist or connect one that already exists.",
+        summary: "Start with a new Autotakt receptionist or connect one that already exists.",
         steps: [
           "Open Voice agent and choose Add agent.",
           "Choose Create new, then select a name, language, and voice. Connect existing is available when an agent is already prepared for the business.",
           "Assign an available phone line if one has been provisioned for the workspace.",
           "Wait for setup to finish, then open the agent by selecting its name.",
         ],
-        note: "Resepta can assign an available line, but phone-number purchasing and regulatory setup are completed outside the app.",
+        note: "Autotakt can assign an available line, but phone-number purchasing and regulatory setup are completed outside the app.",
         keywords: ["phone", "voice", "agent", "line", "number", "create"],
       },
       {
@@ -149,7 +150,7 @@ const CATEGORIES: Category[] = [
           "Open Voice agent, then select the agent name.",
           "Write the business instructions and the opening line in the order a real receptionist would use them.",
           "Insert customer or business variables with @ where the conversation needs them.",
-          "Choose the voice and save once. Resepta publishes the voice and script together.",
+          "Choose the voice and save once. Autotakt publishes the voice and script together.",
         ],
         keywords: ["instructions", "prompt", "opening line", "voice", "publish"],
       },
@@ -187,7 +188,7 @@ const CATEGORIES: Category[] = [
           "Open Voice agent and switch to Calls.",
           "Open a call to see its recording, summary, collected values, transcript, and why it ended.",
           "Open the same call from the customer activity history when you need the surrounding context.",
-          "If Resepta reports that call results are not arriving, open the agent and choose Fix, then place another test call.",
+          "If Autotakt reports that call results are not arriving, open the agent and choose Fix, then place another test call.",
         ],
         keywords: ["calls", "recording", "transcript", "summary", "fix", "webhook"],
       },
@@ -315,7 +316,7 @@ const CATEGORIES: Category[] = [
           "Campaign, bulk and win-back emails end with an unsubscribe link. When a customer uses it, Unsubscribe turns on at the bottom of their record.",
           "From then on your campaigns, bulk messages, bulk calls and win-backs leave them out, on WhatsApp and by email alike.",
           "Confirmations, reminders, follow-ups and the messages you write to them yourself keep going.",
-          "If a customer asks you to stop sending offers, turn on Unsubscribe yourself. Turn it off only if they ask to hear from you again; Resepta asks you to confirm.",
+          "If a customer asks you to stop sending offers, turn on Unsubscribe yourself. Turn it off only if they ask to hear from you again; Autotakt asks you to confirm.",
         ],
         keywords: ["unsubscribe", "marketing", "marketing email", "opt out", "stop", "newsletter", "campaign", "win back"],
       },
@@ -354,13 +355,13 @@ const CATEGORIES: Category[] = [
         title: "Understand WhatsApp templates and languages",
         summary: "Business-initiated WhatsApp messages use approved templates in the customer’s language.",
         steps: [
-          "Connect the business WhatsApp account with your Resepta operator.",
+          "Connect the business WhatsApp account with your Autotakt operator.",
           "Register and approve the templates used for confirmations, reminders, cancellations, and campaigns.",
           "Keep a matching template for every customer language you serve.",
           "A customer's language is the business language until they write or speak in another. Their own WhatsApp reply or an answered call sets it when the business has templates in that language, and you can change it on the customer record under Language.",
           "Check failed messages in the customer conversation when a template is missing or rejected.",
         ],
-        note: "Resepta does not send a template in the wrong language as a fallback. A missing language fails visibly so the customer never receives misleading copy.",
+        note: "Autotakt does not send a template in the wrong language as a fallback. A missing language fails visibly so the customer never receives misleading copy.",
         keywords: ["whatsapp", "meta", "template", "language", "approval"],
       },
       {
@@ -460,23 +461,13 @@ const CATEGORIES: Category[] = [
           "No call result: open the voice agent, check its result health, choose Fix if offered, and place a fresh test call.",
           "WhatsApp failed: open the customer conversation and check that the exact language template is approved.",
           "Email failed: confirm the customer has an email address and ask your operator to verify the workspace email connection.",
-          "Cannot sign in: use the Google account that belongs to the workspace. Resepta does not use password-based accounts.",
+          "Cannot sign in: use the Google account that belongs to the workspace. Autotakt does not use password-based accounts.",
         ],
         keywords: ["problem", "error", "failed", "double booking", "sign in", "support"],
       },
     ],
   },
 ];
-
-function Mark() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden>
-      <rect width="64" height="64" rx="14" fill="var(--logo)" />
-      <path d="M18 20 32 32 18 44" stroke="white" strokeWidth="6.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M33 20 47 32 33 44" stroke="white" strokeWidth="6.5" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity=".6" />
-    </svg>
-  );
-}
 
 function SearchIcon() {
   return (
@@ -514,14 +505,14 @@ export function HelpCenter() {
     <div lang="en" className="min-h-dvh bg-[var(--pane)] text-[var(--foreground)]">
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_88%,transparent)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="https://docs.resepta.xyz" className="flex items-center gap-3">
-            <Mark />
-            <span className="text-lg font-bold tracking-tight">Resepta</span>
+          <a href="https://get.autotakt.dev/help" className="flex items-center gap-3">
+            <BrandMark />
+            <span className="text-lg font-bold tracking-tight">Autotakt</span>
             <span className="hidden h-5 w-px bg-[var(--border)] sm:block" />
             <span className="hidden text-sm text-[var(--muted)] sm:block">Help Center</span>
           </a>
-          <a href="https://resepta.xyz" className="rounded-lg bg-[var(--muted-bg)] px-3.5 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--brand-soft)]">
-            Open Resepta <span aria-hidden>↗</span>
+          <a href="https://autotakt.dev" className="rounded-lg bg-[var(--muted-bg)] px-3.5 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--brand-soft)]">
+            Open Autotakt <span aria-hidden>↗</span>
           </a>
         </div>
       </header>
@@ -545,7 +536,7 @@ export function HelpCenter() {
           </nav>
           <div className="mt-8 hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm text-[var(--muted)] lg:block">
             <p className="font-semibold text-[var(--foreground)]">Still stuck?</p>
-            <p className="mt-1 leading-relaxed">Open Resepta and share the exact screen, customer, call, or message involved with your operator.</p>
+            <p className="mt-1 leading-relaxed">Open Autotakt and share the exact screen, customer, call, or message involved with your operator.</p>
           </div>
         </aside>
 
@@ -583,8 +574,8 @@ export function HelpCenter() {
 
       <footer className="border-t border-[var(--border)] bg-[var(--card)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="flex items-center gap-2.5"><Mark /><span className="font-semibold text-[var(--foreground)]">Resepta</span></div>
-          <nav className="flex flex-wrap gap-5"><a href="https://resepta.xyz/privacy" className="hover:text-[var(--foreground)]">Privacy</a><a href="https://resepta.xyz/terms" className="hover:text-[var(--foreground)]">Terms</a><a href="https://resepta.xyz" className="hover:text-[var(--foreground)]">Product</a></nav>
+          <div className="flex items-center gap-2.5"><BrandMark /><span className="font-semibold text-[var(--foreground)]">Autotakt</span></div>
+          <nav className="flex flex-wrap gap-5"><a href="https://get.autotakt.dev/privacy" className="hover:text-[var(--foreground)]">Privacy</a><a href="https://get.autotakt.dev/terms" className="hover:text-[var(--foreground)]">Terms</a><a href="https://autotakt.dev" className="hover:text-[var(--foreground)]">Product</a></nav>
         </div>
       </footer>
     </div>

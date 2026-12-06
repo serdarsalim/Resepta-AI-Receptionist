@@ -4,7 +4,7 @@ import {
   nextjsMiddlewareRedirect,
 } from "@convex-dev/auth/nextjs/server";
 import { NextResponse } from "next/server";
-import { DEMO_HOST, DOCS_HOST, hostFromHeader } from "@/lib/hosts";
+import { DEMO_HOST, hostFromHeader } from "@/lib/hosts";
 import { resolveSiteUrl } from "@/lib/siteUrl";
 
 const isSignInPage = createRouteMatcher(["/signin"]);
@@ -95,14 +95,7 @@ export const proxy = convexAuthNextjsMiddleware(async (request, { convexAuth }) 
   const emailLink = emailLinkTarget(request.nextUrl.pathname);
   if (emailLink) return NextResponse.rewrite(emailLink);
 
-  // Keep help content in the product repository so it cannot drift from the
-  // shipped interface, while giving it a clean public docs origin.
   const host = hostFromHeader(request.headers.get("host"));
-  if (host === DOCS_HOST && request.nextUrl.pathname === "/") {
-    const helpUrl = request.nextUrl.clone();
-    helpUrl.pathname = "/help";
-    return NextResponse.rewrite(helpUrl);
-  }
 
   // The demo origin opens on a purpose-built explanation for a new visitor,
   // then becomes the real app on the same host once anonymous sign-in has
@@ -155,6 +148,6 @@ export const proxy = convexAuthNextjsMiddleware(async (request, { convexAuth }) 
 // contain them.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|images|favicon\\.ico|icon\\.svg|apple-icon\\.png|opengraph-image|robots\\.txt|sitemap\\.xml|embed\\.js).*)",
+    "/((?!_next/static|_next/image|images|favicon\\.ico|icon\\.png|apple-icon\\.png|opengraph-image|robots\\.txt|sitemap\\.xml|embed\\.js).*)",
   ],
 };

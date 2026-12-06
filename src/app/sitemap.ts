@@ -4,7 +4,6 @@ import {
   APEX_ORIGIN,
   DEMO_HOST,
   DEMO_ORIGIN,
-  DOCS_HOST,
   DOCS_ORIGIN,
   hostFromHeader,
 } from "@/lib/hosts";
@@ -36,10 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const requestHeaders = await headers();
   const host = hostFromHeader(requestHeaders.get("host"));
 
-  if (host === DOCS_HOST) {
-    return [{ url: DOCS_ORIGIN, lastModified: HELP_UPDATED }];
-  }
-
   if (host === DEMO_HOST) {
     return [{ url: DEMO_ORIGIN, lastModified: DEMO_UPDATED }];
   }
@@ -48,5 +43,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: APEX_ORIGIN, lastModified: LANDING_UPDATED },
     { url: `${APEX_ORIGIN}/privacy`, lastModified: LEGAL_UPDATED_ISO },
     { url: `${APEX_ORIGIN}/terms`, lastModified: LEGAL_UPDATED_ISO },
+    { url: DOCS_ORIGIN, lastModified: HELP_UPDATED },
   ];
 }

@@ -353,7 +353,7 @@ const TOOLS: ToolDef[] = [
     name: "create_appointments",
     title: "Seed the calendar",
     description:
-      "Bring an existing book in: appointments this business already has, past or future, up to 50 a call. The customer must ALREADY be on file — pass customerId, or the phone number they are filed under (search_customers and create_customers are the doors for that) — because a nameless row minted to hang an appointment on is how a customer list rots. `start` is read as wall time AT THE BUSINESS ('2026-03-14 14:30'); a string carrying a zone is taken as the instant it names. Services are given by the key list_services publishes, and each one SNAPSHOTS its name, price and duration, so a later price rise never rewrites what March charged. Status is optional and reads off the clock when omitted: a past visit is completed, a future one is scheduled. NOTHING IS SENT — no booking confirmation, and any reminder, follow-up or winback that was already due before you seeded is stamped as sent rather than fired, so importing six months of no-shows does not message six months of customers tonight. Reminders that fall genuinely in the future stay armed, because next week's book should still remind next week. These do not go to cal.com; they are Resepta's own rows. A row that cannot be placed is REPORTED BACK with its number and the reason, never dropped silently. Reversible: undo deletes the ones it created that are still as you wrote them, keeping any the business has since moved, cancelled or otherwise changed and any the customer has been messaged about.",
+      "Bring an existing book in: appointments this business already has, past or future, up to 50 a call. The customer must ALREADY be on file — pass customerId, or the phone number they are filed under (search_customers and create_customers are the doors for that) — because a nameless row minted to hang an appointment on is how a customer list rots. `start` is read as wall time AT THE BUSINESS ('2026-03-14 14:30'); a string carrying a zone is taken as the instant it names. Services are given by the key list_services publishes, and each one SNAPSHOTS its name, price and duration, so a later price rise never rewrites what March charged. Status is optional and reads off the clock when omitted: a past visit is completed, a future one is scheduled. NOTHING IS SENT — no booking confirmation, and any reminder, follow-up or winback that was already due before you seeded is stamped as sent rather than fired, so importing six months of no-shows does not message six months of customers tonight. Reminders that fall genuinely in the future stay armed, because next week's book should still remind next week. These do not go to cal.com; they are Autotakt's own rows. A row that cannot be placed is REPORTED BACK with its number and the reason, never dropped silently. Reversible: undo deletes the ones it created that are still as you wrote them, keeping any the business has since moved, cancelled or otherwise changed and any the customer has been messaged about.",
     inputSchema: {
       type: "object",
       properties: {
@@ -436,7 +436,7 @@ const TOOLS: ToolDef[] = [
     name: "log_activity",
     title: "Record calls and messages that already happened",
     description:
-      "Put history onto a customer's timeline: a call the salon took, a WhatsApp exchange, an email thread. NOTHING IS SENT — these are records of things that already occurred, written finished so no dispatch path can see them. Use it to bring an existing business's history in, or to log a conversation that happened somewhere Resepta cannot see. Up to 200 entries a call, across any number of customers. Reversible with undo.",
+      "Put history onto a customer's timeline: a call the salon took, a WhatsApp exchange, an email thread. NOTHING IS SENT — these are records of things that already occurred, written finished so no dispatch path can see them. Use it to bring an existing business's history in, or to log a conversation that happened somewhere Autotakt cannot see. Up to 200 entries a call, across any number of customers. Reversible with undo.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1120,7 +1120,7 @@ const TOOLS: ToolDef[] = [
     name: "list_phone_agents",
     title: "The phone agents this business has",
     description:
-      "Every phone agent connected to this workspace, whether it is enabled, which inbound number it answers on, and whether Resepta's private runtime is published to it. An agent without the runtime can take a call but cannot read or write customer data.",
+      "Every phone agent connected to this workspace, whether it is enabled, which inbound number it answers on, and whether Autotakt's private runtime is published to it. An agent without the runtime can take a call but cannot read or write customer data.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, idempotentHint: true },
     handler: async (ctx, _args, who) =>
@@ -1247,7 +1247,7 @@ const TOOLS: ToolDef[] = [
     name: "assign_phone_number",
     title: "Move an inbound line to an agent",
     description:
-      "Point an inbound number at one agent, or pass null to unassign. A line answers for exactly one agent, so assigning a number another agent holds MOVES it — that agent stops taking calls immediately. Use list_phone_agents to see who holds what. Resepta never buys numbers; this only routes ones the business already has. Owner only.",
+      "Point an inbound number at one agent, or pass null to unassign. A line answers for exactly one agent, so assigning a number another agent holds MOVES it — that agent stops taking calls immediately. Use list_phone_agents to see who holds what. Autotakt never buys numbers; this only routes ones the business already has. Owner only.",
     inputSchema: {
       type: "object",
       properties: {
@@ -1314,7 +1314,7 @@ const TOOLS: ToolDef[] = [
         inboundNumber: {
           type: "string",
           description:
-            "An unassigned line already provisioned at the provider. Resepta never buys numbers, so a number it does not already hold will fail.",
+            "An unassigned line already provisioned at the provider. Autotakt never buys numbers, so a number it does not already hold will fail.",
         },
         requestId: {
           type: "string",

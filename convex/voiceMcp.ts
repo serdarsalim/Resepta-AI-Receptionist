@@ -126,6 +126,6 @@ export const handler = httpAction(async (ctx, req) => {
     tools: TOOLS,
     serverInfo: SERVER_INFO,
     instructions:
-      "Resepta is the source of truth for what this business sells, what it charges and what time it is where it is. Quote prices only from the service list in your instructions, never from memory, and read the wording there aloud as written — it is already shaped for speech, with no symbols, abbreviations or thousands separators. Resolve every relative time the caller says against the local date and time this returns. Who the caller is was given in your instructions before the call; nothing here identifies a caller or saves to their record. Never invent or infer a value during the live call.",
+      "Autotakt is the source of truth for what this business sells, what it charges and what time it is where it is. Quote prices only from the service list in your instructions, never from memory, and read the wording there aloud as written — it is already shaped for speech, with no symbols, abbreviations or thousands separators. Resolve every relative time the caller says against the local date and time this returns. Who the caller is was given in your instructions before the call; nothing here identifies a caller or saves to their record. Never invent or infer a value during the live call.",
   });
 });

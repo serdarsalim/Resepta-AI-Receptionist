@@ -287,7 +287,7 @@ export const invite = mutation({
       email: args.email,
       role: args.role,
       invitedBy: user._id,
-      invitedByName: user.name?.trim() || user.email || "Resepta",
+      invitedByName: user.name?.trim() || user.email || "Autotakt",
       staffId: args.staffId,
     });
     return null;
@@ -605,7 +605,7 @@ export const setAccessElsewhere = mutation({
     if (!here) throw new Error("not-a-member");
     await writeAccess(ctx, {
       actor: user._id,
-      actorName: user.name?.trim() || user.email || "Resepta",
+      actorName: user.name?.trim() || user.email || "Autotakt",
       orgId: args.orgId,
       userId: args.userId,
       role: args.role,
@@ -702,7 +702,7 @@ export const shareIntoThisBusiness = mutation({
       }
       await writeAccess(ctx, {
         actor: user._id,
-        actorName: user.name?.trim() || user.email || "Resepta",
+        actorName: user.name?.trim() || user.email || "Autotakt",
         orgId,
         userId: grant.userId,
         role: grant.role,

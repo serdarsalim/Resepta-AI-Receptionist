@@ -731,7 +731,7 @@ export function AgentBrowserTest({
             reads the setup AND the edited values. The phone test stays one
             click away at the other end: Nudge cut its own (a contact's Call
             button does the same, and it rings the published agent, not the
-            draft), Resepta keeps it reachable. */}
+            draft), Autotakt keeps it reachable. */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <button
             type="button"

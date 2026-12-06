@@ -964,7 +964,7 @@ export function VoiceAgentPage({
 
                 {/* The first sentence, chosen while the phone rings (P34,
                     lib/opener): four of the business's own sentences, said
-                    where the opening line has {{opener}}. Resepta's, like the
+                    where the opening line has {{opener}}. Autotakt's, like the
                     persona below: they ride Save but never the provider, so
                     a change reaches the next call with no new version. */}
                 {OPENER_FIELDS.map((key) => (

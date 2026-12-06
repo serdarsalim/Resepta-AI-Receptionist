@@ -1,11 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Resepta connects an incoming call to an appointment and customer confirmation";
+  "Autotakt connects an incoming call to an appointment and customer confirmation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logo = `data:image/png;base64,${(
+    await readFile(join(process.cwd(), "public/images/autotakt.png"))
+  ).toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -24,22 +29,9 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", width: 610 }}>
           <div style={{ alignItems: "center", display: "flex", gap: 14 }}>
-            <div
-              style={{
-                alignItems: "center",
-                background: "#f43f5e",
-                borderRadius: 12,
-                display: "flex",
-                fontSize: 27,
-                fontWeight: 700,
-                height: 46,
-                justifyContent: "center",
-                width: 46,
-              }}
-            >
-              »
-            </div>
-            <div style={{ fontSize: 28, fontWeight: 700 }}>Resepta</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} width={46} height={46} alt="" />
+            <div style={{ fontSize: 28, fontWeight: 700 }}>Autotakt</div>
           </div>
 
           <div

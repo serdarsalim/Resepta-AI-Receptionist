@@ -3,6 +3,7 @@
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useQuery } from "convex/react";
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
 import { useState } from "react";
 import { api } from "../../convex/_generated/api";
 import { LEGAL_UI } from "@/lib/legal";
@@ -40,8 +41,8 @@ export function DemoEntry() {
 
       <div className="landing-rise relative mx-auto w-full max-w-2xl">
         <div className="flex items-center gap-3">
-          <Mark />
-          <span className="text-xl font-bold tracking-tight">Resepta</span>
+          <BrandMark />
+          <span className="text-xl font-bold tracking-tight">Autotakt</span>
         </div>
 
         <h1 className="mt-14 max-w-xl text-[clamp(2.6rem,7vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.055em]">
@@ -61,7 +62,7 @@ export function DemoEntry() {
             {busy ? t("common.loading") : t("demo.entryCta")}
           </button>
           <a
-            href="https://docs.resepta.xyz"
+            href="https://get.autotakt.dev/help"
             className="rounded-lg px-5 py-3.5 font-medium transition-colors hover:bg-[var(--muted-bg)]"
           >
             {t("menu.helpCenter")}
@@ -79,13 +80,13 @@ export function DemoEntry() {
         </div>
 
         <nav className="mt-8 flex flex-wrap gap-5 text-sm text-[var(--muted)]">
-          <Link href="https://resepta.xyz" className="transition-colors hover:text-[var(--foreground)]">
+          <Link href="https://autotakt.dev" className="transition-colors hover:text-[var(--foreground)]">
             {t("demo.entryProduct")}
           </Link>
-          <Link href="https://resepta.xyz/privacy" className="transition-colors hover:text-[var(--foreground)]">
+          <Link href="https://get.autotakt.dev/privacy" className="transition-colors hover:text-[var(--foreground)]">
             {LEGAL_UI.en.privacy}
           </Link>
-          <Link href="https://resepta.xyz/terms" className="transition-colors hover:text-[var(--foreground)]">
+          <Link href="https://get.autotakt.dev/terms" className="transition-colors hover:text-[var(--foreground)]">
             {LEGAL_UI.en.terms}
           </Link>
         </nav>
@@ -107,12 +108,3 @@ function Fact({ text }: { text: string }) {
   );
 }
 
-function Mark() {
-  return (
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--logo)]">
-      <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" aria-hidden="true">
-        <path d="M4 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  );
-}

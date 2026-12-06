@@ -43,7 +43,7 @@ export const DEFAULT_LANGUAGE: Language = "tr";
 export const LANGUAGE_STORAGE_KEY = "randevu.lang";
 
 const dictionary = {
-  "app.name": { tr: "Resepta", en: "Resepta", de: "Resepta" },
+  "app.name": { tr: "Autotakt", en: "Autotakt", de: "Autotakt" },
   // Matches the browser title's positioning (lib/brand.ts DEFAULT_TITLE) —
   // it read "WhatsApp appointment reminders" long after the product became
   // the front desk.
@@ -3580,9 +3580,9 @@ const dictionary = {
     de: "Löschen",
   },
   "settings.voiceDisconnectConfirm": {
-    tr: "{name} silinsin mi? Arama geçmişi Resepta'da kalır, ancak asistan artık bu işletmede görünmez.",
-    en: "Delete {name}? Its call history stays in Resepta, but the agent will no longer appear for this business.",
-    de: "{name} löschen? Der Anrufverlauf bleibt in Resepta, der Assistent wird für diesen Betrieb jedoch nicht mehr angezeigt.",
+    tr: "{name} silinsin mi? Arama geçmişi Autotakt'ta kalır, ancak asistan artık bu işletmede görünmez.",
+    en: "Delete {name}? Its call history stays in Autotakt, but the agent will no longer appear for this business.",
+    de: "{name} löschen? Der Anrufverlauf bleibt in Autotakt, der Assistent wird für diesen Betrieb jedoch nicht mehr angezeigt.",
   },
   "settings.voiceUnreachable": {
     tr: "Sesli asistana şu anda ulaşılamıyor. Bizimle iletişime geçin.",
@@ -3679,9 +3679,9 @@ const dictionary = {
     de: "Die Anrufergebnisse dieses Assistenten erreichen die App nicht.",
   },
   "settings.voiceNotFullyConnected": {
-    tr: "Bu asistan Resepta'ya tam olarak bağlı değil.",
-    en: "This agent is not fully connected to Resepta.",
-    de: "Dieser Assistent ist nicht vollständig mit Resepta verbunden.",
+    tr: "Bu asistan Autotakt'a tam olarak bağlı değil.",
+    en: "This agent is not fully connected to Autotakt.",
+    de: "Dieser Assistent ist nicht vollständig mit Autotakt verbunden.",
   },
   "settings.voiceUpdateIncomplete": {
     tr: "Yakın tarihli bir aramanın verileri güvende, ancak bazı müşteri bilgileri eksik olabilir.",
@@ -3717,9 +3717,9 @@ const dictionary = {
     de: "Wird nicht gesendet, kein Kanal verbunden",
   },
   "settings.wordingLockedHint": {
-    tr: "Bu metni Resepta yazar ve tüm işletmelerde aynıdır. WhatsApp metni önceden onaylar, bu yüzden burada değiştirilemez.",
-    en: "Resepta writes this text and it is the same for every business. WhatsApp approves it in advance, so it cannot be edited here.",
-    de: "Diesen Text schreibt Resepta, er ist für alle Betriebe gleich. WhatsApp genehmigt ihn vorab, deshalb lässt er sich hier nicht ändern.",
+    tr: "Bu metni Autotakt yazar ve tüm işletmelerde aynıdır. WhatsApp metni önceden onaylar, bu yüzden burada değiştirilemez.",
+    en: "Autotakt writes this text and it is the same for every business. WhatsApp approves it in advance, so it cannot be edited here.",
+    de: "Diesen Text schreibt Autotakt, er ist für alle Betriebe gleich. WhatsApp genehmigt ihn vorab, deshalb lässt er sich hier nicht ändern.",
   },
   "settings.chatEnabled": { tr: "Sohbet", en: "Chat", de: "Chat" },
   "settings.chatEnabledHint": {
@@ -3753,14 +3753,14 @@ const dictionary = {
     de: "Anrufergebnisse",
   },
   "voiceDetail.webhookHint": {
-    tr: "Her aramadan sonra kayıtların, özetlerin ve toplanan bilgilerin Resepta'ya ulaşmasını sağlar.",
-    en: "Keeps recordings, summaries and collected details in Resepta after every call.",
-    de: "Sorgt dafür, dass Aufzeichnungen, Zusammenfassungen und erfasste Angaben nach jedem Anruf in Resepta ankommen.",
+    tr: "Her aramadan sonra kayıtların, özetlerin ve toplanan bilgilerin Autotakt'a ulaşmasını sağlar.",
+    en: "Keeps recordings, summaries and collected details in Autotakt after every call.",
+    de: "Sorgt dafür, dass Aufzeichnungen, Zusammenfassungen und erfasste Angaben nach jedem Anruf in Autotakt ankommen.",
   },
   "voiceDetail.webhookWired": {
-    tr: "Sonuçlar Resepta'ya ulaşıyor.",
-    en: "Results are reaching Resepta.",
-    de: "Ergebnisse erreichen Resepta.",
+    tr: "Sonuçlar Autotakt'a ulaşıyor.",
+    en: "Results are reaching Autotakt.",
+    de: "Ergebnisse erreichen Autotakt.",
   },
   "voiceDetail.webhookElsewhere": {
     tr: "Başka bir adrese işaret ediyor. Arama sonuçları bu uygulamaya ulaşmıyor.",
@@ -3774,8 +3774,8 @@ const dictionary = {
   },
   "voiceDetail.signatureRejected": {
     tr: "Aramalar ulaşıyor ama reddediliyor: Retell anahtarı doğrulanmıyor.",
-    en: "Calls are reaching Resepta but being rejected: the Retell key does not verify.",
-    de: "Anrufe erreichen Resepta, werden aber abgewiesen: Der Retell-Schlüssel wird nicht verifiziert.",
+    en: "Calls are reaching Autotakt but being rejected: the Retell key does not verify.",
+    de: "Anrufe erreichen Autotakt, werden aber abgewiesen: Der Retell-Schlüssel wird nicht verifiziert.",
   },
   "voiceDetail.signatureRejectedHint": {
     tr: "Bu iş yeri için kayıtlı Retell anahtarı, o çalışma alanının imzalama anahtarı değil. Retell → Settings → API Keys içinde Webhook rozetli anahtarı kopyalayıp yönetici konsolundan güncelleyin. Düzeltilene kadar randevular arama sırasında kaydedilemez.",
@@ -4112,9 +4112,9 @@ const dictionary = {
   // Derived from engineType client-side so the copy translates; the backend
   // sends no English for these.
   "voiceDetail.flowAgent": {
-    tr: "Bu asistan yönlendirilmiş bir konuşma akışıyla çalışıyor. Senaryosu henüz Resepta'dan düzenlenemiyor.",
-    en: "This agent uses a guided call flow. Its script cannot be edited from Resepta yet.",
-    de: "Dieser Assistent nutzt einen geführten Gesprächsablauf. Sein Skript kann noch nicht in Resepta bearbeitet werden.",
+    tr: "Bu asistan yönlendirilmiş bir konuşma akışıyla çalışıyor. Senaryosu henüz Autotakt'tan düzenlenemiyor.",
+    en: "This agent uses a guided call flow. Its script cannot be edited from Autotakt yet.",
+    de: "Dieser Assistent nutzt einen geführten Gesprächsablauf. Sein Skript kann noch nicht in Autotakt bearbeitet werden.",
   },
   "voiceDetail.noPrompt": {
     tr: "Bu asistanın buradan düzenlenebilecek bir talimatı yok.",
@@ -4185,9 +4185,9 @@ const dictionary = {
     de: "Jede Zeile zeigt den gesamten Weg eines Werts: woher er vor dem Anruf kommt, wie er im Gespräch erfasst wird, ob er danach ergänzt wird und wo er gespeichert wird.",
   },
   "voiceVariables.importedHint": {
-    tr: "Bunlar asistanın mevcut ayarlarıdır. Yayınladığınızda diğer yetenekleri değişmeden Resepta tarafından yönetilmeye başlar.",
-    en: "These are the agent's current settings. Publishing brings them under Resepta management without changing its other abilities.",
-    de: "Dies sind die aktuellen Einstellungen des Assistenten. Beim Veröffentlichen übernimmt Resepta ihre Verwaltung, ohne andere Fähigkeiten zu ändern.",
+    tr: "Bunlar asistanın mevcut ayarlarıdır. Yayınladığınızda diğer yetenekleri değişmeden Autotakt tarafından yönetilmeye başlar.",
+    en: "These are the agent's current settings. Publishing brings them under Autotakt management without changing its other abilities.",
+    de: "Dies sind die aktuellen Einstellungen des Assistenten. Beim Veröffentlichen übernimmt Autotakt ihre Verwaltung, ohne andere Fähigkeiten zu ändern.",
   },
   "voiceVariables.variable": { tr: "Bilgi", en: "Variable", de: "Angabe" },
   "voiceVariables.add": {
@@ -6807,9 +6807,9 @@ const dictionary = {
     de: "Dies ist ein Beispielkonto. Es wird nichts wirklich gesendet, und es wird jede Nacht zurückgesetzt.",
   },
   "demo.entryTitle": {
-    tr: "Resepta’yı çalışan bir örnekle deneyin",
-    en: "Try Resepta with a working example",
-    de: "Resepta mit einem funktionierenden Beispiel testen",
+    tr: "Autotakt’ı çalışan bir örnekle deneyin",
+    en: "Try Autotakt with a working example",
+    de: "Autotakt mit einem funktionierenden Beispiel testen",
   },
   "demo.entryBody": {
     tr: "Real Estate Co.’nun örnek hesabında dolu bir takvimi, müşteri kayıtlarını, sesli asistanları ve gerçekçi konuşmaları keşfedin.",
@@ -6837,9 +6837,9 @@ const dictionary = {
     de: "Beispieldaten werden nachts zurückgesetzt",
   },
   "demo.entryProduct": {
-    tr: "Resepta hakkında",
-    en: "About Resepta",
-    de: "Über Resepta",
+    tr: "Autotakt hakkında",
+    en: "About Autotakt",
+    de: "Über Autotakt",
   },
 
   // Campaigns. "Kampanya" is what a Turkish salon already calls this, so the

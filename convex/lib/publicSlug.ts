@@ -106,7 +106,7 @@ export async function assignPublicSlug(
 ): Promise<string> {
   // "resepta" only when the name slugs to nothing at all; every real name
   // reaches here with something.
-  const base = slugify(name) || "resepta";
+  const base = slugify(name) || "autotakt";
   const taken = new Set(
     (await ctx.db.query("orgs").collect())
       .filter((other) => other._id !== orgId)

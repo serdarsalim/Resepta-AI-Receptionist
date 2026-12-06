@@ -554,7 +554,7 @@ export function ContactRecord({
               It carried two headings within an hour of each other and both
               came out. "From calls" split the same fields by field.source,
               which is a fact about which door a value came in through —
-              true of Resepta, irrelevant to the person on the card, and
+              true of Autotakt, irrelevant to the person on the card, and
               loud enough to break the record in half ("that's totally
               irrelevant"). Then "Contact fields" itself: First name, Phone
               and Email are contact fields too, and the Contact fields

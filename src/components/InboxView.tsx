@@ -494,7 +494,7 @@ export function InboxView({
               visible off: "show me everything again" had become clicking the
               lit chip a second time, a gesture you had to already know about.
               Bulk verbs live behind the menu on the right instead of widening
-              this row. Nudge also filters by owner here; a Resepta
+              this row. Nudge also filters by owner here; a Autotakt
               conversation has no owner, so there is no fourth pill. The row
               scrolls sideways in a narrow pane rather than growing a second
               line. */}

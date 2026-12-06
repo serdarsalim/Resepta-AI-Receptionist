@@ -1,23 +1,15 @@
-// The product mark: Nudge's chevrons on --logo red (see AppShell's OrgMark
-// comment for why red, not --brand green). Shared by the landing header, the
-// sign-in dialog and the /signin page so the glyph can never drift.
+// The product mark: Autotakt's arches (2026-12-06, when Resepta became
+// Autotakt). Shared by the sign-in page, onboarding, the help center and the
+// admin header so the glyph can never drift. The file lives under /images so
+// the auth proxy lets a signed-out visitor load it.
 export function BrandMark({ small = false }: { small?: boolean }) {
   return (
-    <span
-      className={`flex shrink-0 items-center justify-center rounded-lg bg-[var(--logo)] ${
-        small ? "h-7 w-7" : "h-8 w-8"
-      }`}
-    >
-      <svg viewBox="0 0 24 24" className={small ? "h-3.5 w-3.5" : "h-4 w-4"} aria-hidden="true">
-        <path
-          d="M4 6l6 6-6 6M13 6l6 6-6 6"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/autotakt.png"
+      alt=""
+      aria-hidden="true"
+      className={`shrink-0 ${small ? "h-7 w-7" : "h-8 w-8"}`}
+    />
   );
 }

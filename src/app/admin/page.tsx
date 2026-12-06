@@ -488,7 +488,7 @@ export default function AdminPage() {
                   options={[
                     {
                       value: "",
-                      label: `Resepta default — ${engineLabel(
+                      label: `Autotakt default — ${engineLabel(
                         VOICE_AGENT_MODEL,
                         VOICE_AGENT_HIGH_PRIORITY,
                       )}`,

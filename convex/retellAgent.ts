@@ -2007,7 +2007,7 @@ async function provisionAgent(
     if (!initial.is_published) {
       await call(key, "POST", `publish-agent-version/${encodeURIComponent(agentId)}`, {
         version: initialVersion,
-        version_title: `Resepta template v${VOICE_AGENT_TEMPLATE_VERSION}`,
+        version_title: `Autotakt template v${VOICE_AGENT_TEMPLATE_VERSION}`,
       });
     }
     await ctx.runMutation(internal.voiceProvisioning.checkpoint, {
@@ -2455,7 +2455,7 @@ export const syncTemplate = action({
     });
     await call(key, "POST", `publish-agent-version/${id}`, {
       version: draft.version,
-      version_title: `Resepta template v${VOICE_AGENT_TEMPLATE_VERSION}`,
+      version_title: `Autotakt template v${VOICE_AGENT_TEMPLATE_VERSION}`,
     });
     await ctx.runMutation(internal.retell.markTemplateSynced, {
       retellAgentId: agentId,

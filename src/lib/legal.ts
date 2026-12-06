@@ -104,8 +104,8 @@ export const PRIVACY: Record<Language, LegalDoc> = {
     title: "Gizlilik politikası",
     updated: "21 Ekim 2026",
     intro: [
-      "Resepta, randevuyla çalışan işletmeler için bir yazılımdır. İşletmenin takvimini ve müşteri kayıtlarını tutar, ona bir randevu sayfası verir, müşterilerine WhatsApp ve e-postayla onay ve hatırlatma gönderir, aramaları ve WhatsApp mesajlarını yapay zekâ asistanlarıyla yanıtlar. Bu sayfa hangi verileri tuttuğumuzu, neden tuttuğumuzu ve başka kimlerin işlediğini anlatır.",
-      "Burada iki ayrı rol var ve aradaki fark önemli. Resepta'yı kullanan kişilerin hesap bilgileri için veri sorumlusu biziz. Bir işletmenin müşteri kayıtları için veri sorumlusu işletmenin kendisidir; biz yalnızca onun talimatıyla veri işleyen tarafız.",
+      "Autotakt, randevuyla çalışan işletmeler için bir yazılımdır. İşletmenin takvimini ve müşteri kayıtlarını tutar, ona bir randevu sayfası verir, müşterilerine WhatsApp ve e-postayla onay ve hatırlatma gönderir, aramaları ve WhatsApp mesajlarını yapay zekâ asistanlarıyla yanıtlar. Bu sayfa hangi verileri tuttuğumuzu, neden tuttuğumuzu ve başka kimlerin işlediğini anlatır.",
+      "Burada iki ayrı rol var ve aradaki fark önemli. Autotakt'ı kullanan kişilerin hesap bilgileri için veri sorumlusu biziz. Bir işletmenin müşteri kayıtları için veri sorumlusu işletmenin kendisidir; biz yalnızca onun talimatıyla veri işleyen tarafız.",
     ],
     sections: [
       {
@@ -137,9 +137,9 @@ export const PRIVACY: Record<Language, LegalDoc> = {
       {
         heading: "Kime hangi mesaj gider",
         body: [
-          "Onaylar, hatırlatmalar, iptal bildirimleri ve takip mesajları müşterinin aldığı bir randevuyla ilgilidir; Resepta bunları işletmenin bütün müşterilerine gönderir. İşletme kapalıyken giden otomatik yanıt, WhatsApp asistanının cevapları ve işletme çalışanlarının yazdığı mesajlar da öyle.",
-          "Kampanyalar, toplu mesajlar, toplu aramalar ve geri kazanım mesajları pazarlamadır. Pazarlama e-postasındaki bağlantıyla ya da işletmeye söyleyerek abonelikten çıkan müşteriyi Resepta bunların hepsinin dışında bırakır; WhatsApp'ta, e-postada ve telefonda aynı şekilde. Yapay zekâ araması istemeyen müşteri otomatik aramalara alınmaz. İkisi de onay ve hatırlatmaları durdurmaz.",
-          "Resepta pazarlama iznini kaydetmez. Bu izni almak ve yasanın istediği yerde kaydetmek (Türkiye'de İYS'de) işletmenin sorumluluğundadır.",
+          "Onaylar, hatırlatmalar, iptal bildirimleri ve takip mesajları müşterinin aldığı bir randevuyla ilgilidir; Autotakt bunları işletmenin bütün müşterilerine gönderir. İşletme kapalıyken giden otomatik yanıt, WhatsApp asistanının cevapları ve işletme çalışanlarının yazdığı mesajlar da öyle.",
+          "Kampanyalar, toplu mesajlar, toplu aramalar ve geri kazanım mesajları pazarlamadır. Pazarlama e-postasındaki bağlantıyla ya da işletmeye söyleyerek abonelikten çıkan müşteriyi Autotakt bunların hepsinin dışında bırakır; WhatsApp'ta, e-postada ve telefonda aynı şekilde. Yapay zekâ araması istemeyen müşteri otomatik aramalara alınmaz. İkisi de onay ve hatırlatmaları durdurmaz.",
+          "Autotakt pazarlama iznini kaydetmez. Bu izni almak ve yasanın istediği yerde kaydetmek (Türkiye'de İYS'de) işletmenin sorumluluğundadır.",
         ],
       },
       {
@@ -161,7 +161,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         after: [
           "Bir işletme WhatsApp Business numarası yerine kendi WhatsApp telefonunu bağladığında mesajları, bu bağlantı için çalıştırdığımız bir mesajlaşma sunucusundan geçer. Mesajları yine WhatsApp taşır.",
           "Bu şirketler Türkiye dışındadır, çoğu ABD'dedir; işledikleri veriler yurt dışında işlenir.",
-          "Bir işletme kendi yapay zekâ asistanını, örneğin Claude veya ChatGPT'yi, Resepta hesabına bağlayabilir. Bu asistan, işletme istediğinde işletmenin kayıtlarını okuyabilir ve değiştirebilir. Bu bağlantı işletmenin tercihidir ve işletmenin o asistanın sağlayıcısındaki kendi hesabıyla çalışır.",
+          "Bir işletme kendi yapay zekâ asistanını, örneğin Claude veya ChatGPT'yi, Autotakt hesabına bağlayabilir. Bu asistan, işletme istediğinde işletmenin kayıtlarını okuyabilir ve değiştirebilir. Bu bağlantı işletmenin tercihidir ve işletmenin o asistanın sağlayıcısındaki kendi hesabıyla çalışır.",
         ],
       },
       {
@@ -179,7 +179,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         body: [
           "KVKK kapsamında verilerinize erişme, bunların düzeltilmesini veya silinmesini isteme ve işlenmesine itiraz etme hakkınız var.",
           "{contact} adresine yazın, otuz gün içinde yanıtlarız.",
-          "Resepta kullanan bir işletmenin müşterisiyseniz kaydınız o işletmeye aittir; talebinizi doğrudan işletmeye iletin. İşletme bilgilerinizi düzeltebilir, size yapılan yapay zekâ aramalarını ya da gönderilen pazarlama e-postalarını durdurabilir veya kaydınızı silebilir. Talebiniz bize ulaşırsa ilgili işletmeye iletiriz.",
+          "Autotakt kullanan bir işletmenin müşterisiyseniz kaydınız o işletmeye aittir; talebinizi doğrudan işletmeye iletin. İşletme bilgilerinizi düzeltebilir, size yapılan yapay zekâ aramalarını ya da gönderilen pazarlama e-postalarını durdurabilir veya kaydınızı silebilir. Talebiniz bize ulaşırsa ilgili işletmeye iletiriz.",
           "Pazarlama e-postalarını kendiniz durdurmak için herhangi birinin altındaki abonelikten çıkma bağlantısını kullanın.",
         ],
       },
@@ -202,8 +202,8 @@ export const PRIVACY: Record<Language, LegalDoc> = {
     title: "Privacy policy",
     updated: "21 October 2026",
     intro: [
-      "Resepta is software for businesses that work by appointment. It keeps a business's calendar and customer records, gives it a booking page, sends its customers confirmations and reminders by WhatsApp and email, and answers calls and WhatsApp messages with AI assistants. This page explains what we store, why, and who else handles it.",
-      "There are two roles here, and the difference matters. For the account details of the people who use Resepta, we are the data controller. For a business's customer records, the business is the controller and we are a processor acting on its instructions.",
+      "Autotakt is software for businesses that work by appointment. It keeps a business's calendar and customer records, gives it a booking page, sends its customers confirmations and reminders by WhatsApp and email, and answers calls and WhatsApp messages with AI assistants. This page explains what we store, why, and who else handles it.",
+      "There are two roles here, and the difference matters. For the account details of the people who use Autotakt, we are the data controller. For a business's customer records, the business is the controller and we are a processor acting on its instructions.",
     ],
     sections: [
       {
@@ -235,9 +235,9 @@ export const PRIVACY: Record<Language, LegalDoc> = {
       {
         heading: "Who gets which messages",
         body: [
-          "Confirmations, reminders, cancellation notices and follow-ups are about a booking the customer made, and Resepta sends them to every customer of the business. So do the automatic reply sent while the business is closed, the WhatsApp assistant's answers, and the messages the business's staff write.",
-          "Campaigns, bulk messages, bulk calls and win-back messages are marketing. Resepta leaves out every customer who unsubscribed, by the link in a marketing email or by asking the business, on WhatsApp, by email and by phone alike. A customer who asked for no AI calls is left out of automated calls. Neither stops their confirmations or reminders.",
-          "Resepta does not record marketing consent. Collecting it, and recording it where the law asks for it (in Türkiye, in the İYS register), is the business's responsibility.",
+          "Confirmations, reminders, cancellation notices and follow-ups are about a booking the customer made, and Autotakt sends them to every customer of the business. So do the automatic reply sent while the business is closed, the WhatsApp assistant's answers, and the messages the business's staff write.",
+          "Campaigns, bulk messages, bulk calls and win-back messages are marketing. Autotakt leaves out every customer who unsubscribed, by the link in a marketing email or by asking the business, on WhatsApp, by email and by phone alike. A customer who asked for no AI calls is left out of automated calls. Neither stops their confirmations or reminders.",
+          "Autotakt does not record marketing consent. Collecting it, and recording it where the law asks for it (in Türkiye, in the İYS register), is the business's responsibility.",
         ],
       },
       {
@@ -259,7 +259,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         after: [
           "When a business links its own WhatsApp phone instead of a WhatsApp Business number, its messages pass through a messaging server we run for that connection. WhatsApp still carries them.",
           "These companies are based outside Türkiye, most of them in the United States, so the data they handle is processed abroad.",
-          "A business can also connect an AI assistant of its own, such as Claude or ChatGPT, to its Resepta account. That assistant can then read and change the business's records when the business asks it to. The connection is the business's choice and runs under its own account with that assistant's provider.",
+          "A business can also connect an AI assistant of its own, such as Claude or ChatGPT, to its Autotakt account. That assistant can then read and change the business's records when the business asks it to. The connection is the business's choice and runs under its own account with that assistant's provider.",
         ],
       },
       {
@@ -277,7 +277,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         body: [
           "You can ask to see your data, have it corrected or deleted, and object to how it is processed.",
           "Write to us at {contact} and we will answer within thirty days.",
-          "If you are a customer of a business that uses Resepta, your record belongs to that business, so ask the business directly. It can correct your details, stop AI calls or marketing email to you, or delete your record. If your request reaches us, we pass it on to the business.",
+          "If you are a customer of a business that uses Autotakt, your record belongs to that business, so ask the business directly. It can correct your details, stop AI calls or marketing email to you, or delete your record. If your request reaches us, we pass it on to the business.",
           "To stop marketing emails yourself, use the unsubscribe link at the bottom of any of them.",
         ],
       },
@@ -298,8 +298,8 @@ export const PRIVACY: Record<Language, LegalDoc> = {
     title: "Datenschutzerklärung",
     updated: "21. Oktober 2026",
     intro: [
-      "Resepta ist eine Software für Betriebe, die mit Terminen arbeiten. Sie führt den Kalender und die Kundendaten eines Betriebs, stellt ihm eine Buchungsseite bereit, schickt seinen Kunden Bestätigungen und Erinnerungen per WhatsApp und E-Mail und beantwortet Anrufe und WhatsApp-Nachrichten mit KI-Assistenten. Diese Seite erklärt, welche Daten wir speichern, warum, und wer sie noch verarbeitet.",
-      "Es gibt hier zwei Rollen, und der Unterschied ist wichtig. Für die Kontodaten der Menschen, die Resepta nutzen, sind wir Verantwortlicher. Für die Kundendaten eines Betriebs ist der Betrieb der Verantwortliche, und wir sind Auftragsverarbeiter nach seinen Weisungen.",
+      "Autotakt ist eine Software für Betriebe, die mit Terminen arbeiten. Sie führt den Kalender und die Kundendaten eines Betriebs, stellt ihm eine Buchungsseite bereit, schickt seinen Kunden Bestätigungen und Erinnerungen per WhatsApp und E-Mail und beantwortet Anrufe und WhatsApp-Nachrichten mit KI-Assistenten. Diese Seite erklärt, welche Daten wir speichern, warum, und wer sie noch verarbeitet.",
+      "Es gibt hier zwei Rollen, und der Unterschied ist wichtig. Für die Kontodaten der Menschen, die Autotakt nutzen, sind wir Verantwortlicher. Für die Kundendaten eines Betriebs ist der Betrieb der Verantwortliche, und wir sind Auftragsverarbeiter nach seinen Weisungen.",
     ],
     sections: [
       {
@@ -331,9 +331,9 @@ export const PRIVACY: Record<Language, LegalDoc> = {
       {
         heading: "Wer welche Nachrichten bekommt",
         body: [
-          "Bestätigungen, Erinnerungen, Stornohinweise und Nachfassnachrichten betreffen eine Buchung des Kunden, und Resepta schickt sie an alle Kunden des Betriebs. Das gilt auch für die automatische Antwort, während der Betrieb geschlossen ist, für die Antworten des WhatsApp-Assistenten und für Nachrichten, die das Personal des Betriebs schreibt.",
-          "Kampagnen, Sammelnachrichten, Sammelanrufe und Rückgewinnungsnachrichten sind Werbung. Resepta lässt jeden Kunden aus, der sich abgemeldet hat, über den Link in einer Werbe-E-Mail oder beim Betrieb selbst, per WhatsApp, E-Mail und Telefon gleichermaßen. Wer keine KI-Anrufe möchte, wird bei automatischen Anrufen übersprungen. Bestätigungen und Erinnerungen laufen in beiden Fällen weiter.",
-          "Resepta erfasst keine Werbeeinwilligung. Sie einzuholen und dort festzuhalten, wo das Gesetz es verlangt (in der Türkei im İYS-Register), ist Sache des Betriebs.",
+          "Bestätigungen, Erinnerungen, Stornohinweise und Nachfassnachrichten betreffen eine Buchung des Kunden, und Autotakt schickt sie an alle Kunden des Betriebs. Das gilt auch für die automatische Antwort, während der Betrieb geschlossen ist, für die Antworten des WhatsApp-Assistenten und für Nachrichten, die das Personal des Betriebs schreibt.",
+          "Kampagnen, Sammelnachrichten, Sammelanrufe und Rückgewinnungsnachrichten sind Werbung. Autotakt lässt jeden Kunden aus, der sich abgemeldet hat, über den Link in einer Werbe-E-Mail oder beim Betrieb selbst, per WhatsApp, E-Mail und Telefon gleichermaßen. Wer keine KI-Anrufe möchte, wird bei automatischen Anrufen übersprungen. Bestätigungen und Erinnerungen laufen in beiden Fällen weiter.",
+          "Autotakt erfasst keine Werbeeinwilligung. Sie einzuholen und dort festzuhalten, wo das Gesetz es verlangt (in der Türkei im İYS-Register), ist Sache des Betriebs.",
         ],
       },
       {
@@ -355,7 +355,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         after: [
           "Verbindet ein Betrieb statt einer WhatsApp-Business-Nummer sein eigenes WhatsApp-Telefon, laufen seine Nachrichten über einen Nachrichtenserver, den wir für diese Verbindung betreiben. Zugestellt werden sie weiterhin über WhatsApp.",
           "Diese Unternehmen haben ihren Sitz außerhalb der Türkei, die meisten in den USA; die Daten, die sie verarbeiten, werden also im Ausland verarbeitet.",
-          "Ein Betrieb kann auch einen eigenen KI-Assistenten, etwa Claude oder ChatGPT, mit seinem Resepta-Konto verbinden. Dieser Assistent kann dann die Daten des Betriebs lesen und ändern, wenn der Betrieb ihn darum bittet. Die Verbindung ist die Entscheidung des Betriebs und läuft über sein eigenes Konto beim Anbieter des Assistenten.",
+          "Ein Betrieb kann auch einen eigenen KI-Assistenten, etwa Claude oder ChatGPT, mit seinem Autotakt-Konto verbinden. Dieser Assistent kann dann die Daten des Betriebs lesen und ändern, wenn der Betrieb ihn darum bittet. Die Verbindung ist die Entscheidung des Betriebs und läuft über sein eigenes Konto beim Anbieter des Assistenten.",
         ],
       },
       {
@@ -373,7 +373,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
         body: [
           "Sie können Auskunft über Ihre Daten verlangen, sie berichtigen oder löschen lassen und der Verarbeitung widersprechen.",
           "Schreiben Sie uns an {contact}; wir antworten innerhalb von dreißig Tagen.",
-          "Wenn Sie Kunde eines Betriebs sind, der Resepta nutzt, gehört Ihr Datensatz diesem Betrieb; wenden Sie sich direkt an ihn. Er kann Ihre Angaben berichtigen, KI-Anrufe oder Werbe-E-Mails an Sie stoppen oder Ihren Datensatz löschen. Erreicht uns Ihre Anfrage, leiten wir sie an den Betrieb weiter.",
+          "Wenn Sie Kunde eines Betriebs sind, der Autotakt nutzt, gehört Ihr Datensatz diesem Betrieb; wenden Sie sich direkt an ihn. Er kann Ihre Angaben berichtigen, KI-Anrufe oder Werbe-E-Mails an Sie stoppen oder Ihren Datensatz löschen. Erreicht uns Ihre Anfrage, leiten wir sie an den Betrieb weiter.",
           "Werbe-E-Mails können Sie selbst über den Abmeldelink am Ende jeder dieser E-Mails abbestellen.",
         ],
       },
@@ -399,13 +399,13 @@ export const TERMS: Record<Language, LegalDoc> = {
     title: "Kullanım koşulları",
     updated: "21 Ekim 2026",
     intro: [
-      "Resepta'yı kullanarak bu koşulları kabul etmiş olursunuz. Kısa tutmaya çalıştık.",
+      "Autotakt'ı kullanarak bu koşulları kabul etmiş olursunuz. Kısa tutmaya çalıştık.",
     ],
     sections: [
       {
         heading: "Hizmet ne yapar",
         body: [
-          "Resepta, işletmenizin randevularını ve müşteri kayıtlarını tek yerde toplar ve müşterilerinizin kendi kullanabileceği bir randevu sayfası verir. Müşterilerinize WhatsApp ve e-postayla onay, hatırlatma ve başka mesajlar gönderir; yapay zekâ asistanları sizin adınıza aramaları yanıtlayabilir, arama yapabilir ve WhatsApp mesajlarına cevap verebilir.",
+          "Autotakt, işletmenizin randevularını ve müşteri kayıtlarını tek yerde toplar ve müşterilerinizin kendi kullanabileceği bir randevu sayfası verir. Müşterilerinize WhatsApp ve e-postayla onay, hatırlatma ve başka mesajlar gönderir; yapay zekâ asistanları sizin adınıza aramaları yanıtlayabilir, arama yapabilir ve WhatsApp mesajlarına cevap verebilir.",
         ],
       },
       {
@@ -418,7 +418,7 @@ export const TERMS: Record<Language, LegalDoc> = {
       {
         heading: "Müşteri verileriyle ilgili sorumluluğunuz",
         body: [
-          "Sisteme girdiğiniz müşteri kayıtlarından ve Resepta'nın sizin talimatınızla müşterilerinize gönderdiklerinden ve söylediklerinden siz sorumlusunuz. Şunları taahhüt edersiniz:",
+          "Sisteme girdiğiniz müşteri kayıtlarından ve Autotakt'ın sizin talimatınızla müşterilerinize gönderdiklerinden ve söylediklerinden siz sorumlusunuz. Şunları taahhüt edersiniz:",
         ],
         bullets: [
           "Mesaj gönderdiğiniz veya aradığınız her müşteri için gerekli izni almış olmak",
@@ -439,13 +439,13 @@ export const TERMS: Record<Language, LegalDoc> = {
       {
         heading: "Diğer şirketlerin hizmetleri",
         body: [
-          "Resepta hizmetin bazı bölümleri için başka şirketlere dayanır; WhatsApp, telefon aramaları, e-posta, yapay zekâ modelleri ve kartla ödeme bunlardan bazılarıdır. Gizlilik politikası bu şirketlerin adlarını verir. Biri hizmetini değiştirir veya keserse ona bağlı özellik etkilenebilir.",
+          "Autotakt hizmetin bazı bölümleri için başka şirketlere dayanır; WhatsApp, telefon aramaları, e-posta, yapay zekâ modelleri ve kartla ödeme bunlardan bazılarıdır. Gizlilik politikası bu şirketlerin adlarını verir. Biri hizmetini değiştirir veya keserse ona bağlı özellik etkilenebilir.",
         ],
       },
       {
         heading: "Ücretler",
         body: [
-          "Resepta kullanıma göre ücretlendirilir. Telefon asistanıyla yapılan aramalar dakika başına fiyatlanır ve saniye bazında faturalanır, WhatsApp asistanının gönderdiği her yanıtın belirli bir fiyatı vardır, WhatsApp Business numarasından gönderilen şablon mesajlar ise alıcının ülkesine göre mesaj başına ücretlendirilir. Kullanımınızı ve dakika ile yanıt başına ödediğiniz tutarı Faturalama sayfası gösterir.",
+          "Autotakt kullanıma göre ücretlendirilir. Telefon asistanıyla yapılan aramalar dakika başına fiyatlanır ve saniye bazında faturalanır, WhatsApp asistanının gönderdiği her yanıtın belirli bir fiyatı vardır, WhatsApp Business numarasından gönderilen şablon mesajlar ise alıcının ülkesine göre mesaj başına ücretlendirilir. Kullanımınızı ve dakika ile yanıt başına ödediğiniz tutarı Faturalama sayfası gösterir.",
           "Ödeme iki şekilde olur. Ön ödemeli bakiyede kullanım bakiyeden düşer: yeni bir hesabın ilk işletmesi deneme kredisiyle başlayabilir, sonrasında bakiyeyi kartla yüklersiniz. Kartınızdan yalnızca sizin başlattığınız bir yüklemede ödeme alınır. Bakiye bittiğinde siz yükleme yapana kadar telefon asistanı yeni aramaları yanıtlamaz ve toplu gönderim başlatılamaz.",
           "Sizinle faturayla çalışmayı kararlaştırdıysak kullanımınız bunun yerine faturayla ücretlendirilir.",
         ],
@@ -482,12 +482,12 @@ export const TERMS: Record<Language, LegalDoc> = {
   en: {
     title: "Terms of service",
     updated: "21 October 2026",
-    intro: ["By using Resepta you agree to these terms. We have kept them short."],
+    intro: ["By using Autotakt you agree to these terms. We have kept them short."],
     sections: [
       {
         heading: "What the service does",
         body: [
-          "Resepta keeps your appointments and customer records in one place and gives you a booking page your customers can use themselves. It sends your customers confirmations, reminders and other messages by WhatsApp and email, and its AI assistants can answer and place phone calls and answer WhatsApp messages for you.",
+          "Autotakt keeps your appointments and customer records in one place and gives you a booking page your customers can use themselves. It sends your customers confirmations, reminders and other messages by WhatsApp and email, and its AI assistants can answer and place phone calls and answer WhatsApp messages for you.",
         ],
       },
       {
@@ -500,7 +500,7 @@ export const TERMS: Record<Language, LegalDoc> = {
       {
         heading: "Your responsibility for customer data",
         body: [
-          "You are responsible for the customer records you put into the system, and for what Resepta sends and says to your customers on your instructions. You confirm that you will:",
+          "You are responsible for the customer records you put into the system, and for what Autotakt sends and says to your customers on your instructions. You confirm that you will:",
         ],
         bullets: [
           "Have the consent you need for every customer you message or call",
@@ -521,13 +521,13 @@ export const TERMS: Record<Language, LegalDoc> = {
       {
         heading: "Other companies' services",
         body: [
-          "Resepta relies on other companies for parts of the service, among them WhatsApp, phone calls, email, AI models and card payments. The privacy policy names them. If one of them changes or withdraws its service, the feature that depends on it can be affected.",
+          "Autotakt relies on other companies for parts of the service, among them WhatsApp, phone calls, email, AI models and card payments. The privacy policy names them. If one of them changes or withdraws its service, the feature that depends on it can be affected.",
         ],
       },
       {
         heading: "Fees",
         body: [
-          "Resepta charges for use. Calls with the phone agent are priced per minute and billed by the second, each reply the WhatsApp assistant sends has a set price, and WhatsApp template messages sent from a WhatsApp Business number are charged per message, at a rate that depends on the recipient's country. The Billing page shows your usage and what you pay per minute and per reply.",
+          "Autotakt charges for use. Calls with the phone agent are priced per minute and billed by the second, each reply the WhatsApp assistant sends has a set price, and WhatsApp template messages sent from a WhatsApp Business number are charged per message, at a rate that depends on the recipient's country. The Billing page shows your usage and what you pay per minute and per reply.",
           "You pay in one of two ways. With a prepaid balance, use is taken from the balance: the first business on a new account can start with a trial credit, and after that you top up by card. Your card is charged only when you start a top-up yourself. When the balance runs out, the phone agent stops answering new calls and bulk sends cannot be started until you top up.",
           "If we have agreed to invoice your business, your use is billed by invoice instead.",
         ],
@@ -565,13 +565,13 @@ export const TERMS: Record<Language, LegalDoc> = {
     title: "Nutzungsbedingungen",
     updated: "21. Oktober 2026",
     intro: [
-      "Mit der Nutzung von Resepta stimmen Sie diesen Bedingungen zu. Wir haben sie kurz gehalten.",
+      "Mit der Nutzung von Autotakt stimmen Sie diesen Bedingungen zu. Wir haben sie kurz gehalten.",
     ],
     sections: [
       {
         heading: "Was der Dienst leistet",
         body: [
-          "Resepta bündelt die Termine und Kundendaten Ihres Betriebs an einer Stelle und stellt eine Buchungsseite bereit, über die Ihre Kunden selbst buchen können. Der Dienst schickt Ihren Kunden Bestätigungen, Erinnerungen und andere Nachrichten per WhatsApp und E-Mail, und seine KI-Assistenten können für Sie Anrufe annehmen und tätigen und WhatsApp-Nachrichten beantworten.",
+          "Autotakt bündelt die Termine und Kundendaten Ihres Betriebs an einer Stelle und stellt eine Buchungsseite bereit, über die Ihre Kunden selbst buchen können. Der Dienst schickt Ihren Kunden Bestätigungen, Erinnerungen und andere Nachrichten per WhatsApp und E-Mail, und seine KI-Assistenten können für Sie Anrufe annehmen und tätigen und WhatsApp-Nachrichten beantworten.",
         ],
       },
       {
@@ -584,7 +584,7 @@ export const TERMS: Record<Language, LegalDoc> = {
       {
         heading: "Ihre Verantwortung für Kundendaten",
         body: [
-          "Für die Kundendaten, die Sie erfassen, und für das, was Resepta in Ihrem Auftrag an Ihre Kunden schickt und ihnen sagt, sind Sie verantwortlich. Sie bestätigen, dass Sie:",
+          "Für die Kundendaten, die Sie erfassen, und für das, was Autotakt in Ihrem Auftrag an Ihre Kunden schickt und ihnen sagt, sind Sie verantwortlich. Sie bestätigen, dass Sie:",
         ],
         bullets: [
           "für jeden Kunden, dem Sie schreiben oder den Sie anrufen, die nötige Einwilligung haben",
@@ -605,13 +605,13 @@ export const TERMS: Record<Language, LegalDoc> = {
       {
         heading: "Dienste anderer Unternehmen",
         body: [
-          "Resepta stützt sich für Teile des Dienstes auf andere Unternehmen, unter anderem für WhatsApp, Anrufe, E-Mail, KI-Modelle und Kartenzahlung. Die Datenschutzerklärung nennt sie. Ändert oder beendet eines davon seinen Dienst, kann die Funktion betroffen sein, die darauf beruht.",
+          "Autotakt stützt sich für Teile des Dienstes auf andere Unternehmen, unter anderem für WhatsApp, Anrufe, E-Mail, KI-Modelle und Kartenzahlung. Die Datenschutzerklärung nennt sie. Ändert oder beendet eines davon seinen Dienst, kann die Funktion betroffen sein, die darauf beruht.",
         ],
       },
       {
         heading: "Gebühren",
         body: [
-          "Resepta wird nach Nutzung berechnet. Anrufe mit dem Telefonassistenten kosten pro Minute und werden sekundengenau abgerechnet, jede Antwort, die der WhatsApp-Assistent schickt, hat einen festen Preis, und WhatsApp-Vorlagennachrichten von einer WhatsApp-Business-Nummer kosten pro Nachricht, je nach Land des Empfängers. Ihre Nutzung und die Preise pro Minute und pro Antwort zeigt die Seite Abrechnung.",
+          "Autotakt wird nach Nutzung berechnet. Anrufe mit dem Telefonassistenten kosten pro Minute und werden sekundengenau abgerechnet, jede Antwort, die der WhatsApp-Assistent schickt, hat einen festen Preis, und WhatsApp-Vorlagennachrichten von einer WhatsApp-Business-Nummer kosten pro Nachricht, je nach Land des Empfängers. Ihre Nutzung und die Preise pro Minute und pro Antwort zeigt die Seite Abrechnung.",
           "Bezahlt wird auf eine von zwei Arten. Bei einem Guthaben wird die Nutzung davon abgezogen: Der erste Betrieb eines neuen Kontos kann mit einem Startguthaben beginnen, danach laden Sie per Karte auf. Ihre Karte wird nur belastet, wenn Sie selbst eine Aufladung starten. Ist das Guthaben aufgebraucht, nimmt der Telefonassistent keine neuen Anrufe an, und Sammelversände lassen sich erst nach einer Aufladung wieder starten.",
           "Haben wir mit Ihnen eine Abrechnung per Rechnung vereinbart, wird Ihre Nutzung stattdessen in Rechnung gestellt.",
         ],

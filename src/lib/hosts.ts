@@ -9,13 +9,17 @@
 // three edits with no error if you missed one — robots.txt would just keep
 // pointing crawlers at a sitemap that no longer existed.
 
-export const APEX_HOST = "resepta.xyz";
-export const DOCS_HOST = "docs.resepta.xyz";
-export const DEMO_HOST = "demo.resepta.xyz";
+export const APEX_HOST = "get.autotakt.dev";
+export const DEMO_HOST = "try.autotakt.dev";
 
 export const APEX_ORIGIN = `https://${APEX_HOST}`;
-export const DOCS_ORIGIN = `https://${DOCS_HOST}`;
 export const DEMO_ORIGIN = `https://${DEMO_HOST}`;
+// The help center is a page of the app, not a host of its own: docs. and
+// help.autotakt.dev belong to Nudge's help (2026-12-06).
+export const DOCS_ORIGIN = `${APEX_ORIGIN}/help`;
+// The company site, where "Start now" sends people in and sign-out sends
+// them back.
+export const MARKETING_ORIGIN = "https://autotakt.dev";
 
 // The Host header carries the port in local development and nothing useful
 // anywhere else, so it is cut before comparison.
@@ -28,7 +32,6 @@ export function hostFromHeader(value: string | null | undefined): string | null 
 // request's own host is deliberate — it means no request can talk this
 // deployment into advertising a domain we do not own.
 export function originForHost(host: string | null): string {
-  if (host === DOCS_HOST) return DOCS_ORIGIN;
   if (host === DEMO_HOST) return DEMO_ORIGIN;
   return APEX_ORIGIN;
 }
@@ -46,5 +49,5 @@ export function originForHost(host: string | null): string {
 // serves the demo's own entry to anyone signed out (src/proxy.ts).
 export function signOutDestination(host: string | null): string {
   if (host === DEMO_HOST) return DEMO_ORIGIN;
-  return APEX_ORIGIN;
+  return MARKETING_ORIGIN;
 }
