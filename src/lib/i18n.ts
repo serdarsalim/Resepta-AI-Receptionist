@@ -293,6 +293,12 @@ const dictionary = {
     de: "Sie richten alles hier selbst ein. Sobald Sie live gehen m\u00f6chten, verbinden wir Ihre Telefonnummer und WhatsApp.",
   },
   "signin.language": { tr: "Dil", en: "Language", de: "Sprache" },
+  "signin.signUp": {
+    tr: "Google ile kaydolun",
+    en: "Sign up with Google",
+    de: "Mit Google registrieren",
+  },
+  "signin.logIn": { tr: "Giriş yap", en: "Log in", de: "Anmelden" },
   "signin.contact": {
     tr: "Bize ulaşın",
     en: "Contact us",

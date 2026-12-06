@@ -106,11 +106,21 @@ export default function SignInPage() {
           </span>
           <span className="text-lg font-semibold tracking-tight">{t("app.name")}</span>
         </a>
+        {/* Same Google sign-in as Sign up: an existing account opens, a new
+            one is created. Two doors only because people look for both. */}
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => start("google")}
+          className="ml-auto inline-flex h-9 items-center rounded-full px-4 text-[15px] font-semibold ring-1 ring-inset ring-[var(--border)] transition-colors hover:bg-[var(--muted-bg)] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+        >
+          {t("signin.logIn")}
+        </button>
       </header>
 
       <main className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col justify-center px-5 py-6 sm:px-8">
         <section className="text-center">
-          <h1 className="mx-auto max-w-[18ch] text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 className="mx-auto max-w-[24ch] text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             <span className="hero-accent">{t("signin.title")}</span>
           </h1>
           <p className="mx-auto mt-4 max-w-[52ch] text-balance text-lg font-medium leading-relaxed text-[var(--muted-strong)] sm:mt-5 sm:text-xl">
@@ -125,7 +135,7 @@ export default function SignInPage() {
               className={`${PILL} w-full bg-[var(--foreground)] text-[var(--card)] hover:opacity-90 sm:w-auto`}
             >
               <GoogleG />
-              {t("auth.continueWithGoogle")}
+              {t("signin.signUp")}
             </button>
             {walkIn && (
               <button
