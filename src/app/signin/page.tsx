@@ -148,13 +148,9 @@ export default function SignInPage() {
               </button>
             )}
           </div>
-          {/* Reserved line: an error never pushes the page down. */}
-          <p className="mt-3 min-h-5 text-sm text-[var(--muted)]">
-            {error ? (
-              <span className="text-red-600 dark:text-red-400">{t("auth.failed")}</span>
-            ) : (
-              t("auth.googleHint")
-            )}
+          {/* Reserved line for a sign-in error, so it never pushes the page down. */}
+          <p className="mt-3 min-h-5 text-sm text-red-600 dark:text-red-400">
+            {error && t("auth.failed")}
           </p>
         </section>
 
