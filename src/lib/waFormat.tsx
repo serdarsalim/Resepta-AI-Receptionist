@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 // WhatsApp's markdown, rendered. Ported from Nudge as it stands (P10 of the
 // port, 2026-10-17, with 0772ac98's token shield); Resepta's thread bubbles,
@@ -95,8 +95,66 @@ function parse(text: string, keyPrefix: string, leaf: LeafRenderer): ReactNode[]
 // underscores are not WhatsApp markers, and "[meeting_date] at
 // [meeting_time]" must not italicise " at " (2026-10-09). They are swapped
 // for a private-use character while parsing and put back in every leaf.
-const TOKEN_UNDERSCORE = "\uE000";
-const TOKEN_UNDERSCORE_RE = /\uE000/g;
+const TOKEN_UNDERSCORE = "";
+const TOKEN_UNDERSCORE_RE = //g;
+
+// A web address is a LINK, as WhatsApp shows it, and it opens in a NEW tab: a
+// link that replaced this one took an open draft with it (Serdar, 2026-10-21).
+// Its *, _, ~ and ` belong to the address, not to the formatting, so they are
+// shielded while parsing the way a [token]'s underscores are, and every leaf
+// turns its addresses back into links.
+const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"]+/gi;
+const URL_MARKER: Record<string, string> = { "*": "", _: "", "~": "", "`": "" };
+const UNSHIELD: Record<string, string> = {
+  [TOKEN_UNDERSCORE]: "_",
+  ...Object.fromEntries(Object.entries(URL_MARKER).map(([marker, shield]) => [shield, marker])),
+};
+const SHIELDED_RE = /[-]/g;
+
+// Where the addresses are. Trailing punctuation belongs to the sentence and a
+// trailing marker to the formatting around it (`*https://x.com*`); a closing
+// bracket stays only when the address opened one.
+function urlRanges(text: string): [number, number][] {
+  const out: [number, number][] = [];
+  for (const m of text.matchAll(URL_RE)) {
+    let url = m[0];
+    for (;;) {
+      if (/[.,!?;:'"*_~`]$/.test(url)) url = url.slice(0, -1);
+      else if (url.endsWith(")") && (url.match(/\(/g)?.length ?? 0) < (url.match(/\)/g)?.length ?? 0))
+        url = url.slice(0, -1);
+      else break;
+    }
+    if (!/^www\.$/i.test(url)) out.push([m.index, m.index + url.length]);
+  }
+  return out;
+}
+
+function linkify(text: string, key: string, base: LeafRenderer): ReactNode {
+  const ranges = urlRanges(text);
+  if (ranges.length === 0) return base(text, key);
+  const out: ReactNode[] = [];
+  let at = 0;
+  ranges.forEach(([start, end], i) => {
+    if (start > at) out.push(base(text.slice(at, start), `${key}p${i}`));
+    const url = text.slice(start, end);
+    out.push(
+      <a
+        key={`${key}u${i}`}
+        href={/^www\./i.test(url) ? `https://${url}` : url}
+        target="_blank"
+        rel="noopener noreferrer"
+        // A click on a bubble writes out its stamp; a click on a link is not that.
+        onClick={(e) => e.stopPropagation()}
+        className="text-[var(--accent)] hover:underline"
+      >
+        {base(url, `${key}l${i}`)}
+      </a>,
+    );
+    at = end;
+  });
+  if (at < text.length) out.push(base(text.slice(at), `${key}p`));
+  return <Fragment key={key}>{out}</Fragment>;
+}
 
 // Render a WhatsApp message body with its formatting applied. The caller still
 // owns whitespace — every bubble in this app sets `whitespace-pre-wrap`, and
@@ -104,7 +162,18 @@ const TOKEN_UNDERSCORE_RE = /\uE000/g;
 export function waFormat(text: string, leaf?: LeafRenderer): ReactNode {
   if (!text) return text;
   const base: LeafRenderer = leaf ?? ((t) => t);
-  const shielded = text.replace(/\[[A-Za-z0-9_]+\]/g, (m) => m.replace(/_/g, TOKEN_UNDERSCORE));
-  if (shielded === text) return parse(text, "w", base);
-  return parse(shielded, "w", (t, key) => base(t.replace(TOKEN_UNDERSCORE_RE, "_"), key));
+  let shielded = text.replace(/\[[A-Za-z0-9_]+\]/g, (m) => m.replace(/_/g, TOKEN_UNDERSCORE));
+  const urls = urlRanges(shielded);
+  if (urls.length === 0) {
+    if (shielded === text) return parse(text, "w", base);
+    return parse(shielded, "w", (t, key) => base(t.replace(TOKEN_UNDERSCORE_RE, "_"), key));
+  }
+  // Right to left, so each range still points at the text it was found in.
+  for (const [start, end] of [...urls].reverse()) {
+    shielded =
+      shielded.slice(0, start) +
+      shielded.slice(start, end).replace(/[*_~`]/g, (c) => URL_MARKER[c]) +
+      shielded.slice(end);
+  }
+  return parse(shielded, "w", (t, key) => linkify(t.replace(SHIELDED_RE, (c) => UNSHIELD[c]), key, base));
 }
