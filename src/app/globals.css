@@ -80,7 +80,7 @@
      mixes of --brand precisely so the table stops inheriting brand decisions;
      tune them here and every table follows. */
   --table-header-fg: #1c2b33;
-  --table-divider: #e4e6eb;
+  --table-divider: #efeff1; /* lighter (Serdar, 2026-12-06): rows read busy at #e4e6eb */
   --row-hover-bg: #f5f6f7;
   /* The Inbox list's own two steps (P21, Nudge b6fcaa09 and 0e6126a8). The
      row whose menu is open (or that is open beside the list) takes
@@ -560,7 +560,7 @@ main:has(> [data-demo-banner]) > .page-stack {
 .fill-stack > .fill-card {
   flex-grow: 1;
 }
-.page-stack > .fill-stack,
+.page-stack > .fill-stack:last-child,
 .fill-stack > .fill-stack:last-child {
   display: flex;
   flex-direction: column;

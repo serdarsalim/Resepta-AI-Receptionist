@@ -2066,23 +2066,24 @@ function RulesCard({
   }
 
   return (
-    <div className="space-y-2">
-      {/* The list's toolbar, ABOVE the card (P32, Nudge e07ff7ae; Serdar
-          2026-10-21: "we don't put a button inside a list"). The page IS the
-          list it adds to, so the add is filled, and the card holds the
-          rules and nothing else. */}
-      {isOwner && (
-        <div className="flex min-h-8 items-center justify-end">
-          <button
-            type="button"
-            onClick={() => setAdding(true)}
-            className={buttonClass("primary", "sm")}
-          >
-            {t("settings.ruleAdd")}
-          </button>
-        </div>
-      )}
-      <Card disabled={!isOwner}>
+    // Runs to the pane's foot with Add automation inside, top right (Serdar,
+    // 2026-12-06, after Nudge's card header band). Untitled: the tab names it.
+    <div className="fill-stack">
+      <Card
+        disabled={!isOwner}
+        fill
+        action={
+          isOwner ? (
+            <button
+              type="button"
+              onClick={() => setAdding(true)}
+              className={buttonClass("primary", "sm")}
+            >
+              {t("settings.ruleAdd")}
+            </button>
+          ) : undefined
+        }
+      >
         {/* Two named columns (Serdar, 2026-08-28): when, and what we send.
             The arrow chain narrated itself row after row; a header says it
             once. The channel is no longer a third node — the message chip's
@@ -2098,7 +2099,7 @@ function RulesCard({
           <span>{t("settings.rulesWhat")}</span>
           <span aria-hidden />
         </div>
-        <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+        <div className="divide-y divide-[var(--table-divider)] border-t border-[var(--table-divider)]">
           {rules.map((rule) => {
             const liveChannels = wiredFor(rule).filter((channel) =>
               activeChannels(rule).has(channel),
