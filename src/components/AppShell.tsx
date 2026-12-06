@@ -124,9 +124,9 @@ const MessagesIcon = makeIcon(
   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />,
 );
 
-// Each tab keeps ONE hue, carried by its symbol. The active row wears a light
-// tint of it (2026-11-02); with the label's darker tier and the symbol at full
-// strength that is the selected cue. The label's WEIGHT never changes (see SidebarButton).
+// No tab wears a hue (Serdar, 2026-12-06): symbols are ink, and a neutral
+// wash plus the label's darker tier say "selected". The label's WEIGHT never
+// changes (see SidebarButton).
 const RevenueIcon = makeIcon(
   <>
     <path d="M12 2v20" />
@@ -198,7 +198,6 @@ const NAV_TABS: {
   id: TabId;
   key: TranslationKey;
   Icon: (props: IconProps) => React.ReactElement;
-  color: string;
   // A shorter label for the phone tab bar, where a sidebar's worth of room is
   // not on offer. Falls back to `key`.
   phoneKey?: TranslationKey;
@@ -211,7 +210,7 @@ const NAV_TABS: {
   // than two jobs: the reply queue and the customer record. The tab you open
   // every morning goes first, and Customers moves below the messaging pair so
   // the two never sit shoulder to shoulder again.
-  { id: "inbox", key: "nav.inbox", Icon: InboxIcon, color: "#0ea5e9" },
+  { id: "inbox", key: "nav.inbox", Icon: InboxIcon },
   // Campaigns left the sidebar (Serdar, 2026-08-26): a whole door for a thing
   // written a few times a year read as clutter next to tabs used daily. The
   // cards live at the foot of Automations now — every message the business
@@ -222,7 +221,6 @@ const NAV_TABS: {
     id: "customers",
     key: "nav.customers",
     Icon: CustomersIcon,
-    color: "#8b5cf6",
   },
   // The bread and butter of this product, so it stays a top-level destination
   // and carries its own tabs (agents, calls, fields) rather than being tucked
@@ -240,7 +238,6 @@ const NAV_TABS: {
     key: "nav.voice",
     phoneKey: "nav.voiceShort",
     Icon: AgentIcon,
-    color: "#10b981",
     drawerOnly: true,
   },
   // Directly under Voice agent: the agent reads all of this at call time and
@@ -266,19 +263,16 @@ const NAV_TABS: {
     id: "knowledge",
     key: "knowledge.section",
     Icon: KnowledgeIcon,
-    color: "#14b8a6",
   },
   {
     id: "revenue",
     key: "nav.revenue",
     Icon: RevenueIcon,
-    color: "#f59e0b",
   },
   {
     id: "appointments",
     key: "nav.appointments",
     Icon: AppointmentsIcon,
-    color: "var(--brand)",
   },
   // Directly below Calendar, because that is what it acts on: every rule here
   // fires off an appointment. It spent a session inside Business on the
@@ -305,7 +299,6 @@ const NAV_TABS: {
     id: "messages",
     key: "nav.messages",
     Icon: MessagesIcon,
-    color: "#6366f1",
     drawerOnly: true,
   },
 ];
@@ -332,7 +325,6 @@ const FOOT_TABS: typeof NAV_TABS = [
     id: "business",
     key: "nav.business",
     Icon: BusinessIcon,
-    color: "var(--foreground)",
   },
 ];
 
@@ -347,7 +339,6 @@ const BILLING_TAB: (typeof NAV_TABS)[number] = {
   id: "billing",
   key: "nav.billing",
   Icon: BillingNoteIcon,
-  color: "var(--foreground)",
 };
 
 // The product's own mark (Nudge's glyph on --logo red) left the sidebar on
@@ -1369,7 +1360,7 @@ function SidebarButton({
   onClick: () => void;
 }) {
   const { t } = useLanguage();
-  const { Icon, color } = entry;
+  const { Icon } = entry;
   const label = t(entry.key);
   return (
     // Folded, the label shows at once beside the icon (P20, Nudge 258c9316);
@@ -1383,40 +1374,28 @@ function SidebarButton({
       aria-label={
         collapsed ? (dot ? `${label}, ${t("inbox.needsAttention")}` : label) : undefined
       }
-      // The tab's hue as a variable so the collapsed active pill can tint with
-      // it. Harmless when inactive.
-      style={{ "--tab-hue": color } as React.CSSProperties}
       // WEIGHT IS CONSTANT across states, so font-medium lives on the base
       // class (Nudge 451ab041). Stepping medium to semibold on select made the
-      // row shout and re-flowed its own label under the cursor; the wash, the
-      // darker tier and the hue say "selected" on their own. gap-2.5 with the
-      // 16px glyph, where the 18px one took gap-3.
-      className={`group relative flex h-9 items-center rounded-lg text-sm font-medium transition-colors ${
+      // row shout and re-flowed its own label under the cursor; the wash and
+      // the darker tier say "selected" on their own.
+      // One step up from the old h-9/text-sm/16px (Serdar, 2026-12-06):
+      // h-10, text-[15px], an 18px glyph, gap-3.
+      className={`group relative flex h-10 items-center rounded-lg text-[15px] font-medium transition-colors ${
         collapsed
           ? // A centered rounded square around the symbol, not a full-width
             // squat oval hugging it.
-            "mx-auto h-9 w-9 justify-center px-0"
-          : "w-full gap-2.5 px-3"
+            "mx-auto h-10 w-10 justify-center px-0"
+          : "w-full gap-3 px-3"
       } ${
         active
-          ? // A ~12% tint of the tab's own hue (2026-11-02, Serdar in Nudge):
-            // not a white pill, and not the grey of a selected list row.
-            // Collapsed goes to 14% as the stronger cue. Dark keeps the
-            // neutral wash.
-            `bg-[color-mix(in_srgb,var(--tab-hue)_12%,transparent)] text-[var(--foreground)] dark:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] ${
-              collapsed
-                ? "bg-[color-mix(in_srgb,var(--tab-hue)_14%,transparent)]"
-                : ""
-            }`
+          ? // No colours (Serdar, 2026-12-06, as Nudge now): a neutral ink
+            // wash says "you are here", the same in both themes.
+            "bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] text-[var(--foreground)]"
           : "text-[var(--muted-strong)] hover:bg-[#f3f1ed] hover:text-[var(--foreground)] dark:hover:bg-white/[0.05]"
       }`}
     >
-      {/* Symbol carries the hue. Muted when idle so it accents rather than
-          shouts; full strength once active or hovered. */}
-      <Icon
-        className="shrink-0 opacity-80 transition-opacity group-hover:opacity-100"
-        style={{ color, opacity: active ? 1 : undefined }}
-      />
+      {/* The symbol is ink, never a hue: it takes the label's colour. */}
+      <Icon className="shrink-0" width={18} height={18} />
       {!collapsed && <span className="flex-1 truncate text-left">{label}</span>}
       {dot && (
         // role="img" so the label actually lands in the accessibility tree and
@@ -1773,16 +1752,13 @@ export function AppShell({
                   target="_blank"
                   rel="noopener"
                   aria-label={showCollapsed ? "Admin" : undefined}
-                  className={`group relative flex h-9 items-center rounded-lg text-sm font-medium text-[var(--muted-strong)] transition-colors hover:bg-[#f3f1ed] hover:text-[var(--foreground)] dark:hover:bg-white/[0.05] ${
+                  className={`group relative flex h-10 items-center rounded-lg text-[15px] font-medium text-[var(--muted-strong)] transition-colors hover:bg-[#f3f1ed] hover:text-[var(--foreground)] dark:hover:bg-white/[0.05] ${
                     showCollapsed
-                      ? "mx-auto h-9 w-9 justify-center px-0"
-                      : "w-full gap-2.5 px-3"
+                      ? "mx-auto h-10 w-10 justify-center px-0"
+                      : "w-full gap-3 px-3"
                   }`}
                 >
-                  <AdminShieldIcon
-                    className="shrink-0 opacity-80 transition-opacity group-hover:opacity-100"
-                    style={{ color: "var(--foreground)" }}
-                  />
+                  <AdminShieldIcon className="shrink-0" width={18} height={18} />
                   {!showCollapsed && (
                     <span className="flex-1 truncate text-left">Admin</span>
                   )}
@@ -1900,7 +1876,7 @@ export function AppShell({
               scrolls away once they've read it, rather than charging a strip
               of vertical rent on every screen. */}
             {settings?.org.demoMode && (
-              <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] px-3 py-2 text-xs text-[var(--muted)]">
+              <p data-demo-banner className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] px-3 py-2 text-xs text-[var(--muted)]">
                 {t("demo.banner")}
               </p>
             )}
@@ -1916,7 +1892,7 @@ export function AppShell({
           <nav className="flex border-t border-[var(--border)] pb-[env(safe-area-inset-bottom)] md:hidden">
             {navTabs
               .filter((entry) => !entry.drawerOnly)
-              .map(({ id, key, phoneKey, Icon, color }) => {
+              .map(({ id, key, phoneKey, Icon }) => {
                 const active = tab === id;
                 return (
                   <button
@@ -1939,7 +1915,6 @@ export function AppShell({
                       width={18}
                       height={18}
                       className="shrink-0"
-                      style={{ color, opacity: active ? 1 : 0.8 }}
                     />
                     {t(phoneKey ?? key)}
                   </button>
