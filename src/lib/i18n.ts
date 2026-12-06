@@ -5388,6 +5388,11 @@ const dictionary = {
     en: "You're writing as a new customer. Pick one of yours to test with their bookings.",
     de: "Sie schreiben als neuer Kunde. Wählen Sie einen Ihrer Kunden, um mit seinen Terminen zu testen.",
   },
+  "chatSim.tab": {
+    tr: "WhatsApp testi",
+    en: "WhatsApp test",
+    de: "WhatsApp-Test",
+  },
   "chatSim.newCustomer": {
     tr: "Yeni müşteri · ara",
     en: "New customer · search",

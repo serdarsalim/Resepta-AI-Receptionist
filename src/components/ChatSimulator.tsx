@@ -39,11 +39,15 @@ const ERRORS: Record<string, TranslationKey> = {
 export function ChatSimulator({
   onBusyChange,
   onClose,
+  fill = false,
 }: {
   onBusyChange?: (busy: boolean) => void;
   // A sheet holding a conversation will not close on Escape (it is typed
   // work), so the way out lives here.
-  onClose: () => void;
+  onClose?: () => void;
+  // As a page (the Agent page's own tab, Serdar 2026-12-06): the
+  // conversation takes the card's height, and there is nothing to close.
+  fill?: boolean;
 }) {
   const { t, language } = useLanguage();
   const simulate = useAction(api.chatAgent.simulateTurn);
@@ -112,7 +116,7 @@ export function ChatSimulator({
   };
 
   return (
-    <div className="space-y-3">
+    <div className={fill ? "flex flex-1 flex-col gap-3" : "space-y-3"}>
       <p className="text-xs text-[var(--muted)]">{t("chatSim.hint")}</p>
       <div className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4">
         <span className="text-xs font-medium">{t("chatSim.chatAs")}</span>
@@ -134,7 +138,7 @@ export function ChatSimulator({
 
       {/* A conversation, so bubbles: the owner's lines as the customer on the
           right, the assistant's on the left with what it would change. */}
-      <div className="thin-scroll h-72 space-y-2 overflow-y-auto rounded-lg bg-[var(--muted-bg)] p-3">
+      <div className={`thin-scroll ${fill ? "min-h-72 flex-1" : "h-72"} space-y-2 overflow-y-auto rounded-lg bg-[var(--muted-bg)] p-3`}>
         {!customer && lines.length === 0 && (
           <p className="text-xs text-[var(--muted)]">{t("chatSim.pickFirst")}</p>
         )}
@@ -204,9 +208,11 @@ export function ChatSimulator({
             {t("chatSim.reset")}
           </button>
         )}
-        <button type="button" onClick={onClose} className={buttonClass("quiet", "sm")}>
-          {t("common.close")}
-        </button>
+        {onClose && (
+          <button type="button" onClick={onClose} className={buttonClass("quiet", "sm")}>
+            {t("common.close")}
+          </button>
+        )}
       </div>
     </div>
   );

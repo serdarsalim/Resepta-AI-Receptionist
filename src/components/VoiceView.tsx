@@ -11,6 +11,7 @@ import { CallDetail, CallOutcomePill } from "./CallDetail";
 import { AGENT_TAB_PARAM, VoiceAgentPage } from "./VoiceAgentPage";
 import { REVIEW_PARAM } from "./AgentNotes";
 import { VoiceCard } from "./VoiceCard";
+import { ChatSimulator } from "./ChatSimulator";
 import { NumberRequestCard } from "./NumberRequestCard";
 import { TabLabel, tabClass } from "./TabLabel";
 
@@ -45,7 +46,7 @@ import { TabLabel, tabClass } from "./TabLabel";
 // Service keys did not follow it either, and then stopped existing: the card
 // was deleted the same day (Serdar: "totally stupid"). BusinessView's
 // SERVICE_ROW_GRID comment carries the reasoning.
-type VoiceSection = "agents" | "calls";
+type VoiceSection = "agents" | "calls" | "whatsapp";
 
 function fmtDuration(sec: number | null): string {
   if (sec === null) return "";
@@ -217,6 +218,7 @@ export function VoiceView() {
           [
             { id: "agents" as const, label: t("voice.agents") },
             { id: "calls" as const, label: t("settings.voiceCalls") },
+            ...(isOwner ? [{ id: "whatsapp" as const, label: t("chatSim.tab") }] : []),
           ] as { id: VoiceSection; label: string }[]
         ).map((entry) => (
           <button
@@ -243,6 +245,13 @@ export function VoiceView() {
         </div>
       )}
       {section === "calls" && <CallHistory />}
+      {/* Trying the WhatsApp assistant is its own page after Calls, not a
+          pop-up off the agents row (Serdar, 2026-12-06). Owner-only. */}
+      {section === "whatsapp" && isOwner && (
+        <div className="fill-card flex flex-col rounded-lg bg-[var(--card)] p-3 shadow-[var(--card-shadow)] sm:p-4">
+          <ChatSimulator fill />
+        </div>
+      )}
     </div>
   );
 }

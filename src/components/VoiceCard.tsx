@@ -11,7 +11,6 @@ import { InfoTip } from "./InfoTip";
 import { Sheet } from "./Sheet";
 import { SegmentedControl } from "./SegmentedControl";
 import { CheckSwitch } from "./CheckSwitch";
-import { ChatSimulator } from "./ChatSimulator";
 import { MultiSelectDropdown } from "./MultiSelectDropdown";
 
 
@@ -140,10 +139,7 @@ export function VoiceCard({
   const [wireError, setWireError] = useState<string | null>(null);
   const [showArchived, setShowArchived] = useState(false);
   const [openInfo, setOpenInfo] = useState<string | null>(null);
-  const [simOpen, setSimOpen] = useState(false);
   // A test conversation is typed work: Escape and the backdrop leave it open.
-  const [simHolding, setSimHolding] = useState(false);
-  const onSimBusy = useCallback((held: boolean) => setSimHolding(held), []);
   const [roster, setRoster] = useState<Roster | null>(null);
   const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
@@ -332,18 +328,6 @@ export function VoiceCard({
       >
         <RefreshIcon spinning={loading} />
       </button>
-      {/* Try the WhatsApp assistant without a customer seeing anything
-          (P9b). Quiet: it changes nothing, so it must not out-rank the
-          page's own action. */}
-      {isOwner && (
-        <button
-          type="button"
-          onClick={() => setSimOpen(true)}
-          className="inline-flex h-8 items-center rounded-lg px-2.5 text-sm text-[var(--muted)] hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)]"
-        >
-          {t("chatSim.open")}
-        </button>
-      )}
       {/* Adding opens a sheet. A permanent picker under the table would be a
           question the page asks on every visit to pay for a task done once.
           Filled, like Add customer: this tab IS the list it adds to, so this
@@ -950,24 +934,6 @@ export function VoiceCard({
         </Sheet>
       )}
 
-      {simOpen && (
-        <Sheet
-          title={t("chatSim.open")}
-          dirty={simHolding}
-          onClose={() => {
-            setSimOpen(false);
-            setSimHolding(false);
-          }}
-        >
-          <ChatSimulator
-            onBusyChange={onSimBusy}
-            onClose={() => {
-              setSimOpen(false);
-              setSimHolding(false);
-            }}
-          />
-        </Sheet>
-      )}
     </fieldset>
   );
 }
