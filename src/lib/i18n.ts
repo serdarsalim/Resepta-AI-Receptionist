@@ -48,9 +48,9 @@ const dictionary = {
   // it read "WhatsApp appointment reminders" long after the product became
   // the front desk.
   "app.tagline": {
-    tr: "Randevulu işletmeler için yapay zekâ resepsiyon",
-    en: "The AI front desk for appointment businesses",
-    de: "Der KI-Empfang für Terminbetriebe",
+    tr: "Randevulu işletmeler için yapay zekâ asistanı",
+    en: "The AI assistant for appointment businesses",
+    de: "Der KI-Assistent für Terminbetriebe",
   },
 
   "menu.appearance": { tr: "Görünüm", en: "Appearance", de: "Darstellung" },
@@ -248,14 +248,14 @@ const dictionary = {
   // The sign-in page is the landing for autotakt.dev's "Start now": a
   // stranger must learn what this is before Google asks for consent.
   "signin.title": {
-    tr: "Yapay zekâ resepsiyonunuz",
-    en: "Your AI front desk",
-    de: "Ihr KI-Empfang",
+    tr: "Yapay zekâ asistanınız",
+    en: "Your AI assistant",
+    de: "Ihr KI-Assistent",
   },
   "signin.subtitle": {
-    tr: "Autotakt aramalarınızı yanıtlar, randevuları takviminize işler ve müşterilerinize WhatsApp'tan hatırlatma gönderir. Google ile kaydolun, kendiniz kurun.",
-    en: "Autotakt answers your calls, books appointments into your calendar and reminds customers on WhatsApp. Sign up with Google and set it up yourself.",
-    de: "Autotakt nimmt Ihre Anrufe an, trägt Termine in Ihren Kalender ein und erinnert Kunden per WhatsApp. Registrieren Sie sich mit Google und richten Sie alles selbst ein.",
+    tr: "Autotakt aramaları ve WhatsApp mesajlarını yanıtlar, randevu alır, ürünlerinizi satar ve soruları cevaplar, gece gündüz. Google ile kaydolun, kendiniz kurun.",
+    en: "Autotakt answers calls and WhatsApp, books appointments, sells your products and answers questions, day and night. Sign up with Google and set it up yourself.",
+    de: "Autotakt beantwortet Anrufe und WhatsApp-Nachrichten, bucht Termine, verkauft Ihre Produkte und beantwortet Fragen, rund um die Uhr. Registrieren Sie sich mit Google und richten Sie alles selbst ein.",
   },
   "signin.callTitle": {
     tr: "Müşteri arar",

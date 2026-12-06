@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   // lib/brand.ts. This is what everyone else reads.
   title: DEFAULT_TITLE,
   description:
-    "Autotakt connects calls, customer records, appointments, confirmations and reminders in one front desk for appointment businesses.",
+    "Autotakt answers calls and WhatsApp, books appointments, sells your products and answers questions, day and night.",
   applicationName: "Autotakt",
   category: "business",
   metadataBase: new URL(APEX_ORIGIN),
@@ -85,13 +85,13 @@ export const metadata: Metadata = {
     siteName: "Autotakt",
     title: DEFAULT_TITLE,
     description:
-      "The call becomes a booking. The follow-up stays connected in one front desk for appointment businesses.",
+      "An AI assistant that answers calls and WhatsApp, books appointments and answers questions, day and night.",
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description:
-      "Calls, bookings, customer context and follow-up in one connected front desk.",
+      "Answers calls and WhatsApp, books appointments, day and night.",
   },
 };
 

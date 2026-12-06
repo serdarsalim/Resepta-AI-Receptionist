@@ -61,7 +61,7 @@ export default async function OpenGraphImage() {
               width: 560,
             }}
           >
-            Calls, customers, appointments and follow-up in one connected front desk.
+            An AI assistant that answers calls and WhatsApp and books appointments.
           </div>
         </div>
 
