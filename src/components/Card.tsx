@@ -10,6 +10,7 @@ export function Card({
   tip,
   action,
   disabled,
+  fill,
   children,
 }: {
   title?: string;
@@ -26,6 +27,9 @@ export function Card({
   // Staff see owner-only cards read-only; a native fieldset disables every
   // input and button inside without per-control wiring.
   disabled?: boolean;
+  // Runs to the pane's foot when it is the page's last card (.fill-card in
+  // globals.css, inside a .page-stack or .fill-stack).
+  fill?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -39,7 +43,7 @@ export function Card({
     // rows that already carry their own columns (a service key chip, a price,
     // a switch), and those rows are what runs out of width first. The shell
     // outside is down to 8px for the same reason.
-    <section className="rounded-lg bg-[var(--card)] p-3 shadow-[var(--card-shadow)] sm:p-4">
+    <section className={`${fill ? "fill-card " : ""}rounded-lg bg-[var(--card)] p-3 shadow-[var(--card-shadow)] sm:p-4`}>
       {(title || action) && (
         // min-h-8 so a card WITH an action and a card without keep the same
         // header height, and a row of cards down a page does not step in and

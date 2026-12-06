@@ -560,7 +560,8 @@ main:has(> [data-demo-banner]) > .page-stack {
 .fill-stack > .fill-card {
   flex-grow: 1;
 }
-.page-stack > .fill-stack {
+.page-stack > .fill-stack,
+.fill-stack > .fill-stack:last-child {
   display: flex;
   flex-direction: column;
   flex-grow: 1;

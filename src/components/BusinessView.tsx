@@ -137,42 +137,18 @@ const CARD_SECTION: Record<BusinessCard, BusinessSection> = {
 };
 
 
-// A list's title and its creating action, ABOVE its card (Serdar,
-// 2026-10-21: "all the buttons outside of a list"; Nudge 13bcfad1 and
-// e07ff7ae). The card holds the list and nothing else, and the row renders
-// whether or not the list has anything in it, so Add is on screen in the
-// empty state, the one state where it is the only way forward. The markup and
-// the 8px to the card (LIST_SECTION) are KnowledgeCard's, so every titled
-// list on a page sits the same way.
+// A list's creating action sits INSIDE its card, top right, in the card's
+// header (Serdar, 2026-12-06, after Nudge's card header band). A card alone
+// under a tab is untitled (the tab names it); a page of several lists titles
+// each card. The header renders before the rows, so Add shows when empty.
 //
-// Filled (LIST_ADD) where the list is what the screen is for: Team, Contact
-// fields, and Services on Knowledge. Outlined (LIST_ADD_SECONDARY) for a
-// second list on a screen that already has its filled one, as Add knowledge
-// is, so a page never stacks solid buttons down one edge (AGENTS.md, one loud
-// thing per screen).
+// Filled (LIST_ADD) where the list is what the screen is for; outlined
+// (LIST_ADD_SECONDARY) for a second list on the same screen (AGENTS.md, one
+// loud thing per screen).
 const LIST_ADD = buttonClass("primary", "sm");
 const LIST_ADD_SECONDARY = buttonClass("outline", "sm");
 const LIST_SECTION = "space-y-2";
 
-function ListHead({
-  title,
-  tip,
-  action,
-}: {
-  title: string;
-  tip?: string;
-  action?: ReactNode;
-}) {
-  return (
-    <div className="flex min-h-8 items-center justify-between gap-3">
-      <h2 className="flex items-center gap-1.5 text-sm font-semibold">
-        {title}
-        {tip && <InfoTip text={tip} />}
-      </h2>
-      {action}
-    </div>
-  );
-}
 
 // Thin wrapper owning the mutation, so the shared card stays a dumb form.
 function HoursCard({
@@ -1678,13 +1654,12 @@ export function ServicesCard({ isOwner }: { isOwner: boolean }) {
     ) : null;
 
   return (
-    // Each list's title and Add sit above its card (ListHead). The lists are
-    // the page's own card gap apart (KnowledgeView's 1rem), twice the 8px
-    // between a title and its card, so a title reads as the head of the card
-    // under it and not as the foot of the one above.
+    // Each list's title and Add sit in its card's header, top right, as
+    // Nudge's card header band (2026-12-06). Titled: this page has two lists.
     <div className="space-y-4">
       <div className={LIST_SECTION}>
-        <ListHead
+        <Card
+          disabled={!isOwner}
           title={t("services.title")}
           tip={t("services.hint")}
           action={
@@ -1698,8 +1673,7 @@ export function ServicesCard({ isOwner }: { isOwner: boolean }) {
               </button>
             ) : undefined
           }
-        />
-        <Card disabled={!isOwner}>
+        >
           {services === undefined ? (
             <p className="text-sm text-[var(--muted)]">{t("common.loading")}</p>
           ) : timed.length === 0 ? (
@@ -1721,7 +1695,8 @@ export function ServicesCard({ isOwner }: { isOwner: boolean }) {
           Outlined, because Add service is this page's filled action. */}
       {goods.length > 0 && (
         <div className={LIST_SECTION}>
-          <ListHead
+          <Card
+            disabled={!isOwner}
             title={t("services.products")}
             tip={t("services.productsHint")}
             action={
@@ -1735,8 +1710,9 @@ export function ServicesCard({ isOwner }: { isOwner: boolean }) {
                 </button>
               ) : undefined
             }
-          />
-          <Card disabled={!isOwner}>{serviceList(goods, true)}</Card>
+          >
+            {serviceList(goods, true)}
+          </Card>
           {errorLine(true)}
         </div>
       )}
@@ -2033,23 +2009,21 @@ export function FieldsCard({ isOwner }: { isOwner: boolean }) {
     // owner than the repetition costs. Moved from the Voice agent's strip to
     // the Customers strip on 2026-08-25, and to Business on 2026-11-01.
     //
-    // The title and Add field sit ABOVE the card (ListHead), and adding opens
-    // a sheet (2026-10-21). The form used to unfold at the foot of the table,
-    // which with the button above the card would have put the form a list's
-    // length away from the button that opened it.
-    <div className={LIST_SECTION}>
-      <ListHead
-        title={t("fields.title")}
-        tip={t("fields.hint")}
-        action={
-          isOwner ? (
-            <button type="button" onClick={() => setAdding(true)} className={LIST_ADD}>
-              {t("fields.add")}
-            </button>
-          ) : undefined
-        }
-      />
-    <Card disabled={!isOwner}>
+    // UNTITLED since 2026-12-06 (Serdar): the tab already says Contact
+    // fields. Add field sits inside the card, top right, as Nudge's card
+    // header band does; adding opens a sheet. The card runs to the pane's foot.
+    <div className="fill-stack">
+    <Card
+      disabled={!isOwner}
+      fill
+      action={
+        isOwner ? (
+          <button type="button" onClick={() => setAdding(true)} className={LIST_ADD}>
+            {t("fields.add")}
+          </button>
+        ) : undefined
+      }
+    >
       {/* One sortable table, ported from Nudge's fields admin: system rows
           are pinned and undeletable, org rows drag to reorder, a List type
           expands into its options editor, and Filled by is the column that
@@ -2397,25 +2371,18 @@ function PeopleCard({ isOwner }: { isOwner: boolean }) {
   // the foot of the list forever: adding somebody is a twice-a-year job and
   // it should not charge rent on every visit. Gated on isOwner here rather
   // than by the fieldset, which it sits outside of.
-  const head = (
-    <ListHead
-      title={t("staff.title")}
-      tip={t("roster.hint")}
-      action={
-        isOwner ? (
-          <button type="button" onClick={() => setAdding(true)} className={LIST_ADD}>
-            {t("roster.add")}
-          </button>
-        ) : undefined
-      }
-    />
-  );
+  // Untitled (Serdar, 2026-12-06): the Team tab names it. Add member rides
+  // the card's own header, top right.
+  const head = isOwner ? (
+    <button type="button" onClick={() => setAdding(true)} className={LIST_ADD}>
+      {t("roster.add")}
+    </button>
+  ) : undefined;
 
   if (roster === undefined || team === undefined) {
     return (
-      <div className={LIST_SECTION}>
-        {head}
-        <Card>
+      <div className="fill-stack">
+        <Card fill action={head}>
           <p className="text-sm text-[var(--muted)]">{t("common.loading")}</p>
         </Card>
       </div>
@@ -2485,9 +2452,8 @@ function PeopleCard({ isOwner }: { isOwner: boolean }) {
         : t("roster.removeAccess");
 
   return (
-    <div className={LIST_SECTION}>
-    {head}
-    <Card disabled={!isOwner}>
+    <div className="fill-stack">
+    <Card disabled={!isOwner} fill action={head}>
       <div className="space-y-3">
         {/* No "what do you call these people?" input. It was the most
             prominent control in the card and it set ONE string — the field
@@ -2916,9 +2882,8 @@ function OtherBusinessesCard({
     // Titled above its card like the Team list over it, so the tab reads as
     // two sections with one grammar. It has nothing to add: access is given
     // per person inside.
-    <div ref={ref} className={LIST_SECTION}>
-    <ListHead title={t("share.title")} tip={t("share.hint")} />
-    <Card disabled={!isOwner}>
+    <div ref={ref} className="fill-stack">
+    <Card disabled={!isOwner} fill title={t("share.title")} tip={t("share.hint")}>
       <div className="space-y-1">
         {others.map((business) => {
           const roles = new Map(

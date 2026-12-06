@@ -863,21 +863,12 @@ Both agents find, move and cancel through
   (`loadTurnContext` with `simulate` reads as suggest, writes no row; cost
   counts like a shadow turn, not billed).
 
-## A list's add sits above its card (Serdar, 2026-10-21)
+## A list's add sits in its card's header (Serdar, 2026-12-06, after Nudge)
 
-Title, (i) and creating action sit in a row ABOVE the card; the card holds
-the list only (`ListHead` in BusinessView, same markup in `KnowledgeCard`).
-
-- **The row**: `min-h-8`, 8px over its card, lists 1rem apart. Page-level:
-  view controls left, add right. Titled: title and (i) left. One row at every
-  width; menus portal. A selection's verbs replace the whole row.
-- **It does not wait on the list**: drawn before rows arrive and when empty,
-  so Add shows in the EMPTY state. Exceptions: Products (appears once a
-  product exists), Automations (whole page waits on data).
-- **One loud thing per screen** (Serdar, 2026-08-25). Filled where the list
-  is the screen's point (Customers, Voice agents, Automations, Team, Contact
-  fields, Services on Knowledge); outlined (raised ring, no fill) for a
-  further list (Products, Knowledge under Services).
+`Card`'s `action`, top right inside the card; a card alone under a tab is
+untitled (the tab names it), several lists title each card. It draws before
+rows arrive, so Add shows when empty. **One loud thing per screen**: filled
+where the list is the screen's point, outlined for a further list.
 - **Adding opens a sheet**; no form unfolds in the card.
 - **A form card has no such row** (General, Hours). Team keeps "Team (i)".
 - **A SECTION's action inside a card stays inside**, outlined with its `+`
