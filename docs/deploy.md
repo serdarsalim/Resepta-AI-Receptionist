@@ -47,7 +47,7 @@ npx convex env set --prod WA_WEBHOOK_VERIFY_TOKEN <random retained value>
 npx convex env set --prod RESEND_API_KEY <Resend API key>
 npx convex env set --prod RESEND_INBOUND_DOMAIN <shared inbound email domain>
 npx convex env set --prod RESEND_WEBHOOK_SECRET <Resend whsec value>
-npx convex env set --prod SITE_URL https://app.resepta.xyz
+npx convex env set --prod SITE_URL https://get.autotakt.dev
 ```
 
 Optional:
@@ -60,25 +60,28 @@ Only set `DEMO_ORG_ID` after the target org has `demoMode` enabled and has no
 real messaging credentials. With it unset, anonymous demo sign-in is not
 registered and Google is the only auth provider.
 
-The production demo origin is `https://demo.resepta.xyz`. It serves `/demo` to
+The production demo origin is `https://try.autotakt.dev`. It serves `/demo` to
 signed-out visitors and the normal app root after anonymous sign-in. Point it
-at the same Vercel project as `app.resepta.xyz`; the data boundary is the
+at the same Vercel project as `get.autotakt.dev`; the data boundary is the
 isolated demo org, not a second frontend deployment.
 
-### Hostnames after the split (2026-08-24)
+### Hostnames
 
-This deployment answers on THREE hosts, and the apex is no longer one of them:
+This deployment answers on two hosts (why: docs/decisions/0001):
 
 | Host | Serves |
 |---|---|
-| `app.resepta.xyz` | the product — this repo, this Vercel project |
-| `demo.resepta.xyz` | `/demo`, rewritten in `src/proxy.ts`; same project |
-| `docs.resepta.xyz` | `/help`, same rewrite, same project |
-| `resepta.xyz` + `www` | the MARKETING SITE — a separate repo on a separate Vercel account |
+| `get.autotakt.dev` | the product, help center at `/help` — this repo, Vercel project `resepta` |
+| `try.autotakt.dev` | `/demo`, rewritten in `src/proxy.ts`; same project |
+| `autotakt.dev` | the company site, Oğuz's; its "Start now" links here, sign-out returns there |
+
+The old `*.resepta.xyz` hosts still point at the project until they are
+redirected or dropped. `app.`, `demo.`, `docs.` and `help.autotakt.dev` are
+Nudge's.
 
 Consequences, each of which has bitten once already:
 
-- `SITE_URL` on the Convex deployment must be `https://app.resepta.xyz`. It is
+- `SITE_URL` on the Convex deployment must be `https://get.autotakt.dev`. It is
   what Convex Auth redirects to after the Google callback, and what builds
   `/appt/<token>` and `/join?t=` links. Pointed at the apex, sign-in completed
   and then dropped people on the marketing site.
@@ -91,10 +94,8 @@ Consequences, each of which has bitten once already:
 - The Google authorized redirect URI does NOT change with any of this. It is
   `https://<deployment>.convex.site/api/auth/callback/google` and belongs to
   Convex, not to Vercel.
-- Links already sent to customers point at the apex. The marketing project
-  needs redirects for `/appt/:token`, `/book/:slug` and `/join` to
-  `app.resepta.xyz` — redirects, not rewrites: proxying this app through that
-  origin serves its `/_next/*` from the wrong build.
+- Never proxy this app through another origin: rewrites serve its
+  `/_next/*` from the wrong build. Redirect instead.
 - A domain moving between Vercel ACCOUNTS needs a `_vercel` TXT record per
   hostname (`vc-domain-verify=…`) to prove ownership. DNS is Porkbun.
 

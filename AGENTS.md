@@ -1,17 +1,16 @@
-# Resepta — working in this codebase
+# Autotakt (self-serve) — working in this codebase
 
-> **Brand and infrastructure (Serdar, 2026-08-05):** the public product is
-> **Resepta**, canonical frontend `https://resepta.xyz`. The repo, directory,
-> Vercel project and some internal identifiers keep the former `randevu`
-> name; do not rename infrastructure to match the brand.
+> **Brand:** users see **Autotakt** and its arches mark (`BrandMark`), app at
+> `https://get.autotakt.dev` (hosts in `src/lib/hosts.ts`). Repo, Vercel
+> project and internal identifiers (`randevu`, `resepta_*` Retell keys,
+> storage keys) keep old names; never show "Resepta" to a user (why:
+> docs/decisions/0001).
 
-> **Public help center:** `https://docs.resepta.xyz`, rewritten to `/help` in
-> `src/proxy.ts`, content in `src/components/HelpCenter.tsx`. `docs/` is
-> operator material, not a public site: translate its product facts into
-> customer steps; never expose provider names, credentials, internal IDs, or
-> platform-admin recovery.
+> **Help center:** `get.autotakt.dev/help` (`src/components/HelpCenter.tsx`).
+> `docs/` is operator material: translate its facts into customer steps; never
+> expose provider names, credentials, internal IDs or admin recovery.
 
-> **Public demo:** `https://demo.resepta.xyz` rewrites signed-out root
+> **Public demo:** `https://try.autotakt.dev` rewrites signed-out root
 > requests to `/demo`, then signs visitors anonymously into the isolated
 > showroom org, on the production deployment by design. Preserve all three
 > safety boundaries under "The demo org" and never add credentials to it.
