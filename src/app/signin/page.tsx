@@ -8,6 +8,7 @@ import { useConvexAuth, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { useLanguage } from "@/lib/LanguageProvider";
 import { LANGUAGES, isLanguage, type Language, type TranslationKey } from "@/lib/i18n";
+import { SearchableSelect } from "@/components/SearchableSelect";
 import { LEGAL_UI } from "@/lib/legal";
 import { MARKETING_ORIGIN } from "@/lib/hosts";
 import { BrandMark } from "@/components/BrandMark";
@@ -26,6 +27,13 @@ const STEPS = [
   { key: "booked", column: "100%" },
   { key: "remind", column: "33.333%" },
 ] as const;
+
+// English first, German, then Turkish: the order of autotakt.dev's own
+// visitors. Each name in its own language.
+const FOOTER_LANGUAGES = (["en", "de", "tr"] as const).map((code) => ({
+  value: code,
+  label: LANGUAGES.find((l) => l.code === code)!.label,
+}));
 
 const PILL =
   "inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-base font-semibold transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2";
@@ -169,24 +177,15 @@ export default function SignInPage() {
       </main>
 
       <footer className="mx-auto flex w-full max-w-[1080px] shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-5 text-sm sm:px-8">
-        <nav aria-label={t("signin.language")} className="flex gap-4">
-          {LANGUAGES.map(({ code, label }) => (
-            <button
-              key={code}
-              type="button"
-              lang={code}
-              aria-pressed={language === code}
-              onClick={() => setLanguage(code)}
-              className={
-                language === code
-                  ? "font-semibold text-[var(--foreground)]"
-                  : "text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-              }
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
+        <SearchableSelect
+          plain
+          searchable={false}
+          value={language}
+          options={FOOTER_LANGUAGES}
+          onChange={(next) => isLanguage(next) && setLanguage(next)}
+          placeholder={t("signin.language")}
+          menuWidth={160}
+        />
         <nav className="flex gap-5 text-[var(--muted)]">
           <FooterLink href="/privacy">{LEGAL_UI[language].privacy}</FooterLink>
           <FooterLink href="/terms">{LEGAL_UI[language].terms}</FooterLink>
