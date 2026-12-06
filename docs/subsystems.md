@@ -1736,9 +1736,13 @@ Meetings tab, measured it against Google side by side, and P5 of the port
   list (then anyone deactivated a booking in range names, then Unassigned).
   The list filters every view, the year's dots on the server
   (`appointments.startsInRange` takes `staffIds`; its `serviceIds` is no
-  longer sent). Empty means all; the last ticked row cannot be unticked. ☰
-  folds the panel away; while it is closed, and on a phone, a toolbar picker
-  (`FilterPicker`, a pill) stands in, so a filter is never out of sight.
+  longer sent). Empty means all; every row can be unticked, the last one
+  too (stored as `none`, showing nobody), and a box before a search line
+  ticks everyone or no one. The Team heading folds the list (per browser).
+  ☰ folds the panel away; while it is closed a toolbar picker
+  (`FilterPicker`, a pill) stands in, so a filter is never out of sight. On
+  a phone a panel button swaps the grid for the panel; Today and the view
+  menu sit under the grid.
   **Team only since 2026-10-21** (Serdar: who is booked is the question a
   calendar answers): the services list and its picker are gone, and a
   services filter an earlier build stored is ignored on read, so it cannot
