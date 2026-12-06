@@ -573,7 +573,7 @@ export function AppointmentsView({
 
           "Edit hours" used to sit here too; it read as misfiled next to the
           controls that act on this view. Hours live in Business → Hours. */}
-      <div className="flex shrink-0 flex-wrap items-center gap-1 md:gap-2">
+      <div className="flex shrink-0 items-center gap-1 max-md:pr-1 md:flex-wrap md:gap-2">
         {/* Google's menu button: shows and hides the side panel, remembered
             per viewer. While the panel is open the button sits over it, as
             wide as it is, so Today and the period start where the grid does
@@ -635,14 +635,14 @@ export function AppointmentsView({
             </button>
             <button
               aria-label={t("appointments.previous")}
-              className="rounded-md px-1.5 py-1 text-[var(--muted)] transition-colors hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)]"
+              className="rounded-md px-1.5 py-1 text-[var(--muted)] transition-colors hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)] max-md:order-last"
               onClick={() => stepPeriod(-1)}
             >
               <ChevronLeft />
             </button>
             <button
               aria-label={t("appointments.next")}
-              className="rounded-md px-1.5 py-1 text-[var(--muted)] transition-colors hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)]"
+              className="rounded-md px-1.5 py-1 text-[var(--muted)] transition-colors hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)] max-md:order-last"
               onClick={() => stepPeriod(1)}
             >
               <ChevronRight />
@@ -651,7 +651,7 @@ export function AppointmentsView({
                 one line on the page that says WHEN you are looking at
                 (Nudge 80837ddd, Serdar 2026-10-12). It was 14px medium, the
                 same voice as a button label beside it. */}
-            <h3 className="ml-1 min-w-0 text-base font-medium leading-6 max-md:order-first max-md:mr-auto max-md:truncate md:text-[22px] md:font-normal md:leading-7">
+            <h3 className="ml-1 min-w-0 text-base font-medium leading-6 max-md:mr-auto max-md:truncate md:text-[22px] md:font-normal md:leading-7">
               {heading}
             </h3>
           </>
