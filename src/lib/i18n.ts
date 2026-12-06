@@ -253,9 +253,9 @@ const dictionary = {
     de: "Ihr KI-Assistent",
   },
   "signin.subtitle": {
-    tr: "Autotakt aramaları ve WhatsApp mesajlarını yanıtlar, randevu alır, ürünlerinizi satar ve soruları cevaplar, gece gündüz. Google ile kaydolun, kendiniz kurun.",
-    en: "Autotakt answers calls and WhatsApp, books appointments, sells your products and answers questions, day and night. Sign up with Google and set it up yourself.",
-    de: "Autotakt beantwortet Anrufe und WhatsApp-Nachrichten, bucht Termine, verkauft Ihre Produkte und beantwortet Fragen, rund um die Uhr. Registrieren Sie sich mit Google und richten Sie alles selbst ein.",
+    tr: "Autotakt aramaları ve WhatsApp mesajlarını yanıtlar, randevu alır, ürünlerinizi satar ve soruları cevaplar.",
+    en: "Autotakt answers calls and WhatsApp, books appointments, sells your products and answers questions.",
+    de: "Autotakt beantwortet Anrufe und WhatsApp-Nachrichten, bucht Termine, verkauft Ihre Produkte und beantwortet Fragen.",
   },
   "signin.callTitle": {
     tr: "Müşteri arar",
