@@ -171,7 +171,7 @@ export function TokenTextField({
     if (!menu) return;
     const el = fieldRef.current;
     const caret = el?.selectionStart ?? menu.start + menu.fragment.length + 1;
-    const text = wrapToken(map.display.get(v.key) ?? v.key);
+    const text = wrapToken((map.display.get(v.key) ?? v.key).replace(/ /g, "\u00a0"));
     push(`${shown.slice(0, menu.start)}${text}${shown.slice(caret)}`);
     setMenu(null);
     placeCaret(menu.start + text.length);

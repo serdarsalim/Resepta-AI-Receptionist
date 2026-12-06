@@ -106,7 +106,12 @@ export function storedToDisplay(stored: string, map: TokenLabelMap): string {
   return stored.replace(STORED, (whole, inner: string) => {
     const key = map.resolve(inner);
     const label = key ? map.display.get(key) : undefined;
-    return label ? wrapToken(label) : whole;
+    // Non-breaking spaces inside the label (Nudge 3642eb7f): a chip is painted
+    // over the token in one absolutely positioned layer, which only works
+    // while the token sits on ONE line. "[Owner first name]" broke at a line
+    // end and showed as an empty box. `norm` folds \s, so the trip back to
+    // the stored key is unaffected.
+    return label ? wrapToken(label.replace(/ /g, "\u00a0")) : whole;
   });
 }
 

@@ -36,7 +36,7 @@ export const TOOLTIP_CHIP =
   "rounded-md bg-[var(--foreground)] px-2 py-1 text-xs font-medium text-[var(--background)] shadow-lg";
 export const TOOLTIP_LOOK = `whitespace-nowrap ${TOOLTIP_CHIP}`;
 
-type Pos = { top: number; left: number; centred?: boolean };
+type Pos = { top: number; left: number; centred?: boolean; anchorTop?: number };
 
 export function HoverTip({
   text,
@@ -79,6 +79,7 @@ export function HoverTip({
       top: side === "top" ? r.top - 6 : r.bottom + 6,
       left: r.left + r.width / 2,
       centred: true,
+      anchorTop: r.top - 6,
     });
   };
   const show = () => {
@@ -100,10 +101,14 @@ export function HoverTip({
   // the browser paints, so the measuring pass is never seen.
   useLayoutEffect(() => {
     if (!pos?.centred || !tipRef.current) return;
-    const w = tipRef.current.getBoundingClientRect().width;
+    const { width: w, height: h } = tipRef.current.getBoundingClientRect();
     const left = Math.max(8, Math.min(pos.left - w / 2, window.innerWidth - w - 8));
-    setPos({ top: pos.top, left });
-  }, [pos]);
+    // A tip under a control near the window's bottom edge flips above it
+    // (Nudge 4e20248e): under it, the label was cut in half.
+    const flip =
+      side !== "top" && pos.anchorTop !== undefined && pos.top + h > window.innerHeight - 8 && pos.anchorTop - h >= 8;
+    setPos({ top: flip ? pos.anchorTop! - h : pos.top, left });
+  }, [pos, side]);
 
   // A pending timer must not fire into an unmounted component.
   useEffect(
