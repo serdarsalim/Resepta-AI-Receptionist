@@ -32,7 +32,7 @@ export type VoiceModelChoice = {
   id: string;
   label: string;
   usdPerMinute: number;
-  // Speech-to-speech: the id goes in the provider's s2s_model field and
+  // Speech-to-speech: the id goes in model_config as type "s2s" and
   // REPLACES the STT→LLM→TTS pipeline — the model listens and speaks itself.
   // The voice engine fee still applies (billed as "Voice Infra"), and the
   // model speaks with its own voices, so a realtime pick changes how the
@@ -226,47 +226,44 @@ export function resolvePlatformVoiceModel(raw: string | null | undefined): strin
   return raw && isVoiceModel(raw) ? raw : null;
 }
 
-// Which provider field a model id belongs in. `model` and `s2s_model` are
-// mutually exclusive on the engine, and BOTH must be sent on every switch:
-// the API clears a field only when it is explicitly nulled (verified live,
-// 2026-08-20 — an omitted field survives the PATCH), so sending just the new
-// one would leave an agent with both engines configured.
-function engineFieldsFor(id: string): {
-  model: string | null;
-  s2s_model: string | null;
-} {
-  const realtime = VOICE_MODEL_CHOICES.find((choice) => choice.id === id)?.realtime === true;
-  return realtime ? { model: null, s2s_model: id } : { model: id, s2s_model: null };
-}
+// Retell's engine settings: one model_config object holding the model, its
+// speed tier and the temperature (Nudge 58203816, 2026-12-02). It replaced the
+// separate model / s2s_model / model_high_priority / model_temperature
+// fields, which Retell stops supporting after 2027-01-31.
+//
+// `type` says which pipeline the id belongs to: "cascading" is STT→LLM→TTS,
+// "s2s" is speech-to-speech. Changing type clears the old engine on Retell's
+// side, so unlike the legacy fields there is no second field to null by hand.
+// Inside model_config every top-level key replaces the current one and an
+// omitted key is kept, so `primary` is always sent whole, tier included: a
+// model switch can never inherit a stale tier.
+export type ModelConfigPatch = {
+  type?: "cascading" | "s2s";
+  primary?: { model: string; tier?: "standard" | "fast" };
+  temperature?: number;
+};
 
-// The complete engine half of a publish: which field the id goes in, plus the
-// two text-pipeline knobs that ride with it.
+// The complete engine half of a publish.
 //
 // One function because the three publish paths — birth, syncTemplate and the
 // model publish — each used to assemble this by hand, and the model publish
-// forgot the knobs. That omission was invisible rather than loud: an omitted
-// field SURVIVES the PATCH, so changing an agent's model silently kept
-// whatever tier the engine already had. Every path calls this now, so a knob
-// added here reaches all three or none.
+// forgot the knobs. Every path calls this now, so a knob added here reaches
+// all three or none.
 //
-// The knobs come back undefined for a realtime id on purpose. They belong to
-// the STT→LLM→TTS pipeline that a speech-to-speech agent replaces, and
-// undefined is what JSON.stringify drops — so a realtime publish carries no
-// text-pipeline settings rather than carrying meaningless ones.
+// The knobs are left out for a realtime id on purpose. The tier and the
+// temperature belong to the STT→LLM→TTS pipeline that a speech-to-speech
+// agent replaces, so a realtime publish carries no text-pipeline settings.
 export function enginePatchFor(
   id: string,
   knobs: { temperature: number; highPriority: boolean },
-): {
-  model: string | null;
-  s2s_model: string | null;
-  model_temperature: number | undefined;
-  model_high_priority: boolean | undefined;
-} {
-  const fields = engineFieldsFor(id);
-  const text = fields.model !== null;
+): { model_config: ModelConfigPatch } {
+  const realtime = VOICE_MODEL_CHOICES.find((choice) => choice.id === id)?.realtime === true;
+  if (realtime) return { model_config: { type: "s2s", primary: { model: id } } };
   return {
-    ...fields,
-    model_temperature: text ? knobs.temperature : undefined,
-    model_high_priority: text ? knobs.highPriority : undefined,
+    model_config: {
+      type: "cascading",
+      primary: { model: id, tier: knobs.highPriority ? "fast" : "standard" },
+      temperature: knobs.temperature,
+    },
   };
 }

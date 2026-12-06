@@ -1957,9 +1957,18 @@ async function provisionAgent(
           highPriority: started.platformHighPriority ?? template.llm.model_high_priority,
         },
       );
+      // The template's legacy engine fields stay out of the request: they
+      // are only the source of the defaults above, and Retell stops taking
+      // them after 2027-01-31 (model_config carries the engine now).
+      const {
+        model: _legacyModel,
+        model_temperature: _legacyTemperature,
+        model_high_priority: _legacyPriority,
+        ...templateLlm
+      } = template.llm;
       const createdLlm = (await (
         await call(key, "POST", "create-retell-llm", {
-          ...template.llm,
+          ...templateLlm,
           ...birthEngine,
         })
       ).json()) as { llm_id?: string };
@@ -2387,10 +2396,9 @@ export const syncTemplate = action({
       // this, clicking the update banner silently put every agent back on
       // the platform default — which is exactly how "I set it in Retell and
       // it keeps becoming Haiku" happened before the override existed. Both
-      // engine fields ride every PATCH (enginePatchFor), so a realtime
-      // override survives a sync and a standard agent never keeps a stale
-      // s2s_model, and the text-pipeline knobs ride only when the target IS
-      // the text pipeline.
+      // engine rides every PATCH as model_config (enginePatchFor), so a
+      // realtime override survives a sync, and the text-pipeline knobs ride
+      // only when the target IS the text pipeline.
       const syncEngine = enginePatchFor(
         context.llmModel ?? context.platformVoiceModel ?? template.llm.model,
         {
@@ -2600,9 +2608,8 @@ async function applyEngineChange(
     change.field === "highPriority" ? context.llmModel : change.model;
   const priorityOverride =
     change.field === "model" ? context.llmHighPriority : change.highPriority;
-  // Both fields, always — enginePatchFor nulls whichever side the target
-  // does not use, because an omitted field survives the PATCH and would
-  // leave both engines configured after a standard↔realtime switch.
+  // The whole engine, always: model_config's type switches the pipeline and
+  // its primary carries the model with its tier.
   // Clearing an override lands on the FLEET default, not the constant:
   // "platform default" in the picker means whatever /admin currently says.
   //
