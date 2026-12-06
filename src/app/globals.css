@@ -999,7 +999,17 @@ thead {
   max-width: 100%;
   height: auto;
 }
-.email-paper /* A flat list's hairline between rows (Nudge's divide-rule, 2026-12-04, the
+.email-paper /* While composing on a phone, the shell follows the visible viewport above
+   the keyboard (Nudge 3237ef60, lib/useChatKeyboardViewport). The
+   conversation shrinks and scrolls inside the same workspace. */
+.workspace-shell[data-chat-keyboard-open] {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--chat-keyboard-top);
+  height: var(--chat-keyboard-height);
+}
+
+/* A flat list's hairline between rows (Nudge's divide-rule, 2026-12-04, the
    calendar's List view): `divide-rule` on the container instead of
    `divide-y`. A row's own border would bend round its rounded hover corners,
    so the line is the list's, stopping --list-rule-inset from each edge. */

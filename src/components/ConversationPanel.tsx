@@ -1,5 +1,6 @@
 "use client";
 
+import { focusChatComposer } from "@/lib/useChatKeyboardViewport";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -2067,6 +2068,8 @@ export function ConversationPanel({
             />
             <textarea
               ref={composerRef}
+              data-chat-composer
+              onMouseDown={focusChatComposer}
               value={draft}
               onChange={(event) => {
                 setDraft(event.target.value);

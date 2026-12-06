@@ -4,6 +4,7 @@ import { useAuthActions } from "@convex-dev/auth/react";
 import { useMutation, useQuery } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useChatKeyboardViewport } from "@/lib/useChatKeyboardViewport";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { OnboardingWizard } from "./OnboardingWizard";
@@ -1454,6 +1455,9 @@ export function AppShell({
   overrideContactId?: Id<"customers">;
   children: React.ReactNode;
 }) {
+  // The phone keyboard keeps the WhatsApp thread and its box in view.
+  const [shellEl, setShellEl] = useState<HTMLDivElement | null>(null);
+  useChatKeyboardViewport(shellEl);
   const { t, language, setLanguage } = useLanguage();
   // The record open inside the current tab, reported by its view through
   // useHeaderTrail (src/lib/headerTrail.tsx) and drawn as the title bar's
@@ -1631,7 +1635,7 @@ export function AppShell({
           document's reserved scrollbar track back (globals.css): this root
           never scrolls the document, and the track was a 15px strip of page
           white between the content and the window's right edge. */}
-      <div data-app-shell className="flex h-[100dvh] overflow-hidden bg-[var(--pane)]">
+      <div ref={setShellEl} data-app-shell className="workspace-shell flex h-[100dvh] overflow-hidden bg-[var(--pane)]">
         {/* Fixed overlay, so it costs the layout nothing and renders on every
           screen rather than only the one the operator arrived on. The
           acting-as chip (OperatorBanner) used to float here too; it lives in
