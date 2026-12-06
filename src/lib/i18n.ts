@@ -410,6 +410,16 @@ const dictionary = {
     en: "We use this to prepare your services, customer fields and phone agent for you.",
     de: "Damit bereiten wir Ihre Leistungen, Kundenfelder und Ihren Telefonassistenten für Sie vor.",
   },
+  "onboarding.nameMissing": {
+    tr: "İşletmenizin adını yazın.",
+    en: "Enter your business name.",
+    de: "Geben Sie den Namen Ihres Betriebs ein.",
+  },
+  "onboarding.industryMissing": {
+    tr: "Sektörünüzü seçin.",
+    en: "Choose your industry.",
+    de: "Wählen Sie Ihre Branche.",
+  },
   "onboarding.industryPick": {
     tr: "Sektörünüzü seçin",
     en: "Choose your industry",

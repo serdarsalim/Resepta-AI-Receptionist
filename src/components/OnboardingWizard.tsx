@@ -138,6 +138,8 @@ export function OnboardingWizard() {
   const [step, setStep] = useState<Step>("name");
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
+  const [industryMissing, setIndustryMissing] = useState(false);
+  const nameInput = useRef<HTMLInputElement>(null);
   // A plain string, not IndustryKey: the catalogue is served by a query now
   // (convex/industryPresets), and an operator can coin a vertical the code
   // module has never heard of. The server validates the key on apply.
@@ -233,7 +235,13 @@ export function OnboardingWizard() {
   const next = async () => {
     if (step === "name") {
       const trimmed = name.trim();
-      if (!trimmed) return;
+      // Continue stays pressable and SAYS what is missing (Serdar,
+      // 2026-12-06): a greyed-out button left people unsure why it was dead.
+      if (!trimmed) {
+        setNameError(t("onboarding.nameMissing"));
+        nameInput.current?.focus();
+        return;
+      }
       setNameError(null);
       const free = await convex.query(api.onboarding.nameAvailable, {
         name: trimmed,
@@ -243,6 +251,10 @@ export function OnboardingWizard() {
         return;
       }
     }
+    if (step === "industry" && industry === null) {
+      setIndustryMissing(true);
+      return;
+    }
     if (step === "number") {
       await finish();
       return;
@@ -250,14 +262,7 @@ export function OnboardingWizard() {
     setStep(steps[stepIndex + 1]);
   };
 
-  const canContinue =
-    !busy &&
-    !uploading &&
-    (step === "name"
-      ? name.trim().length > 0
-      : step === "industry"
-        ? industry !== null
-        : true);
+  const canContinue = !busy && !uploading;
 
   return (
     // The card holds ONLY the step (Serdar, 2026-08-21: "welcome, three
@@ -323,9 +328,11 @@ export function OnboardingWizard() {
                   setName(e.target.value);
                   setNameError(null);
                 }}
+                ref={nameInput}
                 aria-label={t("onboarding.businessName")}
+                aria-invalid={nameError ? true : undefined}
+                style={nameError ? { outlineColor: "rgb(220 38 38)", borderColor: "rgb(220 38 38)" } : undefined}
                 placeholder={t("onboarding.namePlaceholder")}
-                required
                 autoFocus
                 className="w-full"
               />
@@ -385,26 +392,37 @@ export function OnboardingWizard() {
             <div className="space-y-2">
               {/* A searchable pick list, not a wall of tiles: typing
                   "den" finds Dental faster than reading sixteen buttons. */}
+              <div
+                className={`rounded-lg ${industryMissing ? "ring-2 ring-red-600 dark:ring-red-400" : ""}`}
+              >
               <SearchableSelect
-                value={industry ?? ""}
-                options={(catalogue ?? []).map((preset) => ({
-                  value: preset.key,
-                  label: preset.name[presetLang],
-                }))}
-                onChange={(next) => setIndustry(next)}
-                placeholder={
-                  catalogue === undefined
-                    ? t("common.loading")
-                    : t("onboarding.industryPick")
-                }
-                disabled={catalogue === undefined}
-                size="md"
-                menuWidth="trigger"
-                className="w-full"
-              />
+                  value={industry ?? ""}
+                  options={(catalogue ?? []).map((preset) => ({
+                    value: preset.key,
+                    label: preset.name[presetLang],
+                  }))}
+                  onChange={(next) => {
+                    setIndustry(next);
+                    setIndustryMissing(false);
+                  }}
+                  placeholder={
+                    catalogue === undefined
+                      ? t("common.loading")
+                      : t("onboarding.industryPick")
+                  }
+                  disabled={catalogue === undefined}
+                  size="md"
+                  menuWidth="trigger"
+                  className="w-full"
+                />
+              </div>
+              {/* Reserved line, so the error never moves the options below. */}
+              <p className="min-h-5 text-sm text-red-600 dark:text-red-400">
+                {industryMissing && t("onboarding.industryMissing")}
+              </p>
               {/* Always rendered so picking an industry does not grow the
                   card; moot for "other", which seeds nothing either way. */}
-              <div className="space-y-2 pt-3">
+              <div className="space-y-2 pt-1">
                 <OptionRow
                   selected={prefill}
                   title={t("onboarding.prefillYes")}
