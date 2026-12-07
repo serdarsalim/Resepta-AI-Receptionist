@@ -292,6 +292,66 @@ const dictionary = {
     en: "You set everything up here. When you're ready to go live, we connect your phone number and WhatsApp.",
     de: "Sie richten alles hier selbst ein. Sobald Sie live gehen m\u00f6chten, verbinden wir Ihre Telefonnummer und WhatsApp.",
   },
+  "signin.featuresTitle": {
+    tr: "Autotakt ne yapar",
+    en: "What Autotakt does",
+    de: "Was Autotakt macht",
+  },
+  "signin.feature1Title": {
+    tr: "Takvim ve müşteri kayıtları",
+    en: "Calendar and customer records",
+    de: "Kalender und Kundendaten",
+  },
+  "signin.feature1Body": {
+    tr: "Her randevu, müşteri ve konuşma tek yerde, ekibinizle ortak.",
+    en: "Every booking, customer and conversation in one place, shared with your team.",
+    de: "Jeder Termin, jeder Kunde und jedes Gespräch an einem Ort, für Ihr ganzes Team.",
+  },
+  "signin.feature2Title": {
+    tr: "Online randevu sayfası",
+    en: "Online booking page",
+    de: "Online-Buchungsseite",
+  },
+  "signin.feature2Body": {
+    tr: "Müşteriler hizmeti ve boş saati kendi bağlantınızdan kendileri seçer.",
+    en: "Customers pick a service and a free time themselves, on your own link.",
+    de: "Kunden wählen Leistung und freie Zeit selbst, über Ihren eigenen Link.",
+  },
+  "signin.feature3Title": {
+    tr: "Onay ve hatırlatmalar",
+    en: "Confirmations and reminders",
+    de: "Bestätigungen und Erinnerungen",
+  },
+  "signin.feature3Body": {
+    tr: "WhatsApp ve e-postayla gider, randevusunu kaçıran azalır.",
+    en: "Sent by WhatsApp and email, so fewer people miss their appointment.",
+    de: "Per WhatsApp und E-Mail, damit weniger Kunden ihren Termin verpassen.",
+  },
+  "signin.feature4Title": {
+    tr: "Telefon ve WhatsApp asistanları",
+    en: "AI phone and WhatsApp assistants",
+    de: "KI-Assistenten für Telefon und WhatsApp",
+  },
+  "signin.feature4Body": {
+    tr: "Siz meşgulken yanıtlar, randevu alır, taşır veya iptal eder; gerisini size bırakır.",
+    en: "They answer when you can't, book, move or cancel appointments, and hand the rest to you.",
+    de: "Sie antworten, wenn Sie keine Zeit haben, buchen, verschieben oder stornieren Termine und geben den Rest an Sie weiter.",
+  },
+  "signin.googleTitle": {
+    tr: "Autotakt Google hesabınızı nasıl kullanır",
+    en: "How Autotakt uses your Google account",
+    de: "Wie Autotakt Ihr Google-Konto nutzt",
+  },
+  "signin.googleBody": {
+    tr: "Google ile giriş yaparsınız. Autotakt yalnızca adınızı, e-posta adresinizi ve profil fotoğrafınızı alır ve bunları hesabınızı yürütmek için kullanır. Gmail'inizi, takviminizi veya Drive'ınızı okumaz, verilerinizi satmaz ve insan görseli üretmez.",
+    en: "You sign in with Google. Autotakt receives only your name, email address and profile picture, and uses them to run your account. It never reads your Gmail, Calendar or Drive, never sells your data, and never creates images of people.",
+    de: "Sie melden sich mit Google an. Autotakt erhält nur Ihren Namen, Ihre E-Mail-Adresse und Ihr Profilbild und nutzt sie für Ihr Konto. Gmail, Kalender und Drive liest Autotakt nie, Ihre Daten verkauft es nicht, und Bilder von Menschen erzeugt es nicht.",
+  },
+  "signin.googleLink": {
+    tr: "Gizlilik politikasını okuyun",
+    en: "Read the privacy policy",
+    de: "Datenschutzerklärung lesen",
+  },
   "signin.language": { tr: "Dil", en: "Language", de: "Sprache" },
   "signin.signUp": {
     tr: "Google ile kaydolun",

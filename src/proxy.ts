@@ -121,6 +121,15 @@ export const proxy = convexAuthNextjsMiddleware(async (request, { convexAuth }) 
     return nextjsMiddlewareRedirect(request, "/");
   }
   if (!isSignInPage(request) && !isAuthed) {
+    // The front door is served, not redirected: get.autotakt.dev/ shows the
+    // sign-in page's explanation of Autotakt at its own address, because
+    // Google's OAuth review rejects a home page that is a redirect to a
+    // login (2026-12-07). `?lang=` survives in the URL as it is.
+    if (request.nextUrl.pathname === "/") {
+      const front = request.nextUrl.clone();
+      front.pathname = "/signin";
+      return NextResponse.rewrite(front);
+    }
     // Keep `?lang=` so autotakt.dev's Start now link opens the sign-in
     // page in the visitor's language (src/app/signin/page.tsx).
     const lang = request.nextUrl.searchParams.get("lang");

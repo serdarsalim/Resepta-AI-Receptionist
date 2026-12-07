@@ -30,6 +30,8 @@ const STEPS = [
 
 // English first, German, then Turkish: the order of autotakt.dev's own
 // visitors. Each name in its own language.
+const FEATURES = [1, 2, 3, 4] as const;
+
 const FOOTER_LANGUAGES = (["en", "de", "tr"] as const).map((code) => ({
   value: code,
   label: LANGUAGES.find((l) => l.code === code)!.label,
@@ -186,6 +188,33 @@ export default function SignInPage() {
             {t("signin.contact")}
           </a>
         </p>
+
+        {/* What the product is and what Google sign-in hands us, readable
+            before anyone signs in: this page is get.autotakt.dev's front
+            door, and Google's OAuth review rejects a home page that is only
+            a login (2026-12-07). */}
+        <section className="mx-auto mt-14 w-full max-w-[880px]">
+          <h2 className="text-center text-2xl font-semibold tracking-tight">{t("signin.featuresTitle")}</h2>
+          <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {FEATURES.map((n) => (
+              <li key={n}>
+                <h3 className="text-base font-semibold">{t(`signin.feature${n}Title` as TranslationKey)}</h3>
+                <p className="mt-1 text-pretty text-[15px] leading-relaxed text-[var(--muted-strong)]">
+                  {t(`signin.feature${n}Body` as TranslationKey)}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 rounded-2xl bg-[var(--muted-bg)] p-5">
+            <h2 className="text-base font-semibold">{t("signin.googleTitle")}</h2>
+            <p className="mt-1 text-pretty text-[15px] leading-relaxed text-[var(--muted-strong)]">
+              {t("signin.googleBody")}{" "}
+              <Link href="/privacy" className="font-semibold text-[var(--foreground)] underline-offset-4 hover:underline">
+                {t("signin.googleLink")}
+              </Link>
+            </p>
+          </div>
+        </section>
       </main>
 
       <footer className="mx-auto flex w-full max-w-[1080px] shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-5 text-sm sm:px-8">
