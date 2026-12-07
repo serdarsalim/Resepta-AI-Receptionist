@@ -78,7 +78,7 @@ export const LEGAL_UI: Record<
 // with what the page itself says or the claim is worthless. Six `updated`
 // strings below (three languages, two documents) and this constant move
 // together or not at all.
-export const LEGAL_UPDATED_ISO = "2026-10-21";
+export const LEGAL_UPDATED_ISO = "2026-12-07";
 
 // Every fact below was checked against the code on 2026-10-13, not carried
 // over from the previous text, and the messages section again on 2026-10-21.
@@ -102,7 +102,7 @@ export const LEGAL_UPDATED_ISO = "2026-10-21";
 export const PRIVACY: Record<Language, LegalDoc> = {
   tr: {
     title: "Gizlilik politikası",
-    updated: "21 Ekim 2026",
+    updated: "7 Aralık 2026",
     intro: [
       "Autotakt, randevuyla çalışan işletmeler için bir yazılımdır. İşletmenin takvimini ve müşteri kayıtlarını tutar, ona bir randevu sayfası verir, müşterilerine WhatsApp ve e-postayla onay ve hatırlatma gönderir, aramaları ve WhatsApp mesajlarını yapay zekâ asistanlarıyla yanıtlar. Bu sayfa hangi verileri tuttuğumuzu, neden tuttuğumuzu ve başka kimlerin işlediğini anlatır.",
       "Burada iki ayrı rol var ve aradaki fark önemli. Autotakt'ı kullanan kişilerin hesap bilgileri için veri sorumlusu biziz. Bir işletmenin müşteri kayıtları için veri sorumlusu işletmenin kendisidir; biz yalnızca onun talimatıyla veri işleyen tarafız.",
@@ -115,6 +115,17 @@ export const PRIVACY: Record<Language, LegalDoc> = {
           "Hangi işletmelere bağlı olduğunuzu ve her birindeki rolünüzü, dil ve görünüm tercihlerinizi ve hangi bildirim e-postalarını almak istediğinizi de tutarız. Bir işletme sahibi sizi davet ettiğinde e-posta adresinizi davetle birlikte saklar ve size bununla ilgili bir e-posta göndeririz.",
           "Bir işletme için adını, logosunu, telefon numarasını ve çalışma saatlerini, hizmetlerini ve fiyatlarını, ekip üyelerinin adlarını, asistanlarına kendisi hakkında verdiği bilgileri, bakiye yüklemelerini ve kullanımını, telefon numarası başvurusu için yüklediği belgeleri tutarız.",
           "Bu verileri hesabı yürütmek, sizi işletmenizle eşleştirmek, kullanımı ücretlendirmek ve size hizmetle ilgili bildirim göndermek için kullanırız.",
+        ],
+      },
+      {
+        heading: "Google hesabı verileri",
+        body: [
+          "Autotakt, Google'ı yalnızca giriş için kullanır. Google ile giriş yaptığınızda Google'dan temel profil bilgilerinizi isteriz: adınız, e-posta adresiniz ve profil fotoğrafınız. Gmail'inize, takviminize, Drive'ınıza, kişilerinize veya başka bir Google verinize erişim istemeyiz ve erişemeyiz.",
+          "Bu üç bilgiyi hesabınızı oluşturmak ve sizi her girişte tanımak, adınızı ve fotoğrafınızı uygulamada size ve ekibinize göstermek ve size hizmetle ilgili e-postalar (örneğin açtığınız yeni randevu bildirimi) göndermek için kullanırız.",
+          "Bu bilgileri veritabanımızdaki (Convex) hesap kaydınızda saklarız. Satmayız, reklam için kullanmayız, hizmeti bizim için çalıştıran şirketler dışında kimseyle paylaşmayız. Yapay zekâ modeli eğitmek için kullanmayız. Autotakt Google verilerinden insan görseli üretmez; yapay zekâyla da başka yolla da.",
+          "Autotakt'ın erişimini istediğiniz zaman Google hesabınızdan kaldırabilirsiniz: Güvenlik, Üçüncü taraf uygulamalar (myaccount.google.com/permissions).",
+          "Elimizdeki bilgilerin silinmesini isterseniz {contact} adresine yazın.",
+          "Autotakt'ın Google API'lerinden aldığı bilgileri kullanması ve başka uygulamalara aktarması, Sınırlı Kullanım (Limited Use) şartları dahil Google API Services User Data Policy'ye uyar.",
         ],
       },
       {
@@ -200,7 +211,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "21 October 2026",
+    updated: "7 December 2026",
     intro: [
       "Autotakt is software for businesses that work by appointment. It keeps a business's calendar and customer records, gives it a booking page, sends its customers confirmations and reminders by WhatsApp and email, and answers calls and WhatsApp messages with AI assistants. This page explains what we store, why, and who else handles it.",
       "There are two roles here, and the difference matters. For the account details of the people who use Autotakt, we are the data controller. For a business's customer records, the business is the controller and we are a processor acting on its instructions.",
@@ -213,6 +224,17 @@ export const PRIVACY: Record<Language, LegalDoc> = {
           "We also keep which businesses you belong to and your role in each, your language and display settings, and which notification emails you want. When an owner invites you, we keep your email address with the invitation and email you about it.",
           "For a business we keep its name, logo, phone number and opening hours, its services and prices, the names of its team members, what it tells its assistants about itself, its balance top-ups and usage, and any document it uploads to apply for a phone number.",
           "We use this to run the account, connect you to your business, charge for use and send you notices about the service.",
+        ],
+      },
+      {
+        heading: "Google account data",
+        body: [
+          "Autotakt uses Google only to sign you in. When you choose Sign in with Google, we ask Google for your basic profile: your name, your email address and your profile picture. We do not ask for, and cannot reach, your Gmail, Calendar, Drive, contacts or any other Google data.",
+          "We use these three things to create your account and recognise you each time you sign in, to show your name and picture to you and your team inside the app, and to email you about the service, such as a new-booking notice you switched on.",
+          "We store them in your account record in our database (Convex). We do not sell them, use them for advertising, or share them with anyone other than the companies that run the service for us. We do not use them to train AI models. Autotakt does not create images of people from Google data, with AI or any other way.",
+          "You can remove Autotakt's access at any time in your Google account under Security, Third-party apps (myaccount.google.com/permissions).",
+          "To have the details we already hold deleted, write to us at {contact}.",
+          "Autotakt's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.",
         ],
       },
       {
@@ -296,7 +318,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
   },
   de: {
     title: "Datenschutzerklärung",
-    updated: "21. Oktober 2026",
+    updated: "7. Dezember 2026",
     intro: [
       "Autotakt ist eine Software für Betriebe, die mit Terminen arbeiten. Sie führt den Kalender und die Kundendaten eines Betriebs, stellt ihm eine Buchungsseite bereit, schickt seinen Kunden Bestätigungen und Erinnerungen per WhatsApp und E-Mail und beantwortet Anrufe und WhatsApp-Nachrichten mit KI-Assistenten. Diese Seite erklärt, welche Daten wir speichern, warum, und wer sie noch verarbeitet.",
       "Es gibt hier zwei Rollen, und der Unterschied ist wichtig. Für die Kontodaten der Menschen, die Autotakt nutzen, sind wir Verantwortlicher. Für die Kundendaten eines Betriebs ist der Betrieb der Verantwortliche, und wir sind Auftragsverarbeiter nach seinen Weisungen.",
@@ -309,6 +331,17 @@ export const PRIVACY: Record<Language, LegalDoc> = {
           "Außerdem speichern wir, zu welchen Betrieben Sie gehören und mit welcher Rolle, Ihre Sprach- und Anzeigeeinstellungen und welche Benachrichtigungen per E-Mail Sie erhalten möchten. Lädt ein Inhaber Sie ein, speichern wir Ihre E-Mail-Adresse mit der Einladung und schreiben Ihnen dazu eine E-Mail.",
           "Für einen Betrieb speichern wir Name, Logo, Telefonnummer und Öffnungszeiten, seine Leistungen und Preise, die Namen der Teammitglieder, was er seinen Assistenten über sich mitteilt, Guthabenaufladungen und Nutzung sowie Unterlagen, die er für die Beantragung einer Telefonnummer hochlädt.",
           "Wir nutzen diese Daten, um das Konto zu führen, Sie Ihrem Betrieb zuzuordnen, die Nutzung abzurechnen und Ihnen Mitteilungen zum Dienst zu senden.",
+        ],
+      },
+      {
+        heading: "Daten aus Ihrem Google-Konto",
+        body: [
+          "Autotakt nutzt Google nur für die Anmeldung. Wenn Sie sich mit Google anmelden, fragen wir bei Google Ihr Basisprofil ab: Ihren Namen, Ihre E-Mail-Adresse und Ihr Profilbild. Auf Gmail, Kalender, Drive, Kontakte oder andere Google-Daten greifen wir nicht zu und können es auch nicht.",
+          "Wir nutzen diese drei Angaben, um Ihr Konto anzulegen und Sie bei jeder Anmeldung wiederzuerkennen, um Ihren Namen und Ihr Bild Ihnen und Ihrem Team in der App zu zeigen und um Ihnen E-Mails zum Dienst zu schicken, etwa eine Benachrichtigung über neue Buchungen, die Sie eingeschaltet haben.",
+          "Wir speichern sie in Ihrem Konto in unserer Datenbank (Convex). Wir verkaufen sie nicht, nutzen sie nicht für Werbung und geben sie nur an die Unternehmen weiter, die den Dienst für uns betreiben. Wir trainieren damit keine KI-Modelle. Autotakt erzeugt aus Google-Daten keine Bilder von Menschen, weder mit KI noch auf andere Weise.",
+          "Sie können Autotakt den Zugriff jederzeit in Ihrem Google-Konto entziehen: Sicherheit, Drittanbieter-Apps (myaccount.google.com/permissions).",
+          "Damit wir die bereits gespeicherten Angaben löschen, schreiben Sie uns an {contact}.",
+          "Die Nutzung und Weitergabe von Informationen, die Autotakt über Google-APIs erhält, an andere Apps entspricht der Google API Services User Data Policy, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).",
         ],
       },
       {
@@ -397,7 +430,7 @@ export const PRIVACY: Record<Language, LegalDoc> = {
 export const TERMS: Record<Language, LegalDoc> = {
   tr: {
     title: "Kullanım koşulları",
-    updated: "21 Ekim 2026",
+    updated: "7 Aralık 2026",
     intro: [
       "Autotakt'ı kullanarak bu koşulları kabul etmiş olursunuz. Kısa tutmaya çalıştık.",
     ],
@@ -431,6 +464,7 @@ export const TERMS: Record<Language, LegalDoc> = {
         heading: "Yapamayacağınız şeyler",
         bullets: [
           "Hizmeti yasaya aykırı bir amaçla kullanmak",
+          "Gerçek bir kişinin rızası olmadan cinsel veya mahrem görüntüsünü, yapay zekâyla üretilmiş olanlar dahil, oluşturmak veya paylaşmak",
           "Sisteme izinsiz erişmeye çalışmak veya başka bir işletmenin kayıtlarına ulaşmaya çalışmak",
           "Hizmeti tersine mühendislikle çoğaltmak veya yeniden satmak",
           "Altyapıya orantısız yük bindirmek",
@@ -481,7 +515,7 @@ export const TERMS: Record<Language, LegalDoc> = {
   },
   en: {
     title: "Terms of service",
-    updated: "21 October 2026",
+    updated: "7 December 2026",
     intro: ["By using Autotakt you agree to these terms. We have kept them short."],
     sections: [
       {
@@ -513,6 +547,7 @@ export const TERMS: Record<Language, LegalDoc> = {
         heading: "What you may not do",
         bullets: [
           "Use the service for an unlawful purpose",
+          "Create or share sexual or intimate imagery of a real person without their consent, including AI-generated imagery",
           "Try to reach the system, or another business's records, without authorisation",
           "Reverse engineer, copy, or resell the service",
           "Place a disproportionate load on the infrastructure",
@@ -563,7 +598,7 @@ export const TERMS: Record<Language, LegalDoc> = {
   },
   de: {
     title: "Nutzungsbedingungen",
-    updated: "21. Oktober 2026",
+    updated: "7. Dezember 2026",
     intro: [
       "Mit der Nutzung von Autotakt stimmen Sie diesen Bedingungen zu. Wir haben sie kurz gehalten.",
     ],
@@ -597,6 +632,7 @@ export const TERMS: Record<Language, LegalDoc> = {
         heading: "Was Sie nicht dürfen",
         bullets: [
           "den Dienst für rechtswidrige Zwecke nutzen",
+          "sexuelle oder intime Bilder einer realen Person ohne deren Einwilligung erstellen oder verbreiten, auch KI-erzeugte",
           "unbefugt auf das System oder die Daten eines anderen Betriebs zugreifen",
           "den Dienst zurückentwickeln, kopieren oder weiterverkaufen",
           "die Infrastruktur unverhältnismäßig belasten",
