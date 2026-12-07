@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Inter, Nunito, Roboto } from "next/font/google";
 import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 import { ConvexClientProvider } from "./ConvexClientProvider";
@@ -7,7 +8,7 @@ import { ToastProvider } from "@/lib/ToastProvider";
 import { NO_FOUC_SCRIPT } from "@/lib/theme";
 import { DEFAULT_TITLE } from "@/lib/brand";
 import { APEX_ORIGIN } from "@/lib/hosts";
-import { DEFAULT_LANGUAGE } from "@/lib/i18n";
+import { languageFromAcceptLanguage } from "@/lib/requestLanguage";
 import "./globals.css";
 // Country flags are flag-icons CSS sprites, never Unicode flag emoji: Windows
 // Chrome has no flag glyphs and renders those as the bare letters "TR".
@@ -95,17 +96,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // Rendered in the request's language, so a page read without running it
+  // (Google's OAuth review of /privacy and the sign-in page) is in a language
+  // the reader asked for. The auth provider already makes every page
+  // per-request, so reading the header costs nothing. LanguageProvider starts
+  // from the same value, so hydration matches, then applies a stored choice.
+  const language = languageFromAcceptLanguage(
+    (await headers()).get("accept-language"),
+  );
   return (
     <ConvexAuthNextjsServerProvider>
-      {/* The server render has to use the default for the markup to match on
-          hydration; LanguageProvider corrects this attribute once it knows what
-          the visitor actually reads. Taking the value from i18n.ts rather than
-          writing "tr" twice keeps the two from drifting apart. */}
       <html
-        lang={DEFAULT_LANGUAGE}
+        lang={language}
         suppressHydrationWarning
         className={`${appSans.variable} ${nunito.variable} ${chatSans.variable} h-full`}
       >
@@ -119,7 +124,7 @@ export default function RootLayout({
           <script dangerouslySetInnerHTML={{ __html: NO_FOUC_SCRIPT }} />
           <ConvexClientProvider>
             {/* Inside LanguageProvider: every toast is a translated string. */}
-            <LanguageProvider>
+            <LanguageProvider initialLanguage={language}>
               <ToastProvider>{children}</ToastProvider>
             </LanguageProvider>
           </ConvexClientProvider>

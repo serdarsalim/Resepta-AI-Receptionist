@@ -19,10 +19,17 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Server render always uses the default so markup matches on hydration; the
-  // stored/org preference is applied in the effect below.
-  const [language, setLanguageState] = useState<Language>(DEFAULT_LANGUAGE);
+export function LanguageProvider({
+  children,
+  initialLanguage = DEFAULT_LANGUAGE,
+}: {
+  children: React.ReactNode;
+  // The request's language, worked out by the root layout from
+  // Accept-Language. Server and browser start from it, so the markup matches
+  // on hydration; the stored preference is applied in the effect below.
+  initialLanguage?: Language;
+}) {
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
