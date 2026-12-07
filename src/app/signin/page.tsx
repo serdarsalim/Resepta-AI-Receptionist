@@ -189,8 +189,7 @@ export default function SignInPage() {
           </a>
         </p>
 
-        {/* What the product is and what Google sign-in hands us, readable
-            before anyone signs in: this page is get.autotakt.dev's front
+        {/* What the product is, readable before anyone signs in: this page is get.autotakt.dev's front
             door, and Google's OAuth review rejects a home page that is only
             a login (2026-12-07). */}
         <section className="mx-auto mt-14 w-full max-w-[880px]">
@@ -205,15 +204,6 @@ export default function SignInPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 rounded-2xl bg-[var(--muted-bg)] p-5">
-            <h2 className="text-base font-semibold">{t("signin.googleTitle")}</h2>
-            <p className="mt-1 text-pretty text-[15px] leading-relaxed text-[var(--muted-strong)]">
-              {t("signin.googleBody")}{" "}
-              <Link href="/privacy" className="font-semibold text-[var(--foreground)] underline-offset-4 hover:underline">
-                {t("signin.googleLink")}
-              </Link>
-            </p>
-          </div>
         </section>
       </main>
 

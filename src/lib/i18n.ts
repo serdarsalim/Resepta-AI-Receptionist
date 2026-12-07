@@ -337,21 +337,6 @@ const dictionary = {
     en: "They answer when you can't, book, move or cancel appointments, and hand the rest to you.",
     de: "Sie antworten, wenn Sie keine Zeit haben, buchen, verschieben oder stornieren Termine und geben den Rest an Sie weiter.",
   },
-  "signin.googleTitle": {
-    tr: "Autotakt Google hesabınızı nasıl kullanır",
-    en: "How Autotakt uses your Google account",
-    de: "Wie Autotakt Ihr Google-Konto nutzt",
-  },
-  "signin.googleBody": {
-    tr: "Google ile giriş yaparsınız. Autotakt yalnızca adınızı, e-posta adresinizi ve profil fotoğrafınızı alır ve bunları hesabınızı yürütmek için kullanır. Gmail'inizi, takviminizi veya Drive'ınızı okumaz, verilerinizi satmaz ve insan görseli üretmez.",
-    en: "You sign in with Google. Autotakt receives only your name, email address and profile picture, and uses them to run your account. It never reads your Gmail, Calendar or Drive, never sells your data, and never creates images of people.",
-    de: "Sie melden sich mit Google an. Autotakt erhält nur Ihren Namen, Ihre E-Mail-Adresse und Ihr Profilbild und nutzt sie für Ihr Konto. Gmail, Kalender und Drive liest Autotakt nie, Ihre Daten verkauft es nicht, und Bilder von Menschen erzeugt es nicht.",
-  },
-  "signin.googleLink": {
-    tr: "Gizlilik politikasını okuyun",
-    en: "Read the privacy policy",
-    de: "Datenschutzerklärung lesen",
-  },
   "signin.language": { tr: "Dil", en: "Language", de: "Sprache" },
   "signin.signUp": {
     tr: "Google ile kaydolun",
